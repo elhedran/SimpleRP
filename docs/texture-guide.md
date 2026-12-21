@@ -216,7 +216,7 @@ black. Patterns repeat or are wrapped across the edges so blocks tile:
 - Shulker box (block texture): break particles only; the placed box uses
   `textures/entity/shulker/`. A darker rim, the lid seam and a lighter lid.
 
-### Copper oxidation (pending the owner's choice)
+### Decision: copper patina grows stage by stage
 
 `src/families/copper.toml`: one drawing per part (block, cut, chiseled,
 grate), shaded with white/black overlays. Patina is three nested layers of
@@ -225,8 +225,9 @@ areas. Each layer is its own slot (near-identical copper shades in the
 template), so the colour table decides how far the patina has spread:
 exposed turns p1 green (spots), weathered p1–p3 (most of the block, some
 brownish metal left), oxidized is green throughout with p1/p2 a shade apart.
-Setting every layer to the stage's average colour gives a plain recolour
-instead; both were shown to the owner. Colours are vanilla's averages.
+The owner chose this over a plain recolour (every layer the stage's average
+colour), which was cleaner and scored better under BC7 but showed no
+corrosion spreading. Colours are vanilla's averages.
 Weathered's metal is nudged toward grey-green (#868a70) to keep the grate's
 tiles nearer one ramp; it still scores 34.5 dB at 32x.
 
