@@ -20,6 +20,10 @@ here.
 
 If you wish to contribute, please grab a copy of the Open Source vector editing program, [Inkscape]. This is the tool used to edit the svg's.
 
+Read [docs/texture-guide.md](docs/texture-guide.md) before drawing: it has the
+style rules, the rules that keep textures clean under GPU compression (BC7),
+and a checklist.
+
 Start new textures from `src/templates/block.svg`: a 128×128 canvas with the
 16-pixel grid. Colours shared across textures are in `src/templates/palette.svg`.
 
