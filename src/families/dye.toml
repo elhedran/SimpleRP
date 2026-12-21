@@ -1,0 +1,103 @@
+# Dye family: blocks that come in the 16 dye colours, one template per part.
+#
+# Each template in src/templates/dye/ is drawn in white's colour for its
+# material (the [slots] below) and shaded only with white and black overlays,
+# so every variant is one hue ramp. Colours are close to vanilla's average
+# colour for each block.
+
+[slots]
+wool = "#e9ecec"
+concrete = "#cfd5d6"
+powder = "#e1e3e3"
+
+[template.wool]
+svg = "src/templates/dye/wool.svg"
+output = "textures/block/{name}_wool.png"
+
+[template.concrete]
+svg = "src/templates/dye/concrete.svg"
+output = "textures/block/{name}_concrete.png"
+
+[template.concrete_powder]
+svg = "src/templates/dye/concrete_powder.svg"
+output = "textures/block/{name}_concrete_powder.png"
+
+[variant.white]
+wool = "#e9ecec"
+concrete = "#cfd5d6"
+powder = "#e1e3e3"
+
+[variant.orange]
+wool = "#f07613"
+concrete = "#e06100"
+powder = "#e3831f"
+
+[variant.magenta]
+wool = "#bd44b3"
+concrete = "#a9309f"
+powder = "#c053b8"
+
+[variant.light_blue]
+wool = "#3aafd9"
+concrete = "#2389c6"
+powder = "#4ab4d5"
+
+[variant.yellow]
+wool = "#f8c527"
+concrete = "#f0af15"
+powder = "#e8c736"
+
+[variant.lime]
+wool = "#70b919"
+concrete = "#5ea818"
+powder = "#7dbd29"
+
+[variant.pink]
+wool = "#ed8dac"
+concrete = "#d5658e"
+powder = "#e499b5"
+
+[variant.gray]
+wool = "#3e4447"
+concrete = "#36393d"
+powder = "#4c5154"
+
+[variant.light_gray]
+wool = "#8e8e86"
+concrete = "#7d7d73"
+powder = "#9a9a94"
+
+[variant.cyan]
+wool = "#158991"
+concrete = "#157788"
+powder = "#24939d"
+
+[variant.purple]
+wool = "#792aac"
+concrete = "#64209c"
+powder = "#8337b1"
+
+[variant.blue]
+wool = "#35399d"
+concrete = "#2c2e8f"
+powder = "#464aa6"
+
+[variant.brown]
+wool = "#724728"
+concrete = "#603b1f"
+powder = "#7d5435"
+
+[variant.green]
+wool = "#546d1b"
+concrete = "#495b24"
+powder = "#61771c"
+
+[variant.red]
+wool = "#a12722"
+concrete = "#8e2020"
+powder = "#a83632"
+
+[variant.black]
+wool = "#141519"
+concrete = "#080a0f"
+powder = "#191a1f"

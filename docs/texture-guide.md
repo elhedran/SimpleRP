@@ -191,6 +191,21 @@ light fringe.
 Patterns that cross from the door's top half to its bottom half keep one
 spacing across the join (straps, holes), so the door reads as one piece.
 
+### Dye colours (wool, concrete, concrete powder)
+
+`src/families/dye.toml` holds one colour per material per dye, close to
+vanilla's average colour for that block. Each template is drawn in white's
+colour and shaded only with white and black overlays (opacity 0.05–0.16), so
+every variant is a single hue ramp and the same drawing works from white to
+black. Patterns repeat or are wrapped across the edges so blocks tile:
+
+- Wool: knitted stockinette, rows of V stitches 16 units wide. At 16x it
+  reads as fine horizontal ribs.
+- Concrete: flat, with four large blurred patches kept faint enough not to
+  show a repeat when tiled.
+- Concrete powder: about 90 round grains 3–7 units across, lighter and
+  darker than the base.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
