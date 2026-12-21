@@ -98,6 +98,21 @@ Pushing to GitHub builds the packs in Actions (download them from the run's
 artifacts). Pushing a tag `vX.Y.Z` also publishes them as a release; bump
 `version` in `pack.toml` to match first.
 
+# Video memory
+
+Minecraft keeps every texture uncompressed on the graphics card (4 bytes per
+pixel), whatever the PNG file looks like, so the palette reduction above makes
+the download smaller but not the game's video memory. Resolution is what
+counts there: 64x uses a quarter of the video memory of 128x.
+
+For less video memory, players can add the client-side mod [Tessera] (Fabric
+or NeoForge, Minecraft 1.21–1.21.11 and 26.1–26.3; it needs [Celeris]). It
+re-encodes the game's texture atlases into the compressed formats graphics
+cards read directly (BC7 or BC1, ASTC on ARM), up to 75% smaller. Flat fills
+and smooth gradients, this pack's style, are what those formats keep best.
+The pack works the same without it. Tessera is a young project (0.x releases
+since late 2026); report problems with it to its own issue tracker.
+
 # Updating to a new Minecraft version
 
 1. `python3 tools/fetch_vanilla_list.py <version>` and set `vanilla` in
@@ -111,4 +126,6 @@ artifacts). Pushing a tag `vX.Y.Z` also publishes them as a release; bump
 [pngquant]: https://pngquant.org/
 [oxipng]: https://github.com/oxipng/oxipng
 [rustup]: https://rustup.rs
+[Tessera]: https://github.com/bichal/Tessera
+[Celeris]: https://github.com/bichal/Celeris
 [GPL]: https://www.gnu.org/copyleft/gpl.html
