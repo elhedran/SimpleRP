@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>warped_nylium_side (overlay, ground.toml)</title>
+  <path transform="translate(0,3)" d="M0,16 C48,32 80,0 128,16 V-3 H0 Z" fill="#1f5a50"/><path d="M0,16 C48,32 80,0 128,16 V0 H0 Z" fill="#2b7a6c"/><path d="M13,20 Q18,32 23,20 Z" fill="#2b7a6c"/><path d="M49,18 Q54,30 59,18 Z" fill="#2b7a6c"/><path d="M87,12 Q92,24 97,12 Z" fill="#2b7a6c"/><path d="M113,15 Q118,27 123,15 Z" fill="#2b7a6c"/><circle cx="12" cy="6" r="2" fill="#5fd0b5"/><circle cx="40" cy="10" r="2" fill="#5fd0b5"/><circle cx="70" cy="5" r="2" fill="#5fd0b5"/><circle cx="104" cy="7" r="2" fill="#5fd0b5"/>
+</svg>

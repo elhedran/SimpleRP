@@ -1,6 +1,6 @@
-# Ground family: dirt variants drawn as transparent overlays (src/templates/ground/)
-# and rendered over the original dirt.svg (`under`, as the ores are over stone), so
-# they always match dirt. Side bands follow the grass side's wave.
+# Ground family: dirt variants, nylium sides and crying obsidian, drawn as transparent overlays (src/templates/ground/)
+# and rendered over their host (dirt, netherrack, obsidian; `under`, as the ores are over stone), so
+# they always match it. Side bands follow the grass side's wave.
 
 [slots]
 
@@ -29,3 +29,12 @@ host = "dirt"
 
 [variant.farmland_moist]
 host = "dirt"
+
+[variant.crimson_nylium_side]
+host = "netherrack"
+
+[variant.warped_nylium_side]
+host = "netherrack"
+
+[variant.crying_obsidian]
+host = "obsidian"

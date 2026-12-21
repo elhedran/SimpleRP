@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>polished basalt top</title>
+  <rect width="128" height="128" fill="#606067"/><rect x="10" y="10" width="108" height="108" rx="18" fill="none" stroke="#4f4e55" stroke-width="4"/><rect x="26" y="26" width="76" height="76" rx="14" fill="none" stroke="#4f4e55" stroke-width="4"/><rect x="42" y="42" width="44" height="44" rx="10" fill="none" stroke="#4f4e55" stroke-width="4"/><path d="M0,0 H128 V128 H0 Z M6,6 V122 H122 V6 Z" fill="#000" opacity=".2" fill-rule="evenodd"/>
+</svg>

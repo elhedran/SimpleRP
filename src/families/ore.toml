@@ -94,3 +94,14 @@ prefix = "deepslate_"
 mineral = "diamond"
 host = "deepslate"
 prefix = "deepslate_"
+
+# Nether ores: drawn over netherrack.
+[variant.nether_gold]
+mineral = "gold"
+host = "netherrack"
+prefix = "nether_"
+
+[variant.nether_quartz]
+mineral = "quartz"
+host = "netherrack"
+prefix = "nether_"

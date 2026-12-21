@@ -433,6 +433,23 @@ eight flutes, continuous so pillars stack; its top is a fluted round. Chiseled q
 classical motifs rather than tuff's Greek keys: egg-and-dart bands and a carved quatrefoil,
 with an eight-petal rosette on top.
 
+### Nether terrain: keyed to the original nether bricks
+
+Decision (owner, 2026-12-21): the original nether_bricks.svg stays as drawn, and the nether
+blocks take their colour from it. Netherrack uses the bricks' plum red (dark #4c1f23, mid
+#622a2f, light #763639, highlight #8a4447) in the soft-blotch style, a little lighter than
+the bricks so the two read apart.
+
+- Overlays (ground.toml): crimson and warped nylium sides over netherrack, on the grass
+  side's wave with fungal drips; crying obsidian is purple tears over the original obsidian.
+- Ores (ore.toml): nether gold reuses the gold nuggets, nether quartz is white shards; both
+  over netherrack.
+- Basalt is grey-blue: vertical streaks on the side, column ends on top; polished basalt is
+  ribbed with concentric rounded squares on top. Ancient debris is layered rings.
+- Magma has three frames (128x384, `interpolate`): dark crust plates over glowing cracks
+  whose glow pulses. Glowstone is bright faceted crystals on amber.
+- Soul sand has faint faces in its lumps; soul soil is darker with ripples.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
