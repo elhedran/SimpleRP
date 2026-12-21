@@ -99,16 +99,59 @@ A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
   Frames go in a vertical strip (a 128×512 canvas is 4 frames) with a
   `<name>.png.mcmeta` file next to the SVG.
 
+### 8. Rows of objects (books, bottles, planks, bricks)
+
+These are the owner's art-direction decisions, from reviewing the bookshelf.
+They apply to any texture made of a row of similar objects.
+
+- **Snap every object to the grid.** Edges on multiples of 8 units, so each
+  object is whole pixels at 16x. Arbitrary widths (6, 11, 13, 19 units) blur
+  into mixed colours at 16x.
+- **Fill the row edge to edge.** No background showing in gaps between
+  neighbours; background shows only above shorter objects. Separate
+  neighbours by colour and by each object's own shading, not by gaps.
+- **Neighbours of the same colour must be the same size.** A short and a tall
+  object of one colour side by side read as one stepped shape. Change colour
+  between neighbours instead.
+- **Prefer fewer, wider objects** (16, 24 or 32 units) over thin ones when
+  that keeps the rules above. 8-unit objects are one pixel at 16x and read as
+  lines. Losing thin objects is an acceptable price.
+- **Highlights and labels are a lighter band of the object's own colour**
+  (white at about 35% opacity), not grey and not a darker band. A darker band
+  scores slightly better under BC7 but was rejected on looks.
+- Aim for at most two objects per 32-unit column.
+
 ### Worked example: the bookshelf
 
-`bookshelf.svg` was redrawn on the grid. Every spine edge is a multiple of
-8 units (books are 8 or 16 wide, tops at y 8, 16, 24…), each 32-unit column
-holds one book hue, and labels are a lighter band of their own book rather
-than a separate grey. At 16x its BC7 score went from 25.2 to 29.9 dB and at
-128x the PNG from 1.5 KB to 1.0 KB. It stays below 35 dB at 16x because
-every 4×4 tile there also holds the wooden frame and the dark back: some
-textures can't reach the target at 16x, and that is acceptable when the
-cause is structure, not detail.
+`bookshelf.svg` follows rule 8: books 16, 24 or 32 units wide filling each
+shelf, tops at y 8, 16 or 24 within a shelf, neighbours always a different
+colour, light labels at varied heights.
+
+Measured along the way (BC7 PSNR at 16x / 32x / 128x, and 128x PNG size):
+
+| Version | 16x | 32x | 128x | PNG |
+|---|---|---|---|---|
+| Original, off-grid spines | 25.2 dB | – | – | 1.5 KB |
+| On grid, one hue per column, dark gaps, thin books | 29.9 dB | 45.1 dB | 61.7 dB | 1.0 KB |
+| Current: rule 8 (no gaps, no thin books) | 27.6 dB | 49.8 dB | 63.0 dB | 1.0 KB |
+
+Rule 8 costs a little at 16x (two book colours per tile, against the dark
+back and frame) and gains from 32x up. The owner chose the look over the
+16x number. At 16x every 4×4 tile also holds the wooden frame, so no
+bookshelf drawing reaches 35 dB there; that is acceptable when the cause is
+structure, not detail.
+
+## How to work on a texture (for AI tools)
+
+1. Read this guide and look at the current texture at 128x and 16x
+   (`--preview`).
+2. When a change is a matter of taste, make two or three variants and show
+   them side by side at 128x and enlarged 16x, with their `--bc7` scores, and
+   let the owner choose. Record the decision and the reason in this guide.
+3. Write plain SVG (no editor metadata) on the 8-unit grid. Generating it
+   from a short script is fine; commit only the SVG.
+4. Before committing, run `--preview --bc7` for the texture and check the
+   checklist below.
 
 ## SVG file rules (any editor)
 
@@ -154,4 +197,5 @@ alpha errors of 30–60 because their edges are soft, rule 4.
 - [ ] Translucent textures: flat alpha per region
 - [ ] Nothing smaller than 8 units
 - [ ] Variants take colours from the family palette
+- [ ] Rows of objects: on the grid, no gaps, same-colour neighbours same size, light labels
 - [ ] Previewed at 16x and 128x, and `--bc7` at or above 35 dB at 16x
