@@ -340,6 +340,17 @@ a four-step ramp (c1 dark .. c4 highlight); dead coral is the same drawing in on
 - Fans fill the lower half of the tile, as vanilla's do.
 - Fine branches (brain, fire) merge into a silhouette at 16x; that is accepted.
 
+### Shelves: a face atlas at twice block size
+
+Vanilla's shelf texture is 32x32 at 16x: an atlas of model faces, not a tile. The
+template (src/templates/wood/shelf.svg) is therefore 256 units square, 16 units per
+model UV unit, and renders at twice the block size. Its regions are listed in the
+template's comment in src/families/wood.toml and the generator; keep features out of
+the strips the model samples for the sides, top and bottom (y 56-96 of the right half).
+Rails are planks seen edge-on (lit top, dark lip); the back wall is the dark slot colour
+in shade, with posts where a row ends and two dividers on a shelf that is not powered.
+Only slot colours and black/white overlays are used, so all twelve woods recolour.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

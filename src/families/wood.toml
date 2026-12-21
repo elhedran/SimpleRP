@@ -19,20 +19,24 @@ stripped = "#816c3a"  # rim of the stripped log top
 [template.planks]
 svg = "src/templates/wood/planks.svg"
 output = "textures/block/{name}_planks.png"
+skip = ["bamboo"]
 
 [template.log_top]
 svg = "src/templates/wood/log_top.svg"
 output = "textures/block/{name}_{log}_top.png"
+skip = ["bamboo"]
 
 [template.stripped_log_top]
 svg = "src/templates/wood/log_top.svg"
 output = "textures/block/stripped_{name}_{log}_top.png"
+skip = ["bamboo"]
 # This part draws the template's bark rim in the variant's stripped colour.
 swap = { bark = "stripped" }
 
 [template.stripped_log]
 svg = "src/templates/wood/stripped_log.svg"
 output = "textures/block/stripped_{name}_{log}.png"
+skip = ["bamboo"]
 
 # Doors and trapdoors: each wood has its own design (src/templates/wood/doors/
 # <wood>/), still drawn in the slot colours so the colours below apply. A wood
@@ -48,6 +52,12 @@ output = "textures/block/{name}_door_bottom.png"
 [template.trapdoor]
 svg = "src/templates/wood/doors/{name}/trapdoor.svg"
 output = "textures/block/{name}_trapdoor.png"
+
+# Shelves: one drawing for every wood. The texture is a 32x32 atlas of model faces in
+# vanilla, so the template is 256 units square and renders at twice the block size.
+[template.shelf]
+svg = "src/templates/wood/shelf.svg"
+output = "textures/block/{name}_shelf.png"
 
 # Existing woods: light, dark and bark are the colours of the original
 # hand-drawn textures. stripped (all woods) and every colour of the new woods
@@ -130,3 +140,10 @@ light = "#347e6d"
 dark = "#183f38"
 bark = "#3a3c4f"
 stripped = "#359381"
+
+# Bamboo joins for the parts it shares with the trees (shelf, and doors once drawn);
+# its planks and blocks are their own drawings (issue #5), so the tree parts skip it.
+# Colours: vanilla bamboo planks' darker third and lighter two thirds.
+[variant.bamboo]
+light = "#d1bb57"
+dark = "#a08f41"
