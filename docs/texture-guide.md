@@ -153,7 +153,8 @@ the door and trapdoor are each wood's signature, so the style must differ,
 not only the colour. Each wood has its own drawings in
 `src/templates/wood/doors/<wood>/`, drawn in the wood family's slot colours
 (oak's), so the family colour table still applies. Iron fittings are fixed
-greys (#5a5a5a, #8c8c8c). Every edge and hole is on the 8-unit grid, so 16x
+greys (#5a5a5a, #8c8c8c). Diagonals (acacia's diamond) are drawn as
+8-unit steps, never as true diagonals, so cutout edges stay hard. Every edge and hole is on the 8-unit grid, so 16x
 is pixel-perfect and holes are fully transparent.
 
 | Wood | Door | Trapdoor |
@@ -161,6 +162,9 @@ is pixel-perfect and holes are fully transparent.
 | Oak | Two windows over a tall raised panel, handle | Frame with 2×2 windows |
 | Spruce | Four equal boards, iron straps with rivets every 64 units, no window | Boards with two iron straps |
 | Birch | Two pale panels perforated with square holes every 32 units | Frame with a 3×3 grid of holes |
+| Jungle | Checkerboard lattice window (16-unit cells) over a framed panel with two carved bars | Double frame around a 5×5 checkerboard lattice |
+| Acacia | Horizontal slats every 32 units; a stepped-diamond window ringed in dark, the same ring as an inlay below | Slats with a ringed diamond window |
+| Dark oak | Heavy 16-unit frame, one small square window, a thick rail across the lower half | Heavy frame with one small window |
 
 Patterns that cross from the door's top half to its bottom half keep one
 spacing across the join (straps, holes), so the door reads as one piece.
