@@ -376,6 +376,16 @@ edge, as polished deepslate) with the grain at half strength. Smooth stone is th
 alone; its slab side is two bevelled halves. Chiseled stone bricks use stone_bricks'
 colours: a carved ring in a square panel between two thin bricks.
 
+### Tuff: diagonal grain and Greek keys
+
+Tuff uses one grey-green ramp (gap #454a43, dark #5d6259, mid #74776e, light #878a80,
+highlight #a0a397), a little lighter than vanilla's, as our stone is. Tuff's grain is
+lenses on the up-right diagonal (true 45-degree ellipses) with a few dark pits; polished
+tuff is the bevelled slab with the grain faint. Tuff bricks keep 8-unit gaps. Chiseled
+tuff and chiseled tuff bricks have Greek-key bands top and bottom (crisp right angles);
+chiseled tuff has carved scrolls between them, its top a square spiral. The keys become
+a dotted band at 16x; that is accepted.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
