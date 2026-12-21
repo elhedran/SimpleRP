@@ -1,0 +1,49 @@
+# SimpleRP build configuration, read by build.py.
+
+[pack]
+name = "SimpleRP"
+version = "0.2.0"
+# {version} and {size} are filled in per build. § codes colour the text in-game.
+description = "Simple RP {version} §7· {size}x"
+icon = "src/pack.png"
+# Resource pack format range this pack declares. 75 is Java Edition 1.21.11.
+# Formats 65 and newer use min_format/max_format; build.py writes the older
+# pack_format/supported_formats fields too if min_format is below 65.
+min_format = 75
+max_format = 75
+
+[build]
+# Output resolutions, in pixels per block.
+sizes = [16, 32, 64, 128]
+# Width in SVG user units that represents one block (the canvas of a block SVG).
+source_size = 128
+# Vanilla texture list for coverage reports and name checks (data/vanilla/<version>.txt).
+vanilla = "1.21.11"
+# Renderer: "resvg" (default) or "inkscape" (Inkscape 1.x).
+renderer = "resvg"
+# Textures the game reads at a fixed size whatever the pack resolution,
+# matched against the path below assets/<namespace>/. They are rendered at
+# their SVG's own size and never quantised.
+fixed_size = ["textures/colormap/*"]
+
+[quantize]
+# Colour reduction with pngquant. Palette size cap per output resolution:
+# the minimal-palette look is enforced here. 0 turns quantisation off.
+colors = { 16 = 32, 32 = 48, 64 = 64, 128 = 96 }
+# pngquant --quality "min-max". With a min above 0, a texture that can't reach
+# it within its cap is kept at full colour and listed as a warning, rather than
+# shipped banded. 0 always quantises; check the previews (--preview) instead.
+quality = "0-100"
+# Dithering adds noise to flat fills and costs bytes; off suits this style.
+dither = false
+speed = 1
+
+# Per-texture caps, glob on the path below assets/<namespace>/.
+# Use this for textures with wide gradients that band at the default cap.
+[quantize.overrides]
+# "textures/block/beacon.png" = { 128 = 128 }
+
+[optimize]
+# Lossless recompression with oxipng, if it is installed. Skipped otherwise.
+oxipng = true
+level = 4

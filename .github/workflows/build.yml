@@ -1,0 +1,57 @@
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  RESVG_VERSION: "0.51.0"
+  OXIPNG_VERSION: "10.2.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # for publishing a release on version tags
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends pngquant
+          pip install pillow
+          mkdir -p "$HOME/bin"
+          curl -sSfL "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-x86_64.tar.gz" \
+            | tar xz -C "$HOME/bin" resvg
+          curl -sSfL "https://github.com/oxipng/oxipng/releases/download/v${OXIPNG_VERSION}/oxipng-${OXIPNG_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
+            | tar xz --strip-components=1 -C "$HOME/bin" "oxipng-${OXIPNG_VERSION}-x86_64-unknown-linux-musl/oxipng"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: python3 build.py --preview
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleRP-packs
+          path: dist/*.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SimpleRP-previews
+          path: |
+            build/preview-*.png
+            build/missing-block-textures.txt
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "SimpleRP $GITHUB_REF_NAME" --generate-notes

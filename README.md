@@ -4,6 +4,12 @@ An SVG based texture pack aimed for easy extending for mods. The goal is high
 resolution and easy to extend. Primarily this is intended to be a texture pack
 that can easily be extended to cover mods added to minecraft.
 
+Every texture is drawn as an SVG and rendered at 16, 32, 64 and 128 pixels per
+block. Flat colours and a reduced palette keep the files small at every size.
+
+Targets **Minecraft Java Edition 1.21.11** (resource pack format 75). Textures
+the pack doesn't cover fall back to vanilla.
+
 # License
 
 All SVG's in this pack are provided under the [GPL]. The intent is that if
@@ -13,7 +19,10 @@ here.
 
 # Editing
 
-If you wish to contribute, please grab a copy of the Open Source vector editing program, [Inkscape]. This is the tool used both to edit and render the svg's to png files.
+If you wish to contribute, please grab a copy of the Open Source vector editing program, [Inkscape]. This is the tool used to edit the svg's.
+
+Start new textures from `src/templates/block.svg`: a 128×128 canvas with the
+16-pixel grid. Colours shared across textures are in `src/templates/palette.svg`.
 
 # Design Approach
 
@@ -25,13 +34,70 @@ This is evolving but so far we have:
 - Curves where possible. Slight curve on wood panel edges for example.
 - Minimal palette - feathered edges excepted.
 
+# Layout
+
+```
+pack.toml                 pack name, version, formats, sizes, palette caps
+build.py                  the build
+src/assets/<namespace>/   sources, laid out exactly like the pack
+src/pack.png              pack icon
+src/templates/            starting canvases and the shared palette
+src/legacy/               textures with no 1.21 equivalent, kept for reference
+data/vanilla/<ver>.txt    vanilla texture names, for coverage and name checks
+tools/                    helper scripts
+```
+
+A source at `src/assets/minecraft/textures/block/oak_planks.svg` becomes
+`assets/minecraft/textures/block/oak_planks.png` in the pack, so a file must be
+named exactly like the vanilla texture it replaces. The build warns about any
+name that isn't in the vanilla list. Other files under `src/assets` are copied
+unchanged: put an animation's `<name>.png.mcmeta` next to its SVG.
+
+A block SVG is 128×128 user units; a larger canvas is scaled in proportion
+(e.g. a 128×512 SVG becomes a 4-frame animation strip). Colormaps
+(`textures/colormap/`) are read by the game at a fixed 256×256, so they are
+rendered at their own size and never quantised.
+
 # Building
 
-Make sure inkscape is in your path and that you have GNU make
+Needs Python 3.11+, [resvg] and [pngquant]. [oxipng] is optional and makes
+the files a little smaller; Pillow (`pip install pillow`) is needed only for
+`--preview`.
 
-- Checkout
-- make
-- look in build.
+```
+python3 build.py              # all sizes, zips in dist/
+python3 build.py --preview    # also contact sheets in build/preview-<size>x.png
+python3 build.py --sizes 16 --only 'block/oak_*' --preview   # quick iteration
+make                          # same as build.py --preview
+```
 
-[Inkscape]: http://www.inkscape.org/
+The pipeline is: render each SVG with resvg (set `renderer = "inkscape"` in
+`pack.toml` to use Inkscape 1.x instead), reduce it to a palette of at most N
+colours with pngquant, recompress with oxipng, then write one zip per size.
+Renders are cached in `build/cache`, so a rebuild only redoes what changed.
+
+Palette caps per size are in `pack.toml` under `[quantize]`. Lower caps mean
+smaller files but can band smooth gradients; give a texture that needs more
+colours its own cap under `[quantize.overrides]`. Dithering is off: it adds
+noise to flat fills.
+
+Each build prints how many vanilla textures the pack covers and writes the
+missing block textures to `build/missing-block-textures.txt`.
+
+Pushing to GitHub builds the packs in Actions (download them from the run's
+artifacts). Pushing a tag `vX.Y.Z` also publishes them as a release; bump
+`version` in `pack.toml` to match first.
+
+# Updating to a new Minecraft version
+
+1. `python3 tools/fetch_vanilla_list.py <version>` and set `vanilla` in
+   `pack.toml`.
+2. Set `min_format`/`max_format` in `pack.toml` to the new pack format.
+3. Build: any texture vanilla renamed shows up as a warning. Rename the SVG
+   with `git mv` to keep its history.
+
+[Inkscape]: https://inkscape.org/
+[resvg]: https://github.com/linebender/resvg
+[pngquant]: https://pngquant.org/
+[oxipng]: https://github.com/oxipng/oxipng
 [GPL]: https://www.gnu.org/copyleft/gpl.html

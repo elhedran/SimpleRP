@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Build SimpleRP: SVG -> PNG -> colour reduction -> resource pack zips.
+
+    python3 build.py                     build every size in pack.toml
+    python3 build.py --sizes 16,128      build only these sizes
+    python3 build.py --only 'block/oak*' build only matching textures (for iterating)
+    python3 build.py --preview           also write contact sheets to build/preview-<size>.png
+    python3 build.py --clean             delete build/ and dist/ first
+
+Steps for each texture and size:
+  1. render the SVG with resvg (or Inkscape 1.x) at size/source_size scale,
+  2. reduce it to a capped palette with pngquant (no dithering by default),
+  3. recompress losslessly with oxipng, if installed.
+Results are cached in build/cache by a hash of the SVG and the settings, so a
+rebuild only redoes what changed.
+
+Source layout: src/assets/<namespace>/<path>.svg becomes
+assets/<namespace>/<path>.png in the pack. Any other file under src/assets
+(.png.mcmeta animation files, model .json, hand-made .png) is copied as is.
+"""
+import argparse
+import fnmatch
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import tomllib
+import xml.etree.ElementTree as ET
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src" / "assets"
+BUILD = ROOT / "build"
+CACHE = BUILD / "cache"
+DIST = ROOT / "dist"
+CACHE_VERSION = 1  # bump to invalidate every cached render
+
+
+@dataclass
+class Texture:
+    svg: Path
+    namespace: str
+    rel: str  # path below assets/<namespace>/, with .png extension
+    width: float
+    height: float
+
+    @property
+    def out(self) -> str:
+        return f"assets/{self.namespace}/{self.rel}"
+
+
+@dataclass
+class Result:
+    texture: Texture
+    size: int
+    png: Path
+    colors: int | None  # palette size after quantisation, None if not quantised
+    note: str = ""
+
+
+@dataclass
+class Report:
+    warnings: list[str] = field(default_factory=list)
+
+
+def load_config() -> dict:
+    with open(ROOT / "pack.toml", "rb") as f:
+        cfg = tomllib.load(f)
+    q = cfg.setdefault("quantize", {})
+    q["colors"] = {int(k): v for k, v in q.get("colors", {}).items()}
+    q["overrides"] = {pat: {int(k): v for k, v in caps.items()} for pat, caps in q.get("overrides", {}).items()}
+    return cfg
+
+
+def parse_length(value: str | None) -> float | None:
+    if not value:
+        return None
+    m = re.fullmatch(r"\s*([0-9.]+)\s*(px)?\s*", value)
+    return float(m.group(1)) if m else None
+
+
+def svg_size(path: Path) -> tuple[float, float]:
+    root = ET.parse(path).getroot()
+    w, h = parse_length(root.get("width")), parse_length(root.get("height"))
+    if w is None or h is None:
+        vb = root.get("viewBox")
+        if not vb:
+            raise ValueError(f"{path}: no pixel width/height or viewBox")
+        _, _, w, h = (float(v) for v in vb.replace(",", " ").split())
+    return w, h
+
+
+def discover(only: str | None) -> tuple[list[Texture], list[Path]]:
+    textures, extras = [], []
+    for path in sorted(SRC.rglob("*")):
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        namespace, *rest = path.relative_to(SRC).parts
+        rel = "/".join(rest)
+        if path.suffix == ".svg":
+            rel = rel[:-4] + ".png"
+            if only and not fnmatch.fnmatch(rel, f"*{only}*"):
+                continue
+            textures.append(Texture(path, namespace, rel, *svg_size(path)))
+        elif not only:
+            extras.append(path)
+    return textures, extras
+
+
+def tool_version(cmd: list[str]) -> str:
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+    except FileNotFoundError:
+        return ""
+
+
+class Builder:
+    def __init__(self, cfg: dict, verbose: bool):
+        self.cfg = cfg
+        self.verbose = verbose
+        b = cfg["build"]
+        self.source_size = b.get("source_size", 128)
+        self.fixed = b.get("fixed_size", [])
+        self.renderer = b.get("renderer", "resvg")
+        self.q = cfg["quantize"]
+        self.opt = cfg.get("optimize", {})
+        self.oxipng = shutil.which("oxipng") if self.opt.get("oxipng", True) else None
+
+        need = {"resvg": "resvg", "inkscape": "inkscape"}[self.renderer]
+        if not shutil.which(need):
+            sys.exit(f"error: {need} not found on PATH (see README, 'Building')")
+        if not shutil.which("pngquant") and any(self.q["colors"].values()):
+            sys.exit("error: pngquant not found on PATH (see README, 'Building')")
+        # Tool versions are part of the cache key, so upgrading a tool re-renders.
+        self.tools = {
+            "renderer": tool_version([need, "--version"]),
+            "pngquant": tool_version(["pngquant", "--version"]),
+            "oxipng": tool_version(["oxipng", "--version"]) if self.oxipng else "",
+        }
+
+    def is_fixed(self, t: Texture) -> bool:
+        return any(fnmatch.fnmatch(t.rel, pat) for pat in self.fixed)
+
+    def color_cap(self, t: Texture, size: int) -> int:
+        if self.is_fixed(t):
+            return 0
+        for pat, caps in self.q["overrides"].items():
+            if fnmatch.fnmatch(t.rel, pat) and size in caps:
+                return caps[size]
+        return self.q["colors"].get(size, 0)
+
+    def build_one(self, t: Texture, size: int) -> Result:
+        zoom = 1.0 if self.is_fixed(t) else size / self.source_size
+        w, h = round(t.width * zoom), round(t.height * zoom)
+        cap = self.color_cap(t, size)
+        settings = {
+            "v": CACHE_VERSION, "tools": self.tools, "renderer": self.renderer, "w": w, "h": h, "cap": cap,
+            "quality": self.q.get("quality", "0-100"), "dither": self.q.get("dither", False),
+            "speed": self.q.get("speed", 1), "oxipng": bool(self.oxipng), "level": self.opt.get("level", 4),
+        }
+        key = hashlib.sha256(t.svg.read_bytes() + json.dumps(settings, sort_keys=True).encode()).hexdigest()
+        cached = CACHE / key[:2] / f"{key}.png"
+        meta = cached.with_suffix(".json")
+        if cached.exists() and meta.exists():
+            m = json.loads(meta.read_text())
+            return Result(t, size, cached, m["colors"], m["note"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw.png"
+            self.render(t.svg, raw, zoom, w, h)
+            out, colors, note = raw, None, ""
+            if cap:
+                out = Path(tmp) / "quant.png"
+                colors, note = self.quantize(raw, out, cap)
+                if colors is None:
+                    out = raw
+            if self.oxipng:
+                subprocess.run([self.oxipng, "-q", "-o", str(settings["level"]), "--strip", "safe", str(out)], check=True)
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(out, cached)
+        meta.write_text(json.dumps({"colors": colors, "note": note}))
+        return Result(t, size, cached, colors, note)
+
+    def render(self, svg: Path, out: Path, zoom: float, w: int, h: int):
+        if self.renderer == "resvg":
+            cmd = ["resvg", "--zoom", str(zoom), str(svg), str(out)]
+        else:
+            cmd = ["inkscape", "--export-type=png", f"--export-filename={out}", "--export-area-page",
+                   f"--export-width={w}", f"--export-height={h}", str(svg)]
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        if p.returncode != 0:
+            raise RuntimeError(f"{svg}: render failed\n{p.stderr}")
+        if self.verbose and p.stderr.strip():
+            print(f"{svg.relative_to(ROOT)}: {p.stderr.strip()}", file=sys.stderr)
+
+    def quantize(self, src: Path, out: Path, cap: int) -> tuple[int | None, str]:
+        cmd = ["pngquant", "--force", "--strip", "--speed", str(self.q.get("speed", 1)),
+               "--quality", self.q.get("quality", "0-100"), "--output", str(out)]
+        if not self.q.get("dither", False):
+            cmd.append("--nofs")
+        p = subprocess.run(cmd + [str(cap), str(src)], capture_output=True, text=True)
+        if p.returncode == 99:  # quality minimum not reached within the cap
+            return None, f"kept full colour: no {cap}-colour palette meets quality {self.q['quality']}"
+        if p.returncode != 0:
+            raise RuntimeError(f"{src}: pngquant failed\n{p.stderr}")
+        return palette_size(out), ""
+
+
+def palette_size(png: Path) -> int | None:
+    """Number of PLTE entries of an indexed PNG, read from its chunks."""
+    data = png.read_bytes()
+    pos = 8
+    while pos < len(data):
+        length = int.from_bytes(data[pos:pos + 4], "big")
+        kind = data[pos + 4:pos + 8]
+        if kind == b"PLTE":
+            return length // 3
+        if kind == b"IDAT":
+            return None
+        pos += 12 + length
+    return None
+
+
+def mcmeta(cfg: dict, size: int) -> str:
+    p = cfg["pack"]
+    pack = {"description": p["description"].format(version=p["version"], size=size)}
+    lo, hi = p["min_format"], p["max_format"]
+    if lo < 65:  # clients before 1.21.9 read these instead
+        pack["pack_format"] = lo
+        pack["supported_formats"] = [lo, hi]
+    pack["min_format"], pack["max_format"] = lo, hi
+    return json.dumps({"pack": pack}, indent=2, ensure_ascii=False) + "\n"
+
+
+def write_zip(pack_dir: Path, zip_path: Path):
+    """Zip with sorted entries and fixed timestamps, so identical input gives identical bytes."""
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for f in sorted(pack_dir.rglob("*")):
+            if f.is_file():
+                info = zipfile.ZipInfo(f.relative_to(pack_dir).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = 0o644 << 16
+                z.writestr(info, f.read_bytes())
+
+
+def contact_sheet(results: list[Result], out: Path, size: int):
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        print("  preview skipped: Pillow not installed (pip install pillow)")
+        return
+    items = sorted((r for r in results if r.texture.rel.startswith("textures/block/")), key=lambda r: r.texture.rel)
+    if not items:
+        return
+    cell, label, cols = 96, 14, 12
+    rows = -(-len(items) // cols)
+    sheet = Image.new("RGB", (cols * (cell + 4), rows * (cell + label + 4)), (64, 64, 64))
+    draw = ImageDraw.Draw(sheet)
+    for i, r in enumerate(items):
+        x, y = (i % cols) * (cell + 4) + 2, (i // cols) * (cell + label + 4) + 2
+        img = Image.open(r.png).convert("RGBA")
+        img = img.crop((0, 0, img.width, min(img.height, img.width)))  # first frame of animations
+        img = img.resize((cell, cell), Image.NEAREST)
+        sheet.paste(img, (x, y), img)
+        name = Path(r.texture.rel).stem
+        draw.text((x, y + cell + 1), name if len(name) <= 16 else name[:15] + "…", fill=(220, 220, 220))
+    sheet.save(out)
+    print(f"  preview: {out.relative_to(ROOT)}")
+
+
+def coverage(cfg: dict, textures: list[Texture], report: Report):
+    version = cfg["build"].get("vanilla")
+    listing = ROOT / "data" / "vanilla" / f"{version}.txt"
+    if not version or not listing.exists():
+        print(f"no vanilla list at {listing.relative_to(ROOT)}: run tools/fetch_vanilla_list.py {version}")
+        return
+    vanilla = set(listing.read_text().split())
+    ours = {t.rel for t in textures if t.namespace == "minecraft"}
+    for rel in sorted(ours - vanilla):
+        report.warnings.append(f"assets/minecraft/{rel}: not a texture in vanilla {version} (renamed or misspelt?)")
+
+    print(f"\ncoverage of vanilla {version}:")
+    groups = sorted({v.split("/")[1] for v in vanilla})
+    for g in groups:
+        total = {v for v in vanilla if v.split("/")[1] == g}
+        done = len(total & ours)
+        if done:
+            print(f"  {g:<12} {done:>4} / {len(total):<4} {100 * done / len(total):5.1f}%")
+    missing = sorted(v for v in vanilla - ours if v.startswith("textures/block/"))
+    out = BUILD / "missing-block-textures.txt"
+    out.write_text("\n".join(missing) + "\n")
+    print(f"  missing block textures listed in {out.relative_to(ROOT)}")
+
+
+def human(n: int) -> str:
+    return f"{n / 1024:.1f} KiB" if n < 1024 * 1024 else f"{n / 1024 / 1024:.2f} MiB"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sizes", help="comma-separated sizes to build (default: all in pack.toml)")
+    ap.add_argument("--only", help="build only textures whose path contains this glob; no zip is written")
+    ap.add_argument("--preview", action="store_true", help="write contact sheets of block textures")
+    ap.add_argument("--clean", action="store_true", help="delete build/ and dist/ before building")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count(), help="parallel renders")
+    ap.add_argument("-v", "--verbose", action="store_true", help="show renderer warnings")
+    args = ap.parse_args()
+
+    if args.clean:
+        shutil.rmtree(BUILD, ignore_errors=True)
+        shutil.rmtree(DIST, ignore_errors=True)
+    cfg = load_config()
+    sizes = [int(s) for s in args.sizes.split(",")] if args.sizes else cfg["build"]["sizes"]
+    builder = Builder(cfg, args.verbose)
+    textures, extras = discover(args.only)
+    if not textures:
+        sys.exit("no textures matched")
+    BUILD.mkdir(exist_ok=True)
+    report = Report()
+    name, version = cfg["pack"]["name"], cfg["pack"]["version"]
+    print(f"{name} {version}: {len(textures)} textures, {len(extras)} other files, sizes {sizes}")
+
+    for size in sizes:
+        with ThreadPoolExecutor(args.jobs) as pool:
+            results = list(pool.map(lambda t: builder.build_one(t, size), textures))
+
+        pack_dir = BUILD / "packs" / f"{size}x"
+        shutil.rmtree(pack_dir, ignore_errors=True)
+        for r in results:
+            dest = pack_dir / r.texture.out
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(r.png, dest)
+            if r.note:
+                report.warnings.append(f"{size}x {r.texture.out}: {r.note}")
+        for e in extras:
+            dest = pack_dir / "assets" / e.relative_to(SRC)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(e, dest)
+        (pack_dir / "pack.mcmeta").write_text(mcmeta(cfg, size))
+        shutil.copyfile(ROOT / cfg["pack"]["icon"], pack_dir / "pack.png")
+
+        tex_bytes = sum(r.png.stat().st_size for r in results)
+        palettes = [r.colors for r in results if r.colors]
+        line = f"{size:>4}x  textures {human(tex_bytes):>10}"
+        if palettes:
+            line += f"  avg palette {sum(palettes) / len(palettes):5.1f} colours"
+        if not args.only:
+            zip_path = DIST / f"{name}-{version}-{size}x.zip"
+            write_zip(pack_dir, zip_path)
+            line += f"  -> {zip_path.relative_to(ROOT)} ({human(zip_path.stat().st_size)})"
+        print(line)
+        if args.preview:
+            contact_sheet(results, BUILD / f"preview-{size}x.png", size)
+
+    if not args.only:
+        coverage(cfg, textures, report)
+    if report.warnings:
+        print(f"\n{len(report.warnings)} warning(s):")
+        for w in report.warnings:
+            print(f"  {w}")
+
+
+if __name__ == "__main__":
+    main()
