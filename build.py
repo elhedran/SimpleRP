@@ -15,6 +15,10 @@ Steps for each texture and size:
 Results are cached in build/cache by a hash of the SVG and the settings, so a
 rebuild only redoes what changed.
 
+Families (src/families/*.toml) add textures generated from one template SVG
+coloured per variant, e.g. every wood's planks from one planks drawing. A
+hand-drawn SVG at the same path in src/assets always wins.
+
 Source layout: src/assets/minecraft/<path>.svg becomes
 assets/minecraft/<path>.png in the pack. The pack is vanilla only: any other
 namespace under src/assets is an error. Any other file under src/assets
@@ -40,6 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src" / "assets"
+FAMILIES = ROOT / "src" / "families"
 BUILD = ROOT / "build"
 CACHE = BUILD / "cache"
 DIST = ROOT / "dist"
@@ -100,8 +105,10 @@ def svg_size(path: Path) -> tuple[float, float]:
     return w, h
 
 
-def discover(only: str | None) -> tuple[list[Texture], list[Path]]:
-    textures, extras = [], []
+def discover(only: str | None) -> tuple[list[Texture], list[Path], set[str]]:
+    """Hand-drawn sources. Also returns every hand-drawn texture path, ignoring --only,
+    so families never generate a texture that has a hand-drawn source."""
+    textures, extras, hand = [], [], set()
     for path in sorted(SRC.rglob("*")):
         if not path.is_file() or path.name.startswith("."):
             continue
@@ -111,12 +118,51 @@ def discover(only: str | None) -> tuple[list[Texture], list[Path]]:
         rel = "/".join(rest)
         if path.suffix == ".svg":
             rel = rel[:-4] + ".png"
+            hand.add(rel)
             if only and not fnmatch.fnmatch(rel, f"*{only}*"):
                 continue
             textures.append(Texture(path, namespace, rel, *svg_size(path)))
         elif not only:
             extras.append(path)
-    return textures, extras
+    return textures, extras, hand
+
+
+HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
+
+
+def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], list[str]]:
+    """Render each family template once per variant into build/generated, swapping the
+    template's slot colours for the variant's. Returns the textures and the paths left
+    to a hand-drawn source."""
+    textures, overridden = [], []
+    for spec in sorted(FAMILIES.glob("*.toml")):
+        fam = tomllib.loads(spec.read_text())
+        slots = {k: v.lower() for k, v in fam["slots"].items()}
+        for tname, tmpl in fam["template"].items():
+            svg_text = (ROOT / tmpl["svg"]).read_text()
+            swap = tmpl.get("swap", {})
+            for vname, var in fam["variant"].items():
+                fields = {k: v for k, v in var.items() if isinstance(v, str)}
+                rel = tmpl["output"].format(name=vname, **fields)
+                if rel in hand:
+                    overridden.append(rel)
+                    continue
+                if only and not fnmatch.fnmatch(rel, f"*{only}*"):
+                    continue
+                # template colour -> variant colour, in one pass so replacements never chain
+                colour = {}
+                for slot, tcol in slots.items():
+                    source = swap.get(slot, slot)
+                    if source not in var:
+                        sys.exit(f"error: {spec.relative_to(ROOT)}: variant {vname} has no colour '{source}'")
+                    colour[tcol] = var[source]
+                text = HEX.sub(lambda m: colour.get(m.group(0).lower(), m.group(0)), svg_text)
+                out = BUILD / "generated" / "minecraft" / (rel[:-4] + ".svg")
+                out.parent.mkdir(parents=True, exist_ok=True)
+                if not out.exists() or out.read_text() != text:
+                    out.write_text(text)
+                textures.append(Texture(out, "minecraft", rel, *svg_size(out)))
+    return textures, overridden
 
 
 def tool_version(cmd: list[str]) -> str:
@@ -345,7 +391,9 @@ def main():
     cfg = load_config()
     sizes = [int(s) for s in args.sizes.split(",")] if args.sizes else cfg["build"]["sizes"]
     builder = Builder(cfg, args.verbose)
-    textures, extras = discover(args.only)
+    textures, extras, hand = discover(args.only)
+    generated, overridden = generate_families(hand, args.only)
+    textures = sorted(textures + generated, key=lambda t: t.rel)
     if not textures:
         sys.exit("no textures matched")
     BUILD.mkdir(exist_ok=True)
@@ -357,7 +405,8 @@ def main():
         bc7 = Bc7Checker(CACHE, CACHE_VERSION)
         warn_psnr = cfg.get("bc7", {}).get("warn_psnr", 35.0)
     name, version = cfg["pack"]["name"], cfg["pack"]["version"]
-    print(f"{name} {version}: {len(textures)} textures, {len(extras)} other files, sizes {sizes}")
+    print(f"{name} {version}: {len(textures)} textures ({len(generated)} from families, "
+          f"{len(overridden)} family outputs hand-drawn instead), {len(extras)} other files, sizes {sizes}")
 
     for size in sizes:
         with ThreadPoolExecutor(args.jobs) as pool:

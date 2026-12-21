@@ -1,0 +1,117 @@
+# Wood family: one template drawing per part, coloured per wood at build time.
+#
+# Each template in src/templates/wood/ is drawn in oak's colours, listed under
+# [slots]. For every [variant.*] the build replaces each slot colour with the
+# variant's colour of the same name and renders the result as a normal
+# texture. A hand-drawn SVG at the same path in src/assets always wins, so a
+# wood whose part needs its own drawing (jungle planks, birch bark...) just
+# gets a file there.
+#
+# Output names may use {name} (the variant's key) and any string field of the
+# variant, e.g. {log}: "log" for trees, "stem" for nether fungi.
+
+[slots]
+light = "#af874c"     # plank face
+dark = "#836638"      # grain, gaps between planks, rings
+bark = "#977748"      # rim of the log top
+stripped = "#816c3a"  # rim of the stripped log top
+
+[template.planks]
+svg = "src/templates/wood/planks.svg"
+output = "textures/block/{name}_planks.png"
+
+[template.log_top]
+svg = "src/templates/wood/log_top.svg"
+output = "textures/block/{name}_{log}_top.png"
+
+[template.stripped_log_top]
+svg = "src/templates/wood/log_top.svg"
+output = "textures/block/stripped_{name}_{log}_top.png"
+# This part draws the template's bark rim in the variant's stripped colour.
+swap = { bark = "stripped" }
+
+[template.stripped_log]
+svg = "src/templates/wood/stripped_log.svg"
+output = "textures/block/stripped_{name}_{log}.png"
+
+# Existing woods: light, dark and bark are the colours of the original
+# hand-drawn textures. stripped (all woods) and every colour of the new woods
+# are proposals: vanilla's average colours mapped through the shift that
+# takes vanilla oak, spruce, birch, acacia and dark oak to this pack's.
+
+[variant.oak]
+log = "log"
+light = "#af874c"
+dark = "#836638"
+bark = "#977748"
+stripped = "#816c3a"
+
+[variant.spruce]
+log = "log"
+light = "#835218"
+dark = "#4e371f"
+bark = "#301f0c"
+stripped = "#463b21"
+
+[variant.birch]
+log = "log"
+light = "#cfc277"
+dark = "#aa9960"
+bark = "#eceae8"
+stripped = "#ae9756"
+
+[variant.jungle]
+log = "log"
+light = "#b1805c"
+dark = "#725035"
+bark = "#86682a"
+stripped = "#9d8346"
+
+[variant.acacia]
+log = "log"
+light = "#af6a48"
+dark = "#8c5c3d"
+bark = "#706a60"
+stripped = "#985d38"
+
+[variant.dark_oak]
+log = "log"
+light = "#492f17"
+dark = "#2d1d0d"
+bark = "#3f311d"
+stripped = "#362d1e"
+
+[variant.mangrove]
+log = "log"
+light = "#7f4235"
+dark = "#612222"
+bark = "#55442a"
+stripped = "#70302e"
+
+[variant.cherry]
+log = "log"
+light = "#e7c2a6"
+dark = "#d4927d"
+bark = "#331e28"
+stripped = "#cc8574"
+
+[variant.pale_oak]
+log = "log"
+light = "#f2edcf"
+dark = "#c3b7a2"
+bark = "#5f5452"
+stripped = "#faf7d7"
+
+[variant.crimson]
+log = "stem"
+light = "#773a4d"
+dark = "#42222f"
+bark = "#5d1d23"
+stripped = "#863b51"
+
+[variant.warped]
+log = "stem"
+light = "#347e6d"
+dark = "#183f38"
+bark = "#3a3c4f"
+stripped = "#359381"

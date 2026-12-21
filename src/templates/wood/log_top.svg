@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>log top (wood family template, drawn in oak colours)</title>
+  <rect width="128" height="128" fill="#977748"/>
+  <rect x="8" y="8" width="112" height="112" rx="8" fill="#af874c"/>
+  <rect x="40" y="40" width="48" height="48" rx="24" fill="none" stroke="#836638" stroke-width="8" stroke-linecap="round"/>
+  <rect x="24" y="24" width="80" height="80" rx="16" fill="none" stroke="#836638" stroke-width="8" stroke-linecap="round"/>
+</svg>

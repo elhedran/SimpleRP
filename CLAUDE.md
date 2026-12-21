@@ -13,4 +13,8 @@ Check every new texture with
 `python3 build.py --sizes 16,128 --only 'block/<name>' --preview` and look at
 the previews before committing.
 
+Textures that differ only in colour come from families (src/families/*.toml,
+templates in src/templates/<family>/; README "Families"): add a variant or
+edit a template rather than copying an SVG per colour.
+
 The pack is vanilla only: no mod namespaces under src/assets.

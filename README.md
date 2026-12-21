@@ -44,7 +44,8 @@ pack.toml                 pack name, version, formats, sizes, palette caps
 build.py                  the build
 src/assets/minecraft/     sources, laid out exactly like the pack
 src/pack.png              pack icon
-src/templates/            starting canvases and the shared palette
+src/templates/            starting canvases, the shared palette, family templates
+src/families/<name>.toml  families: one template drawing, coloured per variant
 src/legacy/               textures with no 1.21 equivalent, kept for reference
 data/vanilla/<ver>.txt    vanilla texture names, for coverage and name checks
 tools/                    helper scripts and pinned tool versions
@@ -60,6 +61,24 @@ A block SVG is 128×128 user units; a larger canvas is scaled in proportion
 (e.g. a 128×512 SVG becomes a 4-frame animation strip). Colormaps
 (`textures/colormap/`) are read by the game at a fixed 256×256, so they are
 rendered at their own size and never quantised.
+
+# Families
+
+Blocks that differ only in colour are drawn once. A family file in
+`src/families/` names template SVGs (in `src/templates/<family>/`), the
+colours each template is drawn in (`[slots]`), and a colour set per variant;
+the build swaps the colours and renders one texture per variant and template.
+`src/families/wood.toml` generates planks, log tops, stripped logs and
+stripped log tops for all eleven tree and fungus woods from four drawings.
+
+- To add a variant (a new wood), add a `[variant.<name>]` with its colours.
+- To change a part for every variant, edit its template (drawn in the slot
+  colours, so it opens looking like oak).
+- To give one variant its own drawing, put a hand-drawn SVG at the output
+  path in `src/assets`; it replaces the generated one (birch's log top does).
+- To add a part, add a `[template.<part>]` with its SVG and output pattern.
+
+Generated SVGs are written to `build/generated/` and never committed.
 
 # Building
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>stripped log side (wood family template, drawn in oak colours)</title>
+  <!-- Bare wood: the plank colour with soft vertical grain in the grain colour.
+       Streak edges sit on the 8-unit grid; the blur keeps them one colour ramp. -->
+  <defs>
+    <filter id="soft" x="-0.5" y="-0.1" width="2" height="1.2">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="#af874c"/>
+  <g fill="#836638" filter="url(#soft)">
+    <rect x="16" y="-16" width="8" height="160"/>
+    <rect x="48" y="-16" width="16" height="160" opacity="0.6"/>
+    <rect x="88" y="-16" width="8" height="160"/>
+    <rect x="112" y="-16" width="8" height="160" opacity="0.6"/>
+  </g>
+</svg>

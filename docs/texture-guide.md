@@ -89,9 +89,14 @@ A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
 ### 6. Consistency across a family
 
 - Variants (16 dye colours, wood types, ore on stone and deepslate) share
-  one drawing and differ only in colours, taken from the family palette in
-  `src/templates/palette.svg`. This keeps the family consistent and makes new
-  variants a recolour.
+  one drawing and differ only in colours. Draw the shared drawing once as a
+  family template (README, "Families"): `src/templates/<family>/<part>.svg`,
+  using only the family's slot colours from `src/families/<family>.toml`
+  (the wood templates use oak's light, dark, bark and stripped). Any colour
+  that isn't a slot stays the same in every variant.
+- A template must look right in every variant, not only the one it is drawn
+  in: check the family sheet at 128x and 16x for the darkest and lightest
+  variants (dark oak and pale oak for wood) before committing.
 
 ### 7. Animation
 
