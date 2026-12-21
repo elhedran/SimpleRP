@@ -1,0 +1,38 @@
+# Sand family: the original sand and sandstone drawings (src/templates/sand/),
+# rendered as they are for sand and moved to red for red sand. Instead of slot
+# colours, the red variant uses `recolour`: every colour in a template moves the
+# way `from` moves to `to` (in OKLab), so the drawings' many creams keep their
+# lights and darks. from/to are the vanilla sand and red sand average colours.
+
+[slots]
+
+[template.sand]
+svg = "src/templates/sand/sand.svg"
+output = "textures/block/{prefix}sand.png"
+
+[template.sandstone]
+svg = "src/templates/sand/sandstone.svg"
+output = "textures/block/{prefix}sandstone.png"
+
+[template.sandstone_top]
+svg = "src/templates/sand/sandstone_top.svg"
+output = "textures/block/{prefix}sandstone_top.png"
+
+[template.sandstone_bottom]
+svg = "src/templates/sand/sandstone_bottom.svg"
+output = "textures/block/{prefix}sandstone_bottom.png"
+
+[template.cut_sandstone]
+svg = "src/templates/sand/cut_sandstone.svg"
+output = "textures/block/cut_{prefix}sandstone.png"
+
+[template.chiseled_sandstone]
+svg = "src/templates/sand/chiseled_sandstone.svg"
+output = "textures/block/chiseled_{prefix}sandstone.png"
+
+[variant.sand]
+prefix = ""
+
+[variant.red]
+prefix = "red_"
+recolour = { from = "#dbcfa3", to = "#be6621" }

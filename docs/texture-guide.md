@@ -313,6 +313,17 @@ dark #3f3f46, mid #4f4f57, light #5f5f68, highlight #7a7a84.
 - Reinforced deepslate has pale bone corner braces (#d4d8b4) with teal rivets, around a
   panel: a lens on the top, slots on the side, four bolts on the bottom.
 
+### Red sand: the sand drawings, recoloured
+
+Red sand and red sandstone are the original sand drawings moved to red with the
+family `recolour` option (src/families/sand.toml): every colour moves the way vanilla's
+average sand (#dbcfa3) moves to its average red sand (#be6621). Lightness scales,
+chroma and hue shift, and near-greys turn less, so white highlights become a pale
+dusty orange rather than pink. Because our sand and sandstone are paler than
+vanilla's, ours come out a lighter terracotta than vanilla's red sand; this keeps
+the pair in step with our sand. Use `recolour` when a drawing has too many
+shades for slots; use slots when a variant needs particular colours.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

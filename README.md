@@ -81,6 +81,10 @@ host texture (`under`), so stone and deepslate ores share their deposits.
 grate, door, trapdoor, bars, chain, bulb (four states), lantern (animated)
 and lightning rod in all four oxidation stages (waxed blocks use the same
 textures).
+`src/families/sand.toml` renders the original sand and sandstone drawings
+as they are and, for red sand, moves every colour in them by one shift
+(`recolour = { from, to }` on a variant, done in OKLab), so drawings with
+many shades need no slot list.
 
 - To add a variant (a new wood), add a `[variant.<name>]` with its colours.
 - To change a part for every variant, edit its template (drawn in the slot

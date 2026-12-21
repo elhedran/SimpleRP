@@ -29,6 +29,7 @@ import fnmatch
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -169,13 +170,63 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                             continue  # the template doesn't use this slot
                         sys.exit(f"error: {spec.relative_to(ROOT)}: variant {vname} has no colour '{source}'")
                     colour[tcol] = var[source]
-                text = HEX.sub(lambda m: colour.get(m.group(0).lower(), m.group(0)), svg_text)
+                shift = var.get("recolour")
+                def swap_colour(m):
+                    c = m.group(0).lower()
+                    if c in colour:
+                        return colour[c]
+                    return recolour(c, shift["from"], shift["to"]) if shift else m.group(0)
+                text = HEX.sub(swap_colour, svg_text)
                 out = BUILD / "generated" / "minecraft" / (rel[:-4] + ".svg")
                 out.parent.mkdir(parents=True, exist_ok=True)
                 if not out.exists() or out.read_text() != text:
                     out.write_text(text)
                 textures.append(Texture(out, "minecraft", rel, *svg_size(out), under=under))
     return textures, overridden, undrawn
+
+
+def _oklab(hexcol: str) -> tuple[float, float, float]:
+    def lin(c):
+        c /= 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(hexcol[i:i + 2], 16)) for i in (1, 3, 5))
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    return (0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s)
+
+
+def _hex(L: float, a: float, b: float) -> str:
+    l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    rgb = (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+           -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+           -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+    def enc(c):
+        c = min(1.0, max(0.0, c))
+        c = 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+        return round(c * 255)
+    return "#" + "".join(f"{enc(c):02x}" for c in rgb)
+
+
+def recolour(col: str, src: str, dst: str) -> str:
+    """Move a colour the way `src` moves to `dst`, in OKLab's polar form: lightness
+    scales by the ratio, chroma shifts by the difference, and hue turns by the
+    difference (less for near-greys, whose hue means little). `src` lands exactly on
+    `dst`, and the template's lights, darks and tints keep their place around it."""
+    def polar(c):
+        L, a, b = _oklab(c)
+        return L, math.hypot(a, b), math.atan2(b, a)
+    L, C, h = polar(col)
+    L0, C0, h0 = polar(src)
+    L1, C1, h1 = polar(dst)
+    turn = (h - h0 + math.pi) % (2 * math.pi) - math.pi
+    h2 = h1 + turn * min(1.0, C / C0)
+    C2 = max(0.0, C + C1 - C0)
+    return _hex(L * L1 / L0, C2 * math.cos(h2), C2 * math.sin(h2))
 
 
 def tool_version(cmd: list[str]) -> str:
