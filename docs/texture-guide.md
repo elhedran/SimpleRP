@@ -169,14 +169,17 @@ not only the colour. Each wood has its own drawings in
 (oak's), so the family colour table still applies. Iron fittings are fixed
 greys (#5a5a5a, #8c8c8c). Doors and trapdoors are cutouts (`[alpha]` in
 `pack.toml`), so windows can be any shape: acacia's diamonds are true
-diagonals, not 8-unit steps (an earlier stepped version was rejected).
+diagonals, not 8-unit steps (earlier stepped and checkerboard versions were
+rejected). Draw dark bars around a hole 2 units wider than the hole's mask,
+so the antialiased edge left after the alpha snap is solid bar colour, not a
+light fringe.
 
 | Wood | Door | Trapdoor |
 |---|---|---|
 | Oak | Two windows over a tall raised panel, handle | Frame with 2×2 windows |
 | Spruce | Four equal boards, iron straps with rivets every 64 units, no window | Boards with two iron straps |
 | Birch | Two pale panels perforated with square holes every 32 units | Frame with a 3×3 grid of holes |
-| Jungle | Checkerboard lattice window (16-unit cells) over a framed panel with two carved bars | Double frame around a 5×5 checkerboard lattice |
+| Jungle | Diagonal lattice window (true 45° bars every 24 units) over a panel with the same lattice carved in, continuous across the join | Double frame around a lattice window |
 | Acacia | Horizontal slats every 32 units; a diamond window ringed in dark, the same ring as an inlay below | Slats with a ringed diamond window |
 | Dark oak | Heavy 16-unit frame, one small square window, a thick rail across the lower half | Heavy frame with one small window |
 
