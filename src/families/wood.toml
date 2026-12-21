@@ -34,6 +34,21 @@ swap = { bark = "stripped" }
 svg = "src/templates/wood/stripped_log.svg"
 output = "textures/block/stripped_{name}_{log}.png"
 
+# Doors and trapdoors: each wood has its own design (src/templates/wood/doors/
+# <wood>/), still drawn in the slot colours so the colours below apply. A wood
+# without a design yet is reported by the build and left to vanilla.
+[template.door_top]
+svg = "src/templates/wood/doors/{name}/door_top.svg"
+output = "textures/block/{name}_door_top.png"
+
+[template.door_bottom]
+svg = "src/templates/wood/doors/{name}/door_bottom.svg"
+output = "textures/block/{name}_door_bottom.png"
+
+[template.trapdoor]
+svg = "src/templates/wood/doors/{name}/trapdoor.svg"
+output = "textures/block/{name}_trapdoor.png"
+
 # Existing woods: light, dark and bark are the colours of the original
 # hand-drawn textures. stripped (all woods) and every colour of the new woods
 # are proposals: vanilla's average colours mapped through the shift that

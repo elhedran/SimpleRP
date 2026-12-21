@@ -77,6 +77,10 @@ stripped log tops for all eleven tree and fungus woods from four drawings.
 - To give one variant its own drawing, put a hand-drawn SVG at the output
   path in `src/assets`; it replaces the generated one (birch's log top does).
 - To add a part, add a `[template.<part>]` with its SVG and output pattern.
+- When each variant needs its own design but should keep the family colours
+  (wood doors and trapdoors), put `{name}` in the template's `svg` path; each
+  variant then uses its own drawing, still in the slot colours. Variants
+  without a drawing yet are listed at the end of the build.
 
 Generated SVGs are written to `build/generated/` and never committed.
 

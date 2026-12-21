@@ -130,16 +130,17 @@ def discover(only: str | None) -> tuple[list[Texture], list[Path], set[str]]:
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
 
 
-def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], list[str]]:
+def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], list[str], list[str]]:
     """Render each family template once per variant into build/generated, swapping the
-    template's slot colours for the variant's. Returns the textures and the paths left
-    to a hand-drawn source."""
-    textures, overridden = [], []
+    template's slot colours for the variant's. A template path may use {name} and the
+    variant's fields too, giving each variant its own drawing in the shared colours.
+    Returns the textures, the paths left to a hand-drawn source, and the outputs with
+    no drawing yet."""
+    textures, overridden, undrawn = [], [], []
     for spec in sorted(FAMILIES.glob("*.toml")):
         fam = tomllib.loads(spec.read_text())
         slots = {k: v.lower() for k, v in fam["slots"].items()}
         for tname, tmpl in fam["template"].items():
-            svg_text = (ROOT / tmpl["svg"]).read_text()
             swap = tmpl.get("swap", {})
             for vname, var in fam["variant"].items():
                 fields = {k: v for k, v in var.items() if isinstance(v, str)}
@@ -147,8 +148,13 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                 if rel in hand:
                     overridden.append(rel)
                     continue
+                svg_path = ROOT / tmpl["svg"].format(name=vname, **fields)
+                if not svg_path.exists():
+                    undrawn.append(rel)
+                    continue
                 if only and not fnmatch.fnmatch(rel, f"*{only}*"):
                     continue
+                svg_text = svg_path.read_text()
                 # template colour -> variant colour, in one pass so replacements never chain
                 colour = {}
                 for slot, tcol in slots.items():
@@ -162,7 +168,7 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                 if not out.exists() or out.read_text() != text:
                     out.write_text(text)
                 textures.append(Texture(out, "minecraft", rel, *svg_size(out)))
-    return textures, overridden
+    return textures, overridden, undrawn
 
 
 def tool_version(cmd: list[str]) -> str:
@@ -392,7 +398,7 @@ def main():
     sizes = [int(s) for s in args.sizes.split(",")] if args.sizes else cfg["build"]["sizes"]
     builder = Builder(cfg, args.verbose)
     textures, extras, hand = discover(args.only)
-    generated, overridden = generate_families(hand, args.only)
+    generated, overridden, undrawn = generate_families(hand, args.only)
     textures = sorted(textures + generated, key=lambda t: t.rel)
     if not textures:
         sys.exit("no textures matched")
@@ -454,6 +460,9 @@ def main():
 
     if not args.only:
         coverage(cfg, textures, report)
+    if undrawn and not args.only:
+        print(f"\n{len(undrawn)} family outputs have no per-variant drawing yet, e.g. "
+              f"{', '.join(Path(u).stem for u in undrawn[:4])}")
     if report.warnings:
         print(f"\n{len(report.warnings)} warning(s):")
         for w in report.warnings:

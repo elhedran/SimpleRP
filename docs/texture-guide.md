@@ -146,6 +146,25 @@ back and frame) and gains from 32x up. The owner chose the look over the
 bookshelf drawing reaches 35 dB there; that is acceptable when the cause is
 structure, not detail.
 
+### Decision: doors and trapdoors have a design per wood
+
+A single door design recoloured per wood was tried and rejected: in vanilla
+the door and trapdoor are each wood's signature, so the style must differ,
+not only the colour. Each wood has its own drawings in
+`src/templates/wood/doors/<wood>/`, drawn in the wood family's slot colours
+(oak's), so the family colour table still applies. Iron fittings are fixed
+greys (#5a5a5a, #8c8c8c). Every edge and hole is on the 8-unit grid, so 16x
+is pixel-perfect and holes are fully transparent.
+
+| Wood | Door | Trapdoor |
+|---|---|---|
+| Oak | Two windows over a tall raised panel, handle | Frame with 2×2 windows |
+| Spruce | Four equal boards, iron straps with rivets every 64 units, no window | Boards with two iron straps |
+| Birch | Two pale panels perforated with square holes every 32 units | Frame with a 3×3 grid of holes |
+
+Patterns that cross from the door's top half to its bottom half keep one
+spacing across the join (straps, holes), so the door reads as one piece.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
