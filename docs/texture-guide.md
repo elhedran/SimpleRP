@@ -296,6 +296,23 @@ and grain clusters (rich at 128x, speckle at 16x, gold 32.9 dB). Rounded
 grains were also tried for redstone and read as berries. BC7 at 32x: all
 ores 35.5 dB or better.
 
+### Deepslate: one blue-grey ramp, the stone shapes darker
+
+Deepslate is the stone family drawn darker and cooler, in one ramp: gap #2a2a30,
+dark #3f3f46, mid #4f4f57, light #5f5f68, highlight #7a7a84.
+
+- `deepslate` is wavy horizontal strata with short dark seams, like vanilla's layers.
+  It is also the host that `ore.toml` draws the deepslate ores over, so a change
+  to it changes all eight deepslate ores.
+- `deepslate_top` is the end grain: soft flakes and a few dark pits.
+- `cobbled_deepslate` is angular stones (a wrapped Voronoi), each lit from the top left.
+  Our cobblestone uses rounded stones; deepslate breaks sharper.
+- Bricks and tiles keep their gaps 8 units wide on the 8-unit grid (rule 8). With
+  4-unit gaps the tiles turned to mush at 16x; at 8 units each gap is one clean pixel.
+  Cracks sit inside a brick or tile, never across a gap, and vanish at 16x (that is fine).
+- Reinforced deepslate has pale bone corner braces (#d4d8b4) with teal rivets, around a
+  panel: a lens on the top, slots on the side, four bolts on the bottom.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
