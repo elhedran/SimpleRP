@@ -99,6 +99,17 @@ A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
   Frames go in a vertical strip (a 128×512 canvas is 4 frames) with a
   `<name>.png.mcmeta` file next to the SVG.
 
+### Worked example: the bookshelf
+
+`bookshelf.svg` was redrawn on the grid. Every spine edge is a multiple of
+8 units (books are 8 or 16 wide, tops at y 8, 16, 24…), each 32-unit column
+holds one book hue, and labels are a lighter band of their own book rather
+than a separate grey. At 16x its BC7 score went from 25.2 to 29.9 dB and at
+128x the PNG from 1.5 KB to 1.0 KB. It stays below 35 dB at 16x because
+every 4×4 tile there also holds the wooden frame and the dark back: some
+textures can't reach the target at 16x, and that is acceptable when the
+cause is structure, not detail.
+
 ## SVG file rules (any editor)
 
 - Canvas exactly `width="128" height="128"` with `viewBox="0 0 128 128"`
@@ -130,8 +141,7 @@ python3 build.py --sizes 16,128 --only 'block/<name>' --bc7
 `build/bc7-16x.txt` gives the texture's PSNR after BC7 (aim for 35 dB or more
 at 16x, 40 or more at 128x) and `build/bc7-preview-16x.png` shows where it
 changed. The current worst offenders, at 16x, are multi-hue plants (rose bush,
-peony, blue orchid, azure bluet), the bookshelf's coloured spines and the
-gem ores: all many hues in a small area, rule 1. Cutout plants also show
+peony, blue orchid, azure bluet) and the gem ores: all many hues in a small area, rule 1. Cutout plants also show
 alpha errors of 30–60 because their edges are soft, rule 4.
 
 ## Checklist
