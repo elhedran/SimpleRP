@@ -365,6 +365,17 @@ texture: a rimmed lid with a lighter panel, a dark seam, a darker foot.
   is shared, so it has a plain pale head with two eyes, the same in every colour.
 - Entity names put the colour last (`shulker_red`), hence the `suffix` field in dye.toml.
 
+### Stone family: the stone style, a grain per rock
+
+Andesite, diorite, granite and calcite follow the original stone.svg: a flat base with
+soft, low-contrast blotches. Each adds its own grain, kept low-contrast so the blocks
+sit together: andesite has flattened streaks and a few flecks, diorite dark and light
+crystals, granite dark and pale crystals on pink, calcite faint curved veins.
+Polished forms (andesite, diorite, granite) are a bevelled slab (dark edge, light top-left
+edge, as polished deepslate) with the grain at half strength. Smooth stone is the bevel
+alone; its slab side is two bevelled halves. Chiseled stone bricks use stone_bricks'
+colours: a carved ring in a square panel between two thin bricks.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
