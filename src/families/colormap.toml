@@ -1,0 +1,14 @@
+# Colour maps made from another map. dry_foliage (leaf litter and other dry plants)
+# is our foliage map moved the way vanilla's foliage map (average #5fa246) moves to
+# vanilla's dry_foliage map (average #96693e), with `recolour` (see sand.toml), so the
+# two maps keep the same layout of light and dark across temperature and rainfall.
+
+[slots]
+
+[template.dry]
+svg = "src/assets/minecraft/textures/colormap/{source}.svg"
+output = "textures/colormap/{name}.png"
+
+[variant.dry_foliage]
+source = "foliage"
+recolour = { from = "#5fa246", to = "#96693e" }

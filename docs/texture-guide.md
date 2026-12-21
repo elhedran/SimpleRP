@@ -406,7 +406,8 @@ is multiplied too.
 - `colormap/grass`: grass block top and side overlay, short and tall grass, ferns, bush,
   sugar cane.
 - `colormap/foliage`: oak, jungle, acacia, dark oak and mangrove leaves, vines.
-- `colormap/dry_foliage`: leaf litter (issue #50; the map is not drawn yet).
+- `colormap/dry_foliage`: leaf litter. Made from our foliage map with `recolour`
+  (src/families/colormap.toml), moved as vanilla's foliage map moves to its dry one.
 - Fixed tints: birch and spruce leaves, lily pad, redstone dust (by power), melon and
   pumpkin stems (by age), water.
 
