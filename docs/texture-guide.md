@@ -386,6 +386,16 @@ tuff and chiseled tuff bricks have Greek-key bands top and bottom (crisp right a
 chiseled tuff has carved scrolls between them, its top a square spiral. The keys become
 a dotted band at 16x; that is accepted.
 
+### Storage blocks: one look per kind of material
+
+- Metal blocks (iron, gold, netherite) are the copper block's riveted plate with its glare,
+  recoloured with `recolour` (src/families/metal.toml), so all four metals match.
+- Gem blocks (diamond, emerald, lapis, redstone) are a 2x2 of table-cut gem tiles in the
+  ore ramps: four bevel facets shaded by facing (top lit, sides mid, bottom dark), a lit
+  table and a glint. Lapis has gold flecks and redstone sparks, as on their ores.
+- Raw blocks (iron, gold, copper) are a pile of rounded lumps in the ore's metal
+  colour, one script for all three (raw copper adds its patina spots).
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

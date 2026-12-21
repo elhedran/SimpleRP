@@ -1,0 +1,19 @@
+# Metal storage blocks: the copper block drawing (src/templates/copper/block.svg),
+# a riveted plate with a glare, recoloured from unoxidised copper to each metal with
+# `recolour` (see sand.toml). The patina layers in the drawing are copper's own colour
+# at this stage, so they recolour to the plate and stay invisible.
+
+[slots]
+
+[template.block]
+svg = "src/templates/copper/block.svg"
+output = "textures/block/{name}_block.png"
+
+[variant.iron]
+recolour = { from = "#c06b4f", to = "#d8d8d8" }
+
+[variant.gold]
+recolour = { from = "#c06b4f", to = "#f2c834" }
+
+[variant.netherite]
+recolour = { from = "#c06b4f", to = "#4a4446" }
