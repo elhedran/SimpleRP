@@ -42,6 +42,7 @@ cutout = [
   "textures/block/*copper_grate.png", "textures/block/*copper_bars.png", "textures/block/*copper_chain.png",
   "textures/block/*copper_lantern.png", "textures/block/*lightning_rod.png", "textures/block/*torch.png",
   "textures/block/*_coral.png", "textures/block/*_coral_fan.png",
+  "textures/entity/shulker/shulker*.png",
 ]
 threshold = 128
 

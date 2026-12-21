@@ -351,6 +351,20 @@ Rails are planks seen edge-on (lit top, dark lip); the back wall is the dark slo
 in shade, with posts where a row ends and two dividers on a shelf that is not powered.
 Only slot colours and black/white overlays are used, so all twelve woods recolour.
 
+### Shulker boxes: the entity sheet
+
+A placed shulker box (and its item) is drawn from `textures/entity/shulker/`, not the
+block texture. The template (src/templates/dye/shulker_entity.svg) is vanilla's 64x64
+UV layout on a 512 canvas, 8 units per texel, so it renders at four times block size.
+It uses only the `shulker` slot colour and black/white overlays, matching the block
+texture: a rimmed lid with a lighter panel, a dark seam, a darker foot.
+
+- The lid's sides overlap the base's by 4 texels. That strip of the lid is transparent
+  (cutout), as in vanilla, so the base shows there instead of fighting it.
+- The head (bottom left) belongs to the shulker mob. Mobs are out of scope, but the sheet
+  is shared, so it has a plain pale head with two eyes, the same in every colour.
+- Entity names put the colour last (`shulker_red`), hence the `suffix` field in dye.toml.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

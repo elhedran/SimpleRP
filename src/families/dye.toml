@@ -42,18 +42,27 @@ svg = "src/templates/dye/candle_lit.svg"
 output = "textures/block/{prefix}candle_lit.png"
 
 # Shulker box block texture: used only for break particles. The placed box
-# and the item use textures/entity/shulker/, which this does not change.
+# and the item use textures/entity/shulker/ (template.shulker_entity below).
 [template.shulker_box]
 svg = "src/templates/dye/shulker_box.svg"
 output = "textures/block/{prefix}shulker_box.png"
 
+# Shulker entity texture: the placed box, the item and the shulker mob all use it.
+# Vanilla's 64x64 UV layout, drawn on a 512 canvas (see the template's comment).
+# Entity names put the colour last, hence {suffix}.
+[template.shulker_entity]
+svg = "src/templates/dye/shulker_entity.svg"
+output = "textures/entity/shulker/shulker{suffix}.png"
+
 [variant.undyed]
 prefix = ""
+suffix = ""
 candle = "#f6dba6"
 shulker = "#8b608b"
 
 [variant.white]
 prefix = "white_"
+suffix = "_white"
 wool = "#e9ecec"
 concrete = "#cfd5d6"
 powder = "#e1e3e3"
@@ -62,6 +71,7 @@ shulker = "#d7dcdd"
 
 [variant.orange]
 prefix = "orange_"
+suffix = "_orange"
 wool = "#f07613"
 concrete = "#e06100"
 powder = "#e3831f"
@@ -70,6 +80,7 @@ shulker = "#ea6a08"
 
 [variant.magenta]
 prefix = "magenta_"
+suffix = "_magenta"
 wool = "#bd44b3"
 concrete = "#a9309f"
 powder = "#c053b8"
@@ -78,6 +89,7 @@ shulker = "#ad36a3"
 
 [variant.light_blue]
 prefix = "light_blue_"
+suffix = "_light_blue"
 wool = "#3aafd9"
 concrete = "#2389c6"
 powder = "#4ab4d5"
@@ -86,6 +98,7 @@ shulker = "#31a3d4"
 
 [variant.yellow]
 prefix = "yellow_"
+suffix = "_yellow"
 wool = "#f8c527"
 concrete = "#f0af15"
 powder = "#e8c736"
@@ -94,6 +107,7 @@ shulker = "#f8bc1d"
 
 [variant.lime]
 prefix = "lime_"
+suffix = "_lime"
 wool = "#70b919"
 concrete = "#5ea818"
 powder = "#7dbd29"
@@ -102,6 +116,7 @@ shulker = "#63ac17"
 
 [variant.pink]
 prefix = "pink_"
+suffix = "_pink"
 wool = "#ed8dac"
 concrete = "#d5658e"
 powder = "#e499b5"
@@ -110,6 +125,7 @@ shulker = "#e6799d"
 
 [variant.gray]
 prefix = "gray_"
+suffix = "_gray"
 wool = "#3e4447"
 concrete = "#36393d"
 powder = "#4c5154"
@@ -118,6 +134,7 @@ shulker = "#373a3e"
 
 [variant.light_gray]
 prefix = "light_gray_"
+suffix = "_light_gray"
 wool = "#8e8e86"
 concrete = "#7d7d73"
 powder = "#9a9a94"
@@ -126,6 +143,7 @@ shulker = "#7c7c73"
 
 [variant.cyan]
 prefix = "cyan_"
+suffix = "_cyan"
 wool = "#158991"
 concrete = "#157788"
 powder = "#24939d"
@@ -134,6 +152,7 @@ shulker = "#147987"
 
 [variant.purple]
 prefix = "purple_"
+suffix = "_purple"
 wool = "#792aac"
 concrete = "#64209c"
 powder = "#8337b1"
@@ -142,6 +161,7 @@ shulker = "#67209c"
 
 [variant.blue]
 prefix = "blue_"
+suffix = "_blue"
 wool = "#35399d"
 concrete = "#2c2e8f"
 powder = "#464aa6"
@@ -150,6 +170,7 @@ shulker = "#2b2d8c"
 
 [variant.brown]
 prefix = "brown_"
+suffix = "_brown"
 wool = "#724728"
 concrete = "#603b1f"
 powder = "#7d5435"
@@ -158,6 +179,7 @@ shulker = "#6a4223"
 
 [variant.green]
 prefix = "green_"
+suffix = "_green"
 wool = "#546d1b"
 concrete = "#495b24"
 powder = "#61771c"
@@ -166,6 +188,7 @@ shulker = "#4f641f"
 
 [variant.red]
 prefix = "red_"
+suffix = "_red"
 wool = "#a12722"
 concrete = "#8e2020"
 powder = "#a83632"
@@ -174,6 +197,7 @@ shulker = "#8c1f1e"
 
 [variant.black]
 prefix = "black_"
+suffix = "_black"
 wool = "#141519"
 concrete = "#080a0f"
 powder = "#191a1f"

@@ -74,7 +74,8 @@ stripped log tops for all eleven tree and fungus woods from four drawings,
 a door and trapdoor design per wood, and shelves for every wood and bamboo
 (the shelf template is a 256-unit face atlas, rendered at twice block size).
 `src/families/dye.toml` generates wool, concrete, concrete powder, candles
-(unlit and lit) and shulker box particles in the 16 dye colours, plus the
+(unlit and lit), shulker box particles and the shulker entity textures (the
+placed box, on vanilla's 64x64 entity layout) in the 16 dye colours, plus the
 undyed candle and shulker box (carpets use the wool texture). A template can
 `skip` variants, and a variant only needs the colours its templates use.
 `src/families/ore.toml` draws each ore's mineral once and renders it over a
