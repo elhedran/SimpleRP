@@ -182,6 +182,8 @@ light fringe.
 | Jungle | Diagonal lattice window (true 45° bars every 24 units) over a panel with the same lattice carved in, continuous across the join | Double frame around a lattice window |
 | Acacia | Horizontal slats every 32 units; a diamond window ringed in dark, the same ring as an inlay below | Slats with a ringed diamond window |
 | Dark oak | Heavy 16-unit frame, one small square window, a thick rail across the lower half | Heavy frame with one small window |
+| Mangrove | Vertical boards; a window split by an X of bars over an X-braced lower panel | Heavy frame and X brace, four triangular openings |
+| Cherry | Curves: an arched window with a sill over a five-petal blossom carved into the panel | Five round petal holes in a disc |
 
 Patterns that cross from the door's top half to its bottom half keep one
 spacing across the join (straps, holes), so the door reads as one piece.

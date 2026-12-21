@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>cherry trapdoor (wood family, drawn in oak slot colours)</title>
+  <defs><mask id="holes"><rect width="128" height="128" fill="white"/><circle cx="64.00" cy="40.00" r="13" fill="black"/><circle cx="86.83" cy="56.58" r="13" fill="black"/><circle cx="78.11" cy="83.42" r="13" fill="black"/><circle cx="49.89" cy="83.42" r="13" fill="black"/><circle cx="41.17" cy="56.58" r="13" fill="black"/></mask></defs>
+  <g mask="url(#holes)"><rect x="0" y="0" width="128" height="128" fill="#af874c"/><rect x="0" y="0" width="128" height="8" fill="#836638"/><rect x="0" y="120" width="128" height="8" fill="#836638"/><rect x="0" y="0" width="8" height="128" fill="#836638"/><rect x="120" y="0" width="8" height="128" fill="#836638"/><circle cx="64" cy="64" r="48" fill="#836638"/></g>
+</svg>
