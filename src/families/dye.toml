@@ -4,100 +4,178 @@
 # material (the [slots] below) and shaded only with white and black overlays,
 # so every variant is one hue ramp. Colours are close to vanilla's average
 # colour for each block.
+#
+# Outputs are named {prefix}<part>: prefix is "<colour>_" for the 16 dyes and
+# "" for the undyed candle and shulker box, which have no wool or concrete
+# (those templates skip the "undyed" variant).
 
 [slots]
 wool = "#e9ecec"
 concrete = "#cfd5d6"
 powder = "#e1e3e3"
+candle = "#e4e9e9"
+shulker = "#d7dcdd"
 
 [template.wool]
 svg = "src/templates/dye/wool.svg"
-output = "textures/block/{name}_wool.png"
+output = "textures/block/{prefix}wool.png"
+skip = ["undyed"]
 
 [template.concrete]
 svg = "src/templates/dye/concrete.svg"
-output = "textures/block/{name}_concrete.png"
+output = "textures/block/{prefix}concrete.png"
+skip = ["undyed"]
 
 [template.concrete_powder]
 svg = "src/templates/dye/concrete_powder.svg"
-output = "textures/block/{name}_concrete_powder.png"
+output = "textures/block/{prefix}concrete_powder.png"
+skip = ["undyed"]
+
+# Candles: the model uses only the left 16 units of the texture (wick, top,
+# side, bottom; see the template). Candles are cutouts ([alpha] in pack.toml).
+[template.candle]
+svg = "src/templates/dye/candle.svg"
+output = "textures/block/{prefix}candle.png"
+
+[template.candle_lit]
+svg = "src/templates/dye/candle_lit.svg"
+output = "textures/block/{prefix}candle_lit.png"
+
+# Shulker box block texture: used only for break particles. The placed box
+# and the item use textures/entity/shulker/, which this does not change.
+[template.shulker_box]
+svg = "src/templates/dye/shulker_box.svg"
+output = "textures/block/{prefix}shulker_box.png"
+
+[variant.undyed]
+prefix = ""
+candle = "#f6dba6"
+shulker = "#8b608b"
 
 [variant.white]
+prefix = "white_"
 wool = "#e9ecec"
 concrete = "#cfd5d6"
 powder = "#e1e3e3"
+candle = "#e4e9e9"
+shulker = "#d7dcdd"
 
 [variant.orange]
+prefix = "orange_"
 wool = "#f07613"
 concrete = "#e06100"
 powder = "#e3831f"
+candle = "#ec6f0b"
+shulker = "#ea6a08"
 
 [variant.magenta]
+prefix = "magenta_"
 wool = "#bd44b3"
 concrete = "#a9309f"
 powder = "#c053b8"
+candle = "#ad32a4"
+shulker = "#ad36a3"
 
 [variant.light_blue]
+prefix = "light_blue_"
 wool = "#3aafd9"
 concrete = "#2389c6"
 powder = "#4ab4d5"
+candle = "#2494cf"
+shulker = "#31a3d4"
 
 [variant.yellow]
+prefix = "yellow_"
 wool = "#f8c527"
 concrete = "#f0af15"
 powder = "#e8c736"
+candle = "#e4b538"
+shulker = "#f8bc1d"
 
 [variant.lime]
+prefix = "lime_"
 wool = "#70b919"
 concrete = "#5ea818"
 powder = "#7dbd29"
+candle = "#6bb917"
+shulker = "#63ac17"
 
 [variant.pink]
+prefix = "pink_"
 wool = "#ed8dac"
 concrete = "#d5658e"
 powder = "#e499b5"
+candle = "#e1729a"
+shulker = "#e6799d"
 
 [variant.gray]
+prefix = "gray_"
 wool = "#3e4447"
 concrete = "#36393d"
 powder = "#4c5154"
+candle = "#576667"
+shulker = "#373a3e"
 
 [variant.light_gray]
+prefix = "light_gray_"
 wool = "#8e8e86"
 concrete = "#7d7d73"
 powder = "#9a9a94"
+candle = "#82847b"
+shulker = "#7c7c73"
 
 [variant.cyan]
+prefix = "cyan_"
 wool = "#158991"
 concrete = "#157788"
 powder = "#24939d"
+candle = "#108a89"
+shulker = "#147987"
 
 [variant.purple]
+prefix = "purple_"
 wool = "#792aac"
 concrete = "#64209c"
 powder = "#8337b1"
+candle = "#7325a9"
+shulker = "#67209c"
 
 [variant.blue]
+prefix = "blue_"
 wool = "#35399d"
 concrete = "#2c2e8f"
 powder = "#464aa6"
+candle = "#3c52ad"
+shulker = "#2b2d8c"
 
 [variant.brown]
+prefix = "brown_"
 wool = "#724728"
 concrete = "#603b1f"
 powder = "#7d5435"
+candle = "#7b4d2c"
+shulker = "#6a4223"
 
 [variant.green]
+prefix = "green_"
 wool = "#546d1b"
 concrete = "#495b24"
 powder = "#61771c"
+candle = "#506c14"
+shulker = "#4f641f"
 
 [variant.red]
+prefix = "red_"
 wool = "#a12722"
 concrete = "#8e2020"
 powder = "#a83632"
+candle = "#a62a25"
+shulker = "#8c1f1e"
 
 [variant.black]
+prefix = "black_"
 wool = "#141519"
 concrete = "#080a0f"
 powder = "#191a1f"
+candle = "#2c2b42"
+shulker = "#19191d"

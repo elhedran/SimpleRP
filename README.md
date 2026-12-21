@@ -70,8 +70,10 @@ colours each template is drawn in (`[slots]`), and a colour set per variant;
 the build swaps the colours and renders one texture per variant and template.
 `src/families/wood.toml` generates planks, log tops, stripped logs and
 stripped log tops for all eleven tree and fungus woods from four drawings.
-`src/families/dye.toml` generates wool, concrete and concrete powder in the
-16 dye colours (carpets use the wool texture).
+`src/families/dye.toml` generates wool, concrete, concrete powder, candles
+(unlit and lit) and shulker box particles in the 16 dye colours, plus the
+undyed candle and shulker box (carpets use the wool texture). A template can
+`skip` variants, and a variant only needs the colours its templates use.
 
 - To add a variant (a new wood), add a `[variant.<name>]` with its colours.
 - To change a part for every variant, edit its template (drawn in the slot

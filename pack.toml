@@ -38,6 +38,7 @@ cutout = [
   "textures/block/*_door_top.png", "textures/block/*_door_bottom.png", "textures/block/*_trapdoor.png",
   "textures/block/*_leaves.png", "textures/block/*_sapling.png", "textures/block/*rail*.png", "textures/block/iron_bars.png",
   "textures/block/ladder.png", "textures/block/vine.png",
+  "textures/block/*candle.png", "textures/block/*candle_lit.png",
 ]
 threshold = 128
 

@@ -191,7 +191,7 @@ light fringe.
 Patterns that cross from the door's top half to its bottom half keep one
 spacing across the join (straps, holes), so the door reads as one piece.
 
-### Dye colours (wool, concrete, concrete powder)
+### Dye colours (wool, concrete, candles, shulker boxes)
 
 `src/families/dye.toml` holds one colour per material per dye, close to
 vanilla's average colour for that block. Each template is drawn in white's
@@ -205,6 +205,16 @@ black. Patterns repeat or are wrapped across the edges so blocks tile:
   show a repeat when tiled.
 - Concrete powder: about 90 round grains 3–7 units across, lighter and
   darker than the base.
+- Candles: the model uses only the left 16 units of the texture (wick at
+  y 40–48, top 48–64, the four sides 64–112, bottom 112–128); the rest is
+  transparent and candles are cutouts. Each side has a highlight stripe, a
+  shadow edge and a wax drip. Lit candles have a flame-coloured wick, a
+  melted pool on top and a glow down the side in **white**, not yellow: a
+  warm glow over blue or purple wax mixes a third hue and failed BC7. Keep
+  the flame to one warm colour on the dark wick (a white tip as well dropped
+  32x below 35 dB).
+- Shulker box (block texture): break particles only; the placed box uses
+  `textures/entity/shulker/`. A darker rim, the lid seam and a lighter lid.
 
 ## How to work on a texture (for AI tools)
 

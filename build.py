@@ -142,7 +142,10 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
         slots = {k: v.lower() for k, v in fam["slots"].items()}
         for tname, tmpl in fam["template"].items():
             swap = tmpl.get("swap", {})
+            skip = set(tmpl.get("skip", []))
             for vname, var in fam["variant"].items():
+                if vname in skip:
+                    continue
                 fields = {k: v for k, v in var.items() if isinstance(v, str)}
                 rel = tmpl["output"].format(name=vname, **fields)
                 if rel in hand:
@@ -160,6 +163,8 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                 for slot, tcol in slots.items():
                     source = swap.get(slot, slot)
                     if source not in var:
+                        if tcol not in svg_text.lower():
+                            continue  # the template doesn't use this slot
                         sys.exit(f"error: {spec.relative_to(ROOT)}: variant {vname} has no colour '{source}'")
                     colour[tcol] = var[source]
                 text = HEX.sub(lambda m: colour.get(m.group(0).lower(), m.group(0)), svg_text)
