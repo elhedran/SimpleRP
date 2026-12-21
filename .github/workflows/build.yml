@@ -7,43 +7,32 @@ on:
   pull_request:
   workflow_dispatch:
 
-env:
-  RESVG_VERSION: "0.51.0"
-  OXIPNG_VERSION: "10.2.1"
-
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write  # for publishing a release on version tags
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.13"
+          python-version-file: .python-version
 
       - name: Install tools
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends pngquant
-          pip install pillow
-          mkdir -p "$HOME/bin"
-          curl -sSfL "https://github.com/linebender/resvg/releases/download/v${RESVG_VERSION}/resvg-linux-x86_64.tar.gz" \
-            | tar xz -C "$HOME/bin" resvg
-          curl -sSfL "https://github.com/oxipng/oxipng/releases/download/v${OXIPNG_VERSION}/oxipng-${OXIPNG_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
-            | tar xz --strip-components=1 -C "$HOME/bin" "oxipng-${OXIPNG_VERSION}-x86_64-unknown-linux-musl/oxipng"
+          tools/install-deps.sh "$HOME/bin"
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
       - name: Build
         run: python3 build.py --preview
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: SimpleRP-packs
           path: dist/*.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: SimpleRP-previews
           path: |

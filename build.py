@@ -149,6 +149,23 @@ class Builder:
             "oxipng": tool_version(["oxipng", "--version"]) if self.oxipng else "",
         }
 
+    def check_pins(self) -> list[str]:
+        """Warn when an installed tool differs from tools/versions.env: output may then differ from CI's."""
+        pins = dict(line.split("=", 1) for line in (ROOT / "tools" / "versions.env").read_text().splitlines()
+                    if line and not line.startswith("#"))
+        installed = {"pngquant": self.tools["pngquant"], "oxipng": self.tools["oxipng"]}
+        if self.renderer == "resvg":
+            installed["resvg"] = self.tools["renderer"]
+        warnings = []
+        for tool, out in installed.items():
+            want = pins.get(f"{tool.upper()}_VERSION")
+            if out and want and want not in re.findall(r"[0-9][0-9.]*[0-9]", out):
+                warnings.append(f"{tool} {out.split()[-1] if tool == 'oxipng' else out.split()[0]} is installed but "
+                                f"{want} is pinned in tools/versions.env (run tools/install-deps.sh)")
+        if not self.oxipng and self.opt.get("oxipng", True):
+            warnings.append("oxipng not found: files are a little larger than a CI build (run tools/install-deps.sh)")
+        return warnings
+
     def is_fixed(self, t: Texture) -> bool:
         return any(fnmatch.fnmatch(t.rel, pat) for pat in self.fixed)
 
@@ -328,7 +345,7 @@ def main():
     if not textures:
         sys.exit("no textures matched")
     BUILD.mkdir(exist_ok=True)
-    report = Report()
+    report = Report(warnings=builder.check_pins())
     name, version = cfg["pack"]["name"], cfg["pack"]["version"]
     print(f"{name} {version}: {len(textures)} textures, {len(extras)} other files, sizes {sizes}")
 

@@ -43,7 +43,7 @@ src/pack.png              pack icon
 src/templates/            starting canvases and the shared palette
 src/legacy/               textures with no 1.21 equivalent, kept for reference
 data/vanilla/<ver>.txt    vanilla texture names, for coverage and name checks
-tools/                    helper scripts
+tools/                    helper scripts and pinned tool versions
 ```
 
 A source at `src/assets/minecraft/textures/block/oak_planks.svg` becomes
@@ -60,8 +60,19 @@ rendered at their own size and never quantised.
 # Building
 
 Needs Python 3.11+, [resvg] and [pngquant]. [oxipng] is optional and makes
-the files a little smaller; Pillow (`pip install pillow`) is needed only for
-`--preview`.
+the files a little smaller; Pillow is needed only for `--preview`.
+
+Tool versions are pinned in `tools/versions.env`, Python packages in
+`requirements.txt`, and CI's Python in `.python-version`. To install exactly
+those (Rust from [rustup] is needed for pngquant, and on non-Linux-x86_64
+machines for all three):
+
+```
+tools/install-deps.sh            # into ~/.local/bin, or pass another directory
+```
+
+The build warns if an installed tool differs from its pin, since the output
+may then differ from a CI build.
 
 ```
 python3 build.py              # all sizes, zips in dist/
@@ -99,4 +110,5 @@ artifacts). Pushing a tag `vX.Y.Z` also publishes them as a release; bump
 [resvg]: https://github.com/linebender/resvg
 [pngquant]: https://pngquant.org/
 [oxipng]: https://github.com/oxipng/oxipng
+[rustup]: https://rustup.rs
 [GPL]: https://www.gnu.org/copyleft/gpl.html
