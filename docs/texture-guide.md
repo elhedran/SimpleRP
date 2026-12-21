@@ -121,6 +121,19 @@ python3 build.py --sizes 16,128 --only 'block/<name>' --preview
 Look at `build/preview-16x.png` and `build/preview-128x.png`: the 16x one
 shows lost detail, the 128x one shows banding from the palette cap.
 
+Then check GPU compression:
+
+```
+python3 build.py --sizes 16,128 --only 'block/<name>' --bc7
+```
+
+`build/bc7-16x.txt` gives the texture's PSNR after BC7 (aim for 35 dB or more
+at 16x, 40 or more at 128x) and `build/bc7-preview-16x.png` shows where it
+changed. The current worst offenders, at 16x, are multi-hue plants (rose bush,
+peony, blue orchid, azure bluet), the bookshelf's coloured spines and the
+gem ores: all many hues in a small area, rule 1. Cutout plants also show
+alpha errors of 30–60 because their edges are soft, rule 4.
+
 ## Checklist
 
 - [ ] 128×128 canvas, vanilla file name, vector only (no images, text, links)
@@ -131,4 +144,4 @@ shows lost detail, the 128x one shows banding from the palette cap.
 - [ ] Translucent textures: flat alpha per region
 - [ ] Nothing smaller than 8 units
 - [ ] Variants take colours from the family palette
-- [ ] Previewed at 16x and 128x
+- [ ] Previewed at 16x and 128x, and `--bc7` at or above 35 dB at 16x

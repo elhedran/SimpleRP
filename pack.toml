@@ -43,6 +43,12 @@ speed = 1
 [quantize.overrides]
 # "textures/block/beacon.png" = { 128 = 128 }
 
+[bc7]
+# build.py --bc7 compares each texture with how it looks after BC7 GPU
+# compression (what mods such as Tessera store). Textures below this PSNR,
+# over their visible pixels, are marked in build/bc7-<size>x.txt.
+warn_psnr = 35.0
+
 [optimize]
 # Lossless recompression with oxipng, if it is installed. Skipped otherwise.
 oxipng = true

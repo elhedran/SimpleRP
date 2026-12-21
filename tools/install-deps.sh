@@ -7,7 +7,9 @@
 # SHA-256. Elsewhere (macOS, ARM) they are built with cargo. pngquant is
 # always built with cargo (it is not released as a binary), so Rust
 # (https://rustup.rs) is needed. --locked builds with each tool's own pinned
-# dependency versions.
+# dependency versions. bc7enc (for build.py --bc7) is built from source with
+# CMake and a C++ compiler with OpenMP (on macOS, Apple's clang has no OpenMP:
+# use GCC from Homebrew, e.g. CXX=g++-15; not tested).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 source "$root/tools/versions.env"
@@ -45,7 +47,16 @@ else
 fi
 cargo_install pngquant "$PNGQUANT_VERSION"
 
+# bc7enc_rdo's ert.h uses uint8_t/uint32_t without <cstdint>; current GCC needs it included.
+git clone --quiet https://github.com/richgel999/bc7enc_rdo.git "$tmp/bc7enc_rdo"
+git -C "$tmp/bc7enc_rdo" checkout --quiet "$BC7ENC_RDO_COMMIT"
+cmake -S "$tmp/bc7enc_rdo" -B "$tmp/bc7enc_rdo/build" -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_FLAGS="-include cstdint" >/dev/null
+cmake --build "$tmp/bc7enc_rdo/build" -j "$(getconf _NPROCESSORS_ONLN)" >/dev/null
+cp "$tmp/bc7enc_rdo/build/bc7enc" "$bin/"
+
 python3 -m pip install --quiet -r "$root/requirements.txt"
 
 for tool in resvg oxipng pngquant; do echo "$("$bin/$tool" --version | head -1)"; done
+echo "bc7enc (bc7enc_rdo ${BC7ENC_RDO_COMMIT:0:8})"
 case ":$PATH:" in *":$bin:"*) ;; *) echo "add $bin to your PATH" ;; esac

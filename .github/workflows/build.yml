@@ -25,7 +25,7 @@ jobs:
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
       - name: Build
-        run: python3 build.py --preview
+        run: python3 build.py --preview --bc7
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -37,6 +37,8 @@ jobs:
           name: SimpleRP-previews
           path: |
             build/preview-*.png
+            build/bc7-*.txt
+            build/bc7-preview-*.png
             build/missing-block-textures.txt
 
       - name: Publish release

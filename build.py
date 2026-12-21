@@ -6,6 +6,7 @@
     python3 build.py --only 'block/oak*' build only matching textures (for iterating)
     python3 build.py --preview           also write contact sheets to build/preview-<size>.png
     python3 build.py --clean             delete build/ and dist/ first
+    python3 build.py --bc7               also check how textures survive BC7 GPU compression
 
 Steps for each texture and size:
   1. render the SVG with resvg (or Inkscape 1.x) at size/source_size scale,
@@ -330,6 +331,9 @@ def main():
     ap.add_argument("--sizes", help="comma-separated sizes to build (default: all in pack.toml)")
     ap.add_argument("--only", help="build only textures whose path contains this glob; no zip is written")
     ap.add_argument("--preview", action="store_true", help="write contact sheets of block textures")
+    ap.add_argument("--bc7", action="store_true",
+                    help="check each texture after BC7 compression (as GPU-compression mods store it); "
+                         "writes build/bc7-<size>x.txt and build/bc7-preview-<size>x.png")
     ap.add_argument("--clean", action="store_true", help="delete build/ and dist/ before building")
     ap.add_argument("--jobs", type=int, default=os.cpu_count(), help="parallel renders")
     ap.add_argument("-v", "--verbose", action="store_true", help="show renderer warnings")
@@ -346,6 +350,12 @@ def main():
         sys.exit("no textures matched")
     BUILD.mkdir(exist_ok=True)
     report = Report(warnings=builder.check_pins())
+    bc7 = None
+    if args.bc7:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from bc7check import Bc7Checker, write_preview, write_report
+        bc7 = Bc7Checker(CACHE, CACHE_VERSION)
+        warn_psnr = cfg.get("bc7", {}).get("warn_psnr", 35.0)
     name, version = cfg["pack"]["name"], cfg["pack"]["version"]
     print(f"{name} {version}: {len(textures)} textures, {len(extras)} other files, sizes {sizes}")
 
@@ -380,6 +390,18 @@ def main():
         print(line)
         if args.preview:
             contact_sheet(results, BUILD / f"preview-{size}x.png", size)
+        if bc7:
+            # Colormaps and other fixed-size textures are not atlas sprites: mods leave them alone.
+            checked = [r for r in results if not builder.is_fixed(r.texture)]
+            with ThreadPoolExecutor(args.jobs) as pool:
+                found = list(pool.map(lambda r: bc7.check(r.texture.rel, r.png), checked))
+            write_report(found, size, warn_psnr, BUILD / f"bc7-{size}x.txt")
+            write_preview(found, BUILD / f"bc7-preview-{size}x.png")
+            low = [f for f in found if f.psnr < warn_psnr]
+            finite = sorted(f.psnr for f in found if f.psnr != float("inf"))
+            median = finite[len(finite) // 2] if finite else float("inf")
+            print(f"        BC7: median {median:.1f} dB, {len(low)} below {warn_psnr} dB "
+                  f"-> build/bc7-{size}x.txt, build/bc7-preview-{size}x.png")
 
     if not args.only:
         coverage(cfg, textures, report)

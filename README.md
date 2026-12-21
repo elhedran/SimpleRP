@@ -64,7 +64,8 @@ rendered at their own size and never quantised.
 # Building
 
 Needs Python 3.11+, [resvg] and [pngquant]. [oxipng] is optional and makes
-the files a little smaller; Pillow is needed only for `--preview`.
+the files a little smaller; Pillow is needed only for `--preview`, and
+bc7enc from [bc7enc_rdo] plus numpy only for `--bc7`.
 
 Tool versions are pinned in `tools/versions.env`, Python packages in
 `requirements.txt`, and CI's Python in `.python-version`. To install exactly
@@ -82,8 +83,18 @@ may then differ from a CI build.
 python3 build.py              # all sizes, zips in dist/
 python3 build.py --preview    # also contact sheets in build/preview-<size>x.png
 python3 build.py --sizes 16 --only 'block/oak_*' --preview   # quick iteration
+python3 build.py --bc7        # also check textures after BC7 GPU compression
 make                          # same as build.py --preview
 ```
+
+`--bc7` shows what players see with a GPU-compression mod such as
+[Tessera] (see "Video memory"): each texture is compressed to BC7 and back,
+and `build/bc7-<size>x.txt` lists them worst first with their PSNR (above
+about 40 dB the change is hard to see; below `warn_psnr` in `pack.toml` they
+are marked). `build/bc7-preview-<size>x.png` shows the worst ones beside the
+original with the difference enlarged. Textures that score low usually break
+a rule in [docs/texture-guide.md](docs/texture-guide.md): many hues close
+together, speckle, or soft alpha on cutout textures.
 
 The pipeline is: render each SVG with resvg (set `renderer = "inkscape"` in
 `pack.toml` to use Inkscape 1.x instead), reduce it to a palette of at most N
@@ -130,6 +141,7 @@ since late 2026); report problems with it to its own issue tracker.
 [pngquant]: https://pngquant.org/
 [oxipng]: https://github.com/oxipng/oxipng
 [rustup]: https://rustup.rs
+[bc7enc_rdo]: https://github.com/richgel999/bc7enc_rdo
 [Tessera]: https://github.com/bichal/Tessera
 [Celeris]: https://github.com/bichal/Celeris
 [GPL]: https://www.gnu.org/copyleft/gpl.html
