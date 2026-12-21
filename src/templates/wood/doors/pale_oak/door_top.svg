@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>pale oak door top (wood family, drawn in oak slot colours)</title>
+  <defs><mask id="holes"><rect width="128" height="128" fill="white"/><rect x="32" y="24" width="16" height="92" rx="8.0" fill="black"/><rect x="80" y="24" width="16" height="92" rx="8.0" fill="black"/></mask></defs>
+  <g mask="url(#holes)"><rect x="0" y="0" width="128" height="128" fill="#af874c"/><rect x="0" y="0" width="8" height="128" fill="#836638"/><rect x="120" y="0" width="8" height="128" fill="#836638"/><rect x="0" y="0" width="128" height="8" fill="#836638"/><rect x="28" y="20" width="24" height="100" rx="12.0" fill="#836638"/><rect x="76" y="20" width="24" height="100" rx="12.0" fill="#836638"/></g>
+</svg>

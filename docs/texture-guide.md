@@ -184,6 +184,9 @@ light fringe.
 | Dark oak | Heavy 16-unit frame, one small square window, a thick rail across the lower half | Heavy frame with one small window |
 | Mangrove | Vertical boards; a window split by an X of bars over an X-braced lower panel | Heavy frame and X brace, four triangular openings |
 | Cherry | Curves: an arched window with a sill over a five-petal blossom carved into the panel | Five round petal holes in a disc |
+| Pale oak | Sparse: two tall narrow round-ended slot windows, continued below as thin grooves | Three slot windows |
+| Crimson | Organic: round pores of different sizes ringed in dark, branching veins carved into the panel | Five pores |
+| Warped | Twisted: chevron bars across the window, the same chevrons carved below | Chevron-barred window in a double frame |
 
 Patterns that cross from the door's top half to its bottom half keep one
 spacing across the join (straps, holes), so the door reads as one piece.

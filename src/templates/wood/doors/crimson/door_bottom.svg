@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>crimson door bottom (wood family, drawn in oak slot colours)</title>
+  <rect x="0" y="0" width="128" height="128" fill="#af874c"/><rect x="0" y="0" width="8" height="128" fill="#836638"/><rect x="120" y="0" width="8" height="128" fill="#836638"/><rect x="0" y="120" width="128" height="8" fill="#836638"/><g fill="none" stroke="#836638" stroke-width="5" stroke-linecap="round"><path d="M64,0 C60,30 70,50 56,80 S40,110 44,120"/><path d="M58,40 C80,46 88,60 100,58"/><path d="M54,84 C40,86 32,96 28,104"/><path d="M62,20 C48,22 40,30 32,28"/></g><rect x="96" y="72" width="8" height="16" fill="#5a5a5a"/><rect x="96" y="72" width="8" height="8" fill="#8c8c8c"/>
+</svg>
