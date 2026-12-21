@@ -239,6 +239,17 @@ half rods sit at both edges; S-scrolls fill each half. Chain: the model uses
 only x 0–24 and 24–48, full height, as two crossed planes; links repeat every
 64 units so the chain tiles vertically.
 
+Bulbs: a framed plate with a round lens split by a copper cross. Lit lenses
+glow in fixed warm colours (the light is the same at every stage); powered
+bulbs show a red dot in a dark hub. The dark hub matters: a red dot set
+straight on the green cross put three hues in one tile and dropped 32x below
+35 dB. Lanterns: three animation frames (128×384 canvas, `.png.mcmeta` in
+`src/assets`); the model uses the cap sides (x 8–40, y 0–16), body sides
+(x 0–48, y 16–72), top/bottom (x 0–48, y 72–120) and a handle column
+(x 88–112, y 8–96) of each frame. The flame is copper's green and flickers
+between frames. Lightning rod: head x 0–32, y 0–32; shaft x 0–16, y 32–128.
+`lightning_rod_on` stays plain white, as in vanilla.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

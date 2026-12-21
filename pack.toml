@@ -40,6 +40,7 @@ cutout = [
   "textures/block/ladder.png", "textures/block/vine.png",
   "textures/block/*candle.png", "textures/block/*candle_lit.png",
   "textures/block/*copper_grate.png", "textures/block/*copper_bars.png", "textures/block/*copper_chain.png",
+  "textures/block/*copper_lantern.png", "textures/block/*lightning_rod.png",
 ]
 threshold = 128
 

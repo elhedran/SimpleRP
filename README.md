@@ -75,8 +75,9 @@ stripped log tops for all eleven tree and fungus woods from four drawings.
 undyed candle and shulker box (carpets use the wool texture). A template can
 `skip` variants, and a variant only needs the colours its templates use.
 `src/families/copper.toml` generates the copper block, cut, chiseled and
-grate, door, trapdoor, bars and chain in all four oxidation stages (waxed
-blocks use the same textures).
+grate, door, trapdoor, bars, chain, bulb (four states), lantern (animated)
+and lightning rod in all four oxidation stages (waxed blocks use the same
+textures).
 
 - To add a variant (a new wood), add a `[variant.<name>]` with its colours.
 - To change a part for every variant, edit its template (drawn in the slot

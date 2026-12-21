@@ -53,6 +53,32 @@ output = "textures/block/{prefix}copper_bars.png"
 svg = "src/templates/copper/chain.svg"
 output = "textures/block/{prefix}copper_chain.png"
 
+[template.bulb]
+svg = "src/templates/copper/bulb.svg"
+output = "textures/block/{prefix}copper_bulb.png"
+
+[template.bulb_lit]
+svg = "src/templates/copper/bulb_lit.svg"
+output = "textures/block/{prefix}copper_bulb_lit.png"
+
+[template.bulb_powered]
+svg = "src/templates/copper/bulb_powered.svg"
+output = "textures/block/{prefix}copper_bulb_powered.png"
+
+[template.bulb_lit_powered]
+svg = "src/templates/copper/bulb_lit_powered.svg"
+output = "textures/block/{prefix}copper_bulb_lit_powered.png"
+
+# Lantern: 3 animation frames; each output has a .png.mcmeta in src/assets.
+[template.lantern]
+svg = "src/templates/copper/lantern.svg"
+output = "textures/block/{prefix}copper_lantern.png"
+
+# Lightning rod: head x 0-32 y 0-32, shaft x 0-16 y 32-128.
+[template.lightning_rod]
+svg = "src/templates/copper/lightning_rod.svg"
+output = "textures/block/{prefix}lightning_rod.png"
+
 # Colours are vanilla's averages: metal is each stage's copper colour, the
 # patina colours its green areas.
 
