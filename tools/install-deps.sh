@@ -48,10 +48,11 @@ fi
 cargo_install pngquant "$PNGQUANT_VERSION"
 
 # bc7enc_rdo's ert.h uses uint8_t/uint32_t without <cstdint>; current GCC needs it included.
+# Its CMakeLists asks for CMake 2.8, which CMake 4 refuses without a policy minimum.
 git clone --quiet https://github.com/richgel999/bc7enc_rdo.git "$tmp/bc7enc_rdo"
 git -C "$tmp/bc7enc_rdo" checkout --quiet "$BC7ENC_RDO_COMMIT"
 cmake -S "$tmp/bc7enc_rdo" -B "$tmp/bc7enc_rdo/build" -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CXX_FLAGS="-include cstdint" >/dev/null
+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_CXX_FLAGS="-include cstdint" >/dev/null
 cmake --build "$tmp/bc7enc_rdo/build" -j "$(getconf _NPROCESSORS_ONLN)" >/dev/null
 cp "$tmp/bc7enc_rdo/build/bc7enc" "$bin/"
 
