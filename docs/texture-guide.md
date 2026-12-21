@@ -231,6 +231,14 @@ corrosion spreading. Colours are vanilla's averages.
 Weathered's metal is nudged toward grey-green (#868a70) to keep the grate's
 tiles nearer one ramp; it still scores 34.5 dB at 32x.
 
+Copper doors, trapdoors, bars and chains use the same patina layers. The door
+is a riveted plate with a round porthole (vanilla's X-braced window is too
+close to the mangrove door). Bars: the models use the texture's halves as
+pane sides and x 56–72 as the post and its caps, so the post rod is there and
+half rods sit at both edges; S-scrolls fill each half. Chain: the model uses
+only x 0–24 and 24–48, full height, as two crossed planes; links repeat every
+64 units so the chain tiles vertically.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

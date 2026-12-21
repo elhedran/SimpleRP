@@ -31,6 +31,28 @@ output = "textures/block/{prefix}chiseled_copper.png"
 svg = "src/templates/copper/grate.svg"
 output = "textures/block/{prefix}copper_grate.png"
 
+[template.door_top]
+svg = "src/templates/copper/door_top.svg"
+output = "textures/block/{prefix}copper_door_top.png"
+
+[template.door_bottom]
+svg = "src/templates/copper/door_bottom.svg"
+output = "textures/block/{prefix}copper_door_bottom.png"
+
+[template.trapdoor]
+svg = "src/templates/copper/trapdoor.svg"
+output = "textures/block/{prefix}copper_trapdoor.png"
+
+# Bars: the models use the two halves as pane sides and x 56-72 as the post.
+[template.bars]
+svg = "src/templates/copper/bars.svg"
+output = "textures/block/{prefix}copper_bars.png"
+
+# Chain: the model uses x 0-24 and 24-48 (two crossed planes), full height.
+[template.chain]
+svg = "src/templates/copper/chain.svg"
+output = "textures/block/{prefix}copper_chain.png"
+
 # Colours are vanilla's averages: metal is each stage's copper colour, the
 # patina colours its green areas.
 
