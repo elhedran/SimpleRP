@@ -442,6 +442,9 @@ the bricks so the two read apart.
 
 - Overlays (ground.toml): crimson and warped nylium sides over netherrack, on the grass
   side's wave with fungal drips; crying obsidian is purple tears over the original obsidian.
+  Decision (owner): the tears leak from the gaps between the rocks. The generator renders
+  obsidian.svg to find the gaps, starts each tear on a sideways stretch of gap with rock
+  below, fills that stretch of gap with purple glow, and runs the tear down the face.
 - Ores (ore.toml): nether gold reuses the gold nuggets, nether quartz is white shards; both
   over netherrack.
 - Basalt is grey-blue: vertical streaks on the side, column ends on top; polished basalt is
