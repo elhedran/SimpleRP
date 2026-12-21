@@ -1,8 +1,7 @@
 # Simple Resource Pack
 
-An SVG based texture pack aimed for easy extending for mods. The goal is high
-resolution and easy to extend. Primarily this is intended to be a texture pack
-that can easily be extended to cover mods added to minecraft.
+An SVG based texture pack for vanilla Minecraft. The goal is high resolution
+and easy to extend.
 
 Every texture is drawn as an SVG and rendered at 16, 32, 64 and 128 pixels per
 block. Flat colours and a reduced palette keep the files small at every size.
@@ -39,7 +38,7 @@ This is evolving but so far we have:
 ```
 pack.toml                 pack name, version, formats, sizes, palette caps
 build.py                  the build
-src/assets/<namespace>/   sources, laid out exactly like the pack
+src/assets/minecraft/     sources, laid out exactly like the pack
 src/pack.png              pack icon
 src/templates/            starting canvases and the shared palette
 src/legacy/               textures with no 1.21 equivalent, kept for reference

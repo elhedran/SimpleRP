@@ -10,4 +10,3 @@ Not built. Kept for reference and for reuse in new textures.
   - `stone_slab`: the old double-slab side; nothing in 1.21 uses that look.
   - `hardened_clay_stained_light_lime`: no such dye; near-copy of lime.
   - `flower_paeonia`: unused texture in 1.7.
-- `thaumcraft/`: Thaumcraft textures. The mod ended at Minecraft 1.12.2.

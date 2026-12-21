@@ -14,8 +14,9 @@ Steps for each texture and size:
 Results are cached in build/cache by a hash of the SVG and the settings, so a
 rebuild only redoes what changed.
 
-Source layout: src/assets/<namespace>/<path>.svg becomes
-assets/<namespace>/<path>.png in the pack. Any other file under src/assets
+Source layout: src/assets/minecraft/<path>.svg becomes
+assets/minecraft/<path>.png in the pack. The pack is vanilla only: any other
+namespace under src/assets is an error. Any other file under src/assets
 (.png.mcmeta animation files, model .json, hand-made .png) is copied as is.
 """
 import argparse
@@ -104,6 +105,8 @@ def discover(only: str | None) -> tuple[list[Texture], list[Path]]:
         if not path.is_file() or path.name.startswith("."):
             continue
         namespace, *rest = path.relative_to(SRC).parts
+        if namespace != "minecraft":
+            sys.exit(f"error: {path.relative_to(ROOT)}: only vanilla (assets/minecraft) is built, not mod namespaces")
         rel = "/".join(rest)
         if path.suffix == ".svg":
             rel = rel[:-4] + ".png"
@@ -284,7 +287,7 @@ def coverage(cfg: dict, textures: list[Texture], report: Report):
         print(f"no vanilla list at {listing.relative_to(ROOT)}: run tools/fetch_vanilla_list.py {version}")
         return
     vanilla = set(listing.read_text().split())
-    ours = {t.rel for t in textures if t.namespace == "minecraft"}
+    ours = {t.rel for t in textures}
     for rel in sorted(ours - vanilla):
         report.warnings.append(f"assets/minecraft/{rel}: not a texture in vanilla {version} (renamed or misspelt?)")
 
