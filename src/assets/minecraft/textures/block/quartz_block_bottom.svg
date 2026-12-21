@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>quartz block bottom</title>
+  <rect width="128" height="128" fill="#ece6dc"/><path d="M0,0 h128 v128 h-128 Z M6,6 v116 h116 v-116 Z" fill="#dcd4c7" fill-rule="evenodd"/><path d="M0,0 h128 l-6,6 h-116 v116 l-6,6 Z" fill="#f8f5ef"/><rect x="6" y="6" width="116" height="116" fill="#000" opacity=".03"/>
+</svg>

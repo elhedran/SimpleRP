@@ -424,6 +424,15 @@ band sits lower, as the path block is 15/16 tall. The tops, gravel, mud, packed 
 bricks and moss block are their own drawings in the same soft-blotch style; mud bricks keep
 8-unit gaps.
 
+### Quartz: polished cream, classical carving
+
+Quartz uses a cream ramp (gap #b3a898, deep #c7bdae, shade #dcd4c7, base #ece6dc,
+light #f8f5ef). Block sides and tops are bevelled slabs with a soft 45-degree sheen; the
+top adds an inner panel, the bottom drops the sheen. Bricks keep 8-unit gaps. The pillar is
+eight flutes, continuous so pillars stack; its top is a fluted round. Chiseled quartz uses
+classical motifs rather than tuff's Greek keys: egg-and-dart bands and a carved quatrefoil,
+with an eight-petal rosette on top.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

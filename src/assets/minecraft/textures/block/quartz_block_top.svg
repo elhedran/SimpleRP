@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>quartz block top</title>
+  <rect width="128" height="128" fill="#ece6dc"/><polygon points="-104,128 -90,128 38,0 24,0" fill="#f8f5ef" opacity=".55"/><polygon points="-62,128 -54,128 74,0 66,0" fill="#f8f5ef" opacity=".55"/><path d="M0,0 h128 v128 h-128 Z M6,6 v116 h116 v-116 Z" fill="#dcd4c7" fill-rule="evenodd"/><path d="M0,0 h128 l-6,6 h-116 v116 l-6,6 Z" fill="#f8f5ef"/><path d="M20,20 h88 v88 h-88 Z M23,23 v82 h82 v-82 Z" fill="#dcd4c7" fill-rule="evenodd"/><path d="M20,20 h88 l-3,3 h-82 v82 l-3,3 Z" fill="#f8f5ef"/>
+</svg>
