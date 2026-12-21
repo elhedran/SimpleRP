@@ -453,6 +453,19 @@ the bricks so the two read apart.
   whose glow pulses. Glowstone is bright faceted crystals on amber.
 - Soul sand has faint faces in its lumps; soul soil is darker with ripples.
 
+### Nether bricks variants and blackstone
+
+The original nether_bricks.svg is not changed. Cracked nether bricks are cracks drawn over it
+(ground.toml), each inside a brick; red nether bricks are it recoloured as vanilla's nether
+bricks move to its red ones (src/families/nether.toml); chiseled nether bricks are drawn in
+its colours, a panel with a carved face between two thin bricks.
+
+Blackstone is one dark purple-grey ramp (gap #17141b, dark #252029, mid #332d38, light
+#433b48, highlight #574d5d): soft blotches and pits, a swirl on top, a bevelled polished
+slab, bricks on 8-unit gaps (cracked: cracks inside the bricks), and a chiseled panel with a
+carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over blackstone
+(ground.toml).
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

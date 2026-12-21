@@ -1,0 +1,11 @@
+# Red nether bricks: the original nether bricks drawing recoloured (see sand.toml) the
+# way vanilla's nether bricks (average #2c151a) move to its red nether bricks (#450709).
+
+[slots]
+
+[template.bricks]
+svg = "src/assets/minecraft/textures/block/nether_bricks.svg"
+output = "textures/block/{name}_nether_bricks.png"
+
+[variant.red]
+recolour = { from = "#2c151a", to = "#450709" }

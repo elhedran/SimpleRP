@@ -90,7 +90,8 @@ textures).
 as they are and, for red sand, moves every colour in them by one shift
 (`recolour = { from, to }` on a variant, done in OKLab), so drawings with
 many shades need no slot list.
-`src/families/colormap.toml` makes the dry_foliage colour map from the foliage
+`src/families/nether.toml` makes red nether bricks from the original nether
+bricks, `src/families/colormap.toml` makes the dry_foliage colour map from the foliage
 map the same way, and `src/families/metal.toml` recolours the copper block drawing into the iron,
 gold and netherite blocks the same way.
 `src/families/coral.toml` draws each coral species' block, plant and fan

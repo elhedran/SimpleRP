@@ -1,5 +1,5 @@
-# Ground family: dirt variants, nylium sides and crying obsidian, drawn as transparent overlays (src/templates/ground/)
-# and rendered over their host (dirt, netherrack, obsidian; `under`, as the ores are over stone), so
+# Ground family: dirt variants, nylium sides, crying obsidian, cracked nether bricks and gilded blackstone, drawn as transparent overlays (src/templates/ground/)
+# and rendered over their host (`under`, as the ores are over stone), so
 # they always match it. Side bands follow the grass side's wave.
 
 [slots]
@@ -38,3 +38,9 @@ host = "netherrack"
 
 [variant.crying_obsidian]
 host = "obsidian"
+
+[variant.cracked_nether_bricks]
+host = "nether_bricks"
+
+[variant.gilded_blackstone]
+host = "blackstone"
