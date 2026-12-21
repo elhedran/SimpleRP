@@ -53,6 +53,14 @@ nothing.
 
 ### 2. Gradients: one hue at a time
 
+Shading is cheap; flat colour is not required. The owner's decision, from
+the ore redraw: flat fills were meant to keep files and memory small, but
+BC7 stores a ramp within one hue almost as cheaply as a flat colour (faceted
+iron ore scored higher than the flat version), and the palette cap only
+affects download size. Shade materials that would look flat otherwise
+(minerals, metal, gems) within their own ramp; keep flat fills where the
+material really is flat (concrete, terracotta).
+
 - A gradient within one hue (light to dark brown), or between two colours,
   is a single ramp: it is the cheapest thing BC7 can store. Keep the
   soft, feathered gradients of natural materials (dirt, sand, grass).
@@ -257,6 +265,37 @@ band; a green flame rounded at the top, not pointed, because the head is a
 2×2-pixel cube at 16x and a pointed tip lost its top row in the cutout step.
 Later torches (torch, soul and redstone) can follow the same layout.
 
+### Decision: ores are faceted minerals in a socket
+
+`src/families/ore.toml`: one transparent mineral drawing per ore
+(`src/templates/ore/<mineral>.svg`), rendered by the build over its host
+texture (`under`: stone now, deepslate once it is drawn), so every host gets
+the same deposits. Rules for every ore:
+
+- **Shade the mineral, never flat.** One colour ramp per mineral (dark, mid,
+  light, highlight), lit from the top-left; facets are shaded by which way
+  they face.
+- **A crisp socket, not a blurred shadow:** a darker outline of stone around
+  each deposit (#2e2e2e at 55%, 3 units).
+- **Deposits at least 16 units across**, so each is 2×2 pixels or more at
+  16x.
+- **Forms by mineral family:**
+  - Metals (iron, gold, copper), coal, lapis, redstone: faceted nuggets,
+    facets from a peak offset toward the light. Coal is matte (low contrast).
+    Copper has patina spots, lapis lighter flecks, redstone bright glints;
+    marks go on the nugget, not as whole facets (green copper facets read as
+    a beach ball).
+  - Gems: cut stones in a socket. Emerald is a step cut (elongated octagon,
+    two steps to the table), diamond a brilliant (octagon with an octagonal
+    table).
+- **Distinct colours:** iron pale tan (#c79e82), copper red-orange
+  (#c4683f), gold yellow (#e4ae22). Iron used to be the same orange as copper.
+
+Chosen over veins (looked like seams at 128x but broke into dashes at 16x)
+and grain clusters (rich at 128x, speckle at 16x, gold 32.9 dB). Rounded
+grains were also tried for redstone and read as berries. BC7 at 32x: all
+ores 35.5 dB or better.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
@@ -300,7 +339,7 @@ python3 build.py --sizes 16,128 --only 'block/<name>' --bc7
 `build/bc7-16x.txt` gives the texture's PSNR after BC7 (aim for 35 dB or more
 at 32x, 40 or more at 128x; 16x may fall short on fine detail) and `build/bc7-preview-16x.png` shows where it
 changed. The current worst offenders, at 16x, are multi-hue plants (rose bush,
-peony, blue orchid, azure bluet) and the gem ores: all many hues in a small area, rule 1. Cutout plants also show
+peony, blue orchid, azure bluet): all many hues in a small area, rule 1. Cutout plants also show
 alpha errors of 30–60 because their edges are soft until they are listed under
 `[alpha] cutout`, rule 4.
 

@@ -1,0 +1,96 @@
+# Ore family: one mineral drawing per ore (src/templates/ore/<mineral>.svg),
+# drawn with transparency and rendered over its host texture (`under`), so
+# stone, deepslate and later hosts share the same deposits. An ore whose host
+# is not drawn yet is listed as undrawn by the build.
+#
+# Minerals are shaded within their own colour ramp and sit in a crisp darker
+# socket (docs/texture-guide.md, "Ores"). The drawings have no slot colours.
+
+[slots]
+
+[template.ore]
+svg = "src/templates/ore/{mineral}.svg"
+under = "src/assets/minecraft/textures/block/{host}.svg"
+output = "textures/block/{prefix}{mineral}_ore.png"
+
+[variant.coal]
+mineral = "coal"
+host = "stone"
+prefix = ""
+
+[variant.iron]
+mineral = "iron"
+host = "stone"
+prefix = ""
+
+[variant.copper]
+mineral = "copper"
+host = "stone"
+prefix = ""
+
+[variant.gold]
+mineral = "gold"
+host = "stone"
+prefix = ""
+
+[variant.redstone]
+mineral = "redstone"
+host = "stone"
+prefix = ""
+
+[variant.lapis]
+mineral = "lapis"
+host = "stone"
+prefix = ""
+
+[variant.emerald]
+mineral = "emerald"
+host = "stone"
+prefix = ""
+
+[variant.diamond]
+mineral = "diamond"
+host = "stone"
+prefix = ""
+
+# Deepslate ores: waiting for deepslate.svg (issue #18); listed as undrawn.
+
+[variant.deepslate_coal]
+mineral = "coal"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_iron]
+mineral = "iron"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_copper]
+mineral = "copper"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_gold]
+mineral = "gold"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_redstone]
+mineral = "redstone"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_lapis]
+mineral = "lapis"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_emerald]
+mineral = "emerald"
+host = "deepslate"
+prefix = "deepslate_"
+
+[variant.deepslate_diamond]
+mineral = "diamond"
+host = "deepslate"
+prefix = "deepslate_"

@@ -35,7 +35,8 @@ This is evolving but so far we have:
 - Hard color edges for manufactured 'In Base' materials (panel, bricks, furnace)
 - Minimal detail.  If in doubt, do less (less, gradient, less objects, etc)
 - Curves where possible. Slight curve on wood panel edges for example.
-- Minimal palette - feathered edges excepted.
+- Minimal palette - feathered edges excepted. (2026: shading within one hue
+  is fine and preferred for minerals and metal; see docs/texture-guide.md.)
 
 # Layout
 
@@ -74,6 +75,8 @@ stripped log tops for all eleven tree and fungus woods from four drawings.
 (unlit and lit) and shulker box particles in the 16 dye colours, plus the
 undyed candle and shulker box (carpets use the wool texture). A template can
 `skip` variants, and a variant only needs the colours its templates use.
+`src/families/ore.toml` draws each ore's mineral once and renders it over a
+host texture (`under`), so stone and deepslate ores share their deposits.
 `src/families/copper.toml` generates the copper block, cut, chiseled and
 grate, door, trapdoor, bars, chain, bulb (four states), lantern (animated)
 and lightning rod in all four oxidation stages (waxed blocks use the same

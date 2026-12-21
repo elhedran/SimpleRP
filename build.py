@@ -58,6 +58,7 @@ class Texture:
     rel: str  # path below assets/<namespace>/, with .png extension
     width: float
     height: float
+    under: Path | None = None  # a texture SVG rendered first, with this one drawn on top (ores on stone)
 
     @property
     def out(self) -> str:
@@ -152,7 +153,8 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                     overridden.append(rel)
                     continue
                 svg_path = ROOT / tmpl["svg"].format(name=vname, **fields)
-                if not svg_path.exists():
+                under = ROOT / tmpl["under"].format(name=vname, **fields) if "under" in tmpl else None
+                if not svg_path.exists() or (under and not under.exists()):
                     undrawn.append(rel)
                     continue
                 if only and not fnmatch.fnmatch(rel, f"*{only}*"):
@@ -172,7 +174,7 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                 out.parent.mkdir(parents=True, exist_ok=True)
                 if not out.exists() or out.read_text() != text:
                     out.write_text(text)
-                textures.append(Texture(out, "minecraft", rel, *svg_size(out)))
+                textures.append(Texture(out, "minecraft", rel, *svg_size(out), under=under))
     return textures, overridden, undrawn
 
 
@@ -250,7 +252,8 @@ class Builder:
             "quality": self.q.get("quality", "0-100"), "dither": self.q.get("dither", False),
             "speed": self.q.get("speed", 1), "oxipng": bool(self.oxipng), "level": self.opt.get("level", 4),
         }
-        key = hashlib.sha256(t.svg.read_bytes() + json.dumps(settings, sort_keys=True).encode()).hexdigest()
+        under = t.under.read_bytes() if t.under else b""
+        key = hashlib.sha256(t.svg.read_bytes() + under + json.dumps(settings, sort_keys=True).encode()).hexdigest()
         cached = CACHE / key[:2] / f"{key}.png"
         meta = cached.with_suffix(".json")
         if cached.exists() and meta.exists():
@@ -260,6 +263,10 @@ class Builder:
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw.png"
             self.render(t.svg, raw, zoom, w, h)
+            if t.under:
+                base = Path(tmp) / "under.png"
+                self.render(t.under, base, zoom, w, h)
+                compose(base, raw)
             if settings["cutout"] is not None:
                 hard_alpha(raw, settings["cutout"])
             out, colors, note = raw, None, ""
@@ -298,6 +305,13 @@ class Builder:
         if p.returncode != 0:
             raise RuntimeError(f"{src}: pngquant failed\n{p.stderr}")
         return palette_size(out), ""
+
+
+def compose(base: Path, top: Path):
+    """Draw `top` over `base` and write the result to `top` (family templates with `under`)."""
+    from PIL import Image
+    a, b = Image.open(base).convert("RGBA"), Image.open(top).convert("RGBA")
+    Image.alpha_composite(a, b).save(top)
 
 
 def hard_alpha(png: Path, threshold: int):
