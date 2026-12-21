@@ -324,6 +324,22 @@ vanilla's, ours come out a lighter terracotta than vanilla's red sand; this keep
 the pair in step with our sand. Use `recolour` when a drawing has too many
 shades for slots; use slots when a variant needs particular colours.
 
+### Coral: a shape per species, a ramp per colour
+
+Each species has its own block, plant and fan drawing (src/templates/coral/<species>/),
+following vanilla's shapes: tube is tubes, brain is ridges and fine branches, bubble is
+bubbles, fire is flames and forked branches, horn is cups and antlers. All are drawn in
+a four-step ramp (c1 dark .. c4 highlight); dead coral is the same drawing in one grey.
+
+- Plants and fans are cutout. They have no dark rim all round: the dark tone is a
+  shadow offset down-right, then the body, then a light core up-left. A full rim plus
+  three tones and transparency in one 4x4 tile failed BC7 at 32x.
+- No c4 highlight on plants and fans for the same reason; blocks use it.
+- Keep each ramp on one line (darker and lighter versions of one hue). Horn's dark
+  step was too orange and cost 1 dB until it moved onto the line.
+- Fans fill the lower half of the tile, as vanilla's do.
+- Fine branches (brain, fire) merge into a silhouette at 16x; that is accepted.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

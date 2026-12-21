@@ -85,6 +85,9 @@ textures).
 as they are and, for red sand, moves every colour in them by one shift
 (`recolour = { from, to }` on a variant, done in OKLab), so drawings with
 many shades need no slot list.
+`src/families/coral.toml` draws each coral species' block, plant and fan
+once (like the doors, a drawing per species) and renders it alive in the
+species' colours and dead in one grey.
 
 - To add a variant (a new wood), add a `[variant.<name>]` with its colours.
 - To change a part for every variant, edit its template (drawn in the slot

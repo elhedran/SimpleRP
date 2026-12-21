@@ -1,0 +1,102 @@
+# Coral family: each species has its own drawing (src/templates/coral/<species>/),
+# like the wood doors, in a four-colour ramp: c1 dark, c2 mid, c3 light, c4 highlight.
+# Living coral uses the species' colours (vanilla averages for c2); dead coral uses
+# the same drawing in one shared warm grey. Plants and fans are cutout (pack.toml).
+
+[slots]
+c1 = "#1e3a9e"
+c2 = "#3157ce"
+c3 = "#5a82ec"
+c4 = "#9ab8ff"
+
+[template.block]
+svg = "src/templates/coral/{species}/block.svg"
+output = "textures/block/{prefix}{species}_coral_block.png"
+
+[template.coral]
+svg = "src/templates/coral/{species}/coral.svg"
+output = "textures/block/{prefix}{species}_coral.png"
+
+[template.fan]
+svg = "src/templates/coral/{species}/fan.svg"
+output = "textures/block/{prefix}{species}_coral_fan.png"
+
+[variant.tube]
+species = "tube"
+prefix = ""
+c1 = "#1e3a9e"
+c2 = "#3157ce"
+c3 = "#5a82ec"
+c4 = "#9ab8ff"
+
+[variant.brain]
+species = "brain"
+prefix = ""
+c1 = "#9a3070"
+c2 = "#cf5b9f"
+c3 = "#ea86c0"
+c4 = "#f8c0e0"
+
+[variant.bubble]
+species = "bubble"
+prefix = ""
+c1 = "#6e0c6e"
+c2 = "#a51aa2"
+c3 = "#c84cc8"
+c4 = "#e690e6"
+
+[variant.fire]
+species = "fire"
+prefix = ""
+c1 = "#6e1018"
+c2 = "#a3232e"
+c3 = "#d0443c"
+c4 = "#f08070"
+
+[variant.horn]
+species = "horn"
+prefix = ""
+c1 = "#a08a10"
+c2 = "#d8c742"
+c3 = "#eee070"
+c4 = "#fff6b8"
+
+[variant.dead_tube]
+species = "tube"
+prefix = "dead_"
+c1 = "#5c5652"
+c2 = "#827b77"
+c3 = "#a29b96"
+c4 = "#c4beb9"
+
+[variant.dead_brain]
+species = "brain"
+prefix = "dead_"
+c1 = "#5c5652"
+c2 = "#827b77"
+c3 = "#a29b96"
+c4 = "#c4beb9"
+
+[variant.dead_bubble]
+species = "bubble"
+prefix = "dead_"
+c1 = "#5c5652"
+c2 = "#827b77"
+c3 = "#a29b96"
+c4 = "#c4beb9"
+
+[variant.dead_fire]
+species = "fire"
+prefix = "dead_"
+c1 = "#5c5652"
+c2 = "#827b77"
+c3 = "#a29b96"
+c4 = "#c4beb9"
+
+[variant.dead_horn]
+species = "horn"
+prefix = "dead_"
+c1 = "#5c5652"
+c2 = "#827b77"
+c3 = "#a29b96"
+c4 = "#c4beb9"
