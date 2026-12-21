@@ -466,6 +466,19 @@ slab, bricks on 8-unit gaps (cracked: cracks inside the bricks), and a chiseled 
 carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over blackstone
 (ground.toml).
 
+### Ocean blocks: prismarine, sponge, ice
+
+- Prismarine is rounded stones in teal tones; its four frames (128x512) shift which stone
+  takes which tone, between teal, sea green and blue-grey, on vanilla's slow interpolated
+  frame order (prismarine.png.mcmeta, frametime 300). Bricks keep 8-unit gaps; dark
+  prismarine is a 2x2 of panels with inset squares.
+- Sea lantern: a white core in pale teal rings, teal corner shards; five frames (frametime 5)
+  move a glint round the rim.
+- Sponge is pitted yellow; wet sponge is olive with larger pores and wet glints.
+- Ice is translucent like vanilla's (alpha .75 overall) with crisp 45-degree streaks;
+  frosted ice 0-3 add one to four cracks. Packed ice and blue ice are opaque, blue ice
+  deeper with bolder streaks.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
