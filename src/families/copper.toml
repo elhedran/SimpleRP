@@ -1,0 +1,67 @@
+# Copper family: the four oxidation stages of copper blocks.
+#
+# Each template in src/templates/copper/ is drawn in the unoxidised colours
+# ([slots]). Patina is three nested layers: p1 spots lie inside p2 patches,
+# which lie inside p3 areas. A stage turns layers green by giving them a
+# patina colour, so patina grows stage by stage: exposed has spots (p1),
+# weathered has most of the block (p1-p3), oxidized is green throughout. The
+# slot colours are near-identical on purpose, so the templates open looking
+# like plain copper. Shading is white/black overlays and stays in every stage.
+# Waxed blocks use these same textures.
+
+[slots]
+metal = "#c06b4f"
+p1 = "#c06b50"
+p2 = "#c06b51"
+p3 = "#c06b52"
+
+[template.block]
+svg = "src/templates/copper/block.svg"
+output = "textures/block/{block}.png"
+
+[template.cut]
+svg = "src/templates/copper/cut.svg"
+output = "textures/block/{prefix}cut_copper.png"
+
+[template.chiseled]
+svg = "src/templates/copper/chiseled.svg"
+output = "textures/block/{prefix}chiseled_copper.png"
+
+[template.grate]
+svg = "src/templates/copper/grate.svg"
+output = "textures/block/{prefix}copper_grate.png"
+
+# Colours are vanilla's averages: metal is each stage's copper colour, the
+# patina colours its green areas.
+
+[variant.copper]
+prefix = ""
+block = "copper_block"
+metal = "#c06b4f"
+p1 = "#c06b4f"
+p2 = "#c06b4f"
+p3 = "#c06b4f"
+
+[variant.exposed]
+prefix = "exposed_"
+block = "exposed_copper"
+metal = "#a6806a"
+p1 = "#7a9869"
+p2 = "#a6806a"
+p3 = "#a6806a"
+
+[variant.weathered]
+prefix = "weathered_"
+block = "weathered_copper"
+metal = "#868a70"
+p1 = "#5e9468"
+p2 = "#699d71"
+p3 = "#6c9e72"
+
+[variant.oxidized]
+prefix = "oxidized_"
+block = "oxidized_copper"
+metal = "#52a284"
+p1 = "#4b987b"
+p2 = "#58aa8b"
+p3 = "#52a284"
