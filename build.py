@@ -185,6 +185,8 @@ class Builder:
         b = cfg["build"]
         self.source_size = b.get("source_size", 128)
         self.fixed = b.get("fixed_size", [])
+        a = cfg.get("alpha", {})
+        self.cutout, self.threshold = a.get("cutout", []), a.get("threshold", 128)
         self.renderer = b.get("renderer", "resvg")
         self.q = cfg["quantize"]
         self.opt = cfg.get("optimize", {})
@@ -222,6 +224,9 @@ class Builder:
     def is_fixed(self, t: Texture) -> bool:
         return any(fnmatch.fnmatch(t.rel, pat) for pat in self.fixed)
 
+    def is_cutout(self, t: Texture) -> bool:
+        return any(fnmatch.fnmatch(t.rel, pat) for pat in self.cutout)
+
     def color_cap(self, t: Texture, size: int) -> int:
         if self.is_fixed(t):
             return 0
@@ -236,6 +241,7 @@ class Builder:
         cap = self.color_cap(t, size)
         settings = {
             "v": CACHE_VERSION, "tools": self.tools, "renderer": self.renderer, "w": w, "h": h, "cap": cap,
+            "cutout": self.threshold if self.is_cutout(t) else None,
             "quality": self.q.get("quality", "0-100"), "dither": self.q.get("dither", False),
             "speed": self.q.get("speed", 1), "oxipng": bool(self.oxipng), "level": self.opt.get("level", 4),
         }
@@ -249,6 +255,8 @@ class Builder:
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw.png"
             self.render(t.svg, raw, zoom, w, h)
+            if settings["cutout"] is not None:
+                hard_alpha(raw, settings["cutout"])
             out, colors, note = raw, None, ""
             if cap:
                 out = Path(tmp) / "quant.png"
@@ -285,6 +293,20 @@ class Builder:
         if p.returncode != 0:
             raise RuntimeError(f"{src}: pngquant failed\n{p.stderr}")
         return palette_size(out), ""
+
+
+def hard_alpha(png: Path, threshold: int):
+    """Cutout textures: make every pixel fully opaque or fully transparent.
+
+    The SVG keeps true diagonals and curves; only the rendered alpha is
+    snapped, so edges stay crisp at every size. PNG alpha is straight (not
+    premultiplied), so edge pixels that become opaque keep their full colour.
+    """
+    from PIL import Image
+    im = Image.open(png).convert("RGBA")
+    a = im.getchannel("A").point(lambda v: 255 if v >= threshold else 0)
+    im.putalpha(a)
+    im.save(png)
 
 
 def palette_size(png: Path) -> int | None:

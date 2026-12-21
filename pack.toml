@@ -26,6 +26,21 @@ renderer = "resvg"
 # their SVG's own size and never quantised.
 fixed_size = ["textures/colormap/*"]
 
+[alpha]
+# Cutout textures: the game draws each pixel fully or not at all, so soft
+# edges only add colours. Matching textures keep their smooth SVG shapes but
+# have alpha snapped to 0 or 255 at this threshold after rendering. Glob on
+# the path below assets/<namespace>/. Translucent textures (stained glass,
+# ice, slime, honey, water) must not be listed, nor cutouts whose lines are
+# thinner than 8 units (glass): at 16x they break into fragments. Unlisted
+# cutouts still work: the game draws any pixel above ~10% alpha as solid.
+cutout = [
+  "textures/block/*_door_top.png", "textures/block/*_door_bottom.png", "textures/block/*_trapdoor.png",
+  "textures/block/*_leaves.png", "textures/block/*_sapling.png", "textures/block/*rail*.png", "textures/block/iron_bars.png",
+  "textures/block/ladder.png", "textures/block/vine.png",
+]
+threshold = 128
+
 [quantize]
 # Colour reduction with pngquant. Palette size cap per output resolution:
 # the minimal-palette look is enforced here. 0 turns quantisation off.

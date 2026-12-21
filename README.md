@@ -25,7 +25,7 @@ style rules, the rules that keep textures clean under GPU compression (BC7),
 and a checklist.
 
 Start new textures from `src/templates/block.svg`: a 128×128 canvas with the
-16-pixel grid. Colours shared across textures are in `src/templates/palette.svg`.
+16-pixel grid (a guide, not a rule: draw for 128x). Colours shared across textures are in `src/templates/palette.svg`.
 
 # Design Approach
 

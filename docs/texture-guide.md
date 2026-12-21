@@ -26,8 +26,17 @@ help all three steps.
 ## Units
 
 A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
-32×32 units. At 128x a pixel is 1 unit and a tile is 4×4 units. Design for
-16x first: it is the size where detail is lost and tiles are largest.
+32×32 units. At 128x a pixel is 1 unit and a tile is 4×4 units.
+
+**Design for 128x.** High resolution is the point of the pack (owner's
+decision: "there is no point in going high res if we always do blocks").
+Draw true shapes: diagonals stay diagonal, curves stay curved, with crisp
+edges (solid fills, no blur across a shape's outline). Don't step shapes onto
+the 8-unit grid to suit 16x or BC7; 16x is the low-end fallback and may lose
+fine detail. Check it still reads at 16x, but don't draw for it. The 8-unit
+grid is still used where the owner chose it for the look (rows of objects,
+rule 8) and for straight structural edges (frames, panels), where it costs
+nothing.
 
 ## Rules
 
@@ -68,8 +77,11 @@ A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
   clear glass and pane edges): every pixel fully opaque or fully transparent.
   The game draws a cutout pixel completely or not at all, so soft alpha edges
   only add colours and push BC7 into its weaker alpha modes. Turn off edge
-  antialiasing of alpha where the editor allows, or use shapes whose edges
-  fall on the 8-unit pixel grid.
+    The build does this: list the texture under `[alpha] cutout` in
+  `pack.toml` and its rendered alpha is snapped to 0 or 255, so draw the
+  edges as true shapes (diagonal, curved) and they stay crisp at every size.
+  Leave out cutouts with lines thinner than 8 units (glass): snapped, such
+  lines break into fragments at 16x.
 - Behind transparent pixels of **leaves**, paint a dark leaf colour (one shape
   under everything, at opacity 1, clipped away by the cutout). With Fast
   graphics the game draws leaves opaque and shows those hidden pixels.
@@ -79,10 +91,12 @@ A block is a 128×128 canvas. At 16x one pixel is 8 units, and one BC7 tile is
 
 ### 5. Detail size
 
-- Smallest feature: **8 units** (one pixel at 16x). Lines thinner than that
-  vanish or turn into blur at 16x.
-- Text, tiny symbols and fine hatching are lost at 16x; draw them as a few
-  bold shapes or leave them out. "If in doubt, do less."
+- Details down to about **4 units** (4 px at 128x) are fine; they soften at
+  16x and that is accepted. The shape that makes a texture recognisable
+  (a door's window, a log's rings) should be at least 8 units so it still
+  reads at 16x.
+- Text and fine hatching stay out: they turn into noise at every size below
+  128x and cost BC7 tiles. "If in doubt, do less."
 - Flat, simple blocks (terracotta, glass pane tops, plain stone) look the
   same at 16–32 px as at 128 px; keep them that simple on purpose.
 
@@ -153,9 +167,9 @@ the door and trapdoor are each wood's signature, so the style must differ,
 not only the colour. Each wood has its own drawings in
 `src/templates/wood/doors/<wood>/`, drawn in the wood family's slot colours
 (oak's), so the family colour table still applies. Iron fittings are fixed
-greys (#5a5a5a, #8c8c8c). Diagonals (acacia's diamond) are drawn as
-8-unit steps, never as true diagonals, so cutout edges stay hard. Every edge and hole is on the 8-unit grid, so 16x
-is pixel-perfect and holes are fully transparent.
+greys (#5a5a5a, #8c8c8c). Doors and trapdoors are cutouts (`[alpha]` in
+`pack.toml`), so windows can be any shape: acacia's diamonds are true
+diagonals, not 8-unit steps (an earlier stepped version was rejected).
 
 | Wood | Door | Trapdoor |
 |---|---|---|
@@ -163,7 +177,7 @@ is pixel-perfect and holes are fully transparent.
 | Spruce | Four equal boards, iron straps with rivets every 64 units, no window | Boards with two iron straps |
 | Birch | Two pale panels perforated with square holes every 32 units | Frame with a 3×3 grid of holes |
 | Jungle | Checkerboard lattice window (16-unit cells) over a framed panel with two carved bars | Double frame around a 5×5 checkerboard lattice |
-| Acacia | Horizontal slats every 32 units; a stepped-diamond window ringed in dark, the same ring as an inlay below | Slats with a ringed diamond window |
+| Acacia | Horizontal slats every 32 units; a diamond window ringed in dark, the same ring as an inlay below | Slats with a ringed diamond window |
 | Dark oak | Heavy 16-unit frame, one small square window, a thick rail across the lower half | Heavy frame with one small window |
 
 Patterns that cross from the door's top half to its bottom half keep one
@@ -176,7 +190,7 @@ spacing across the join (straps, holes), so the door reads as one piece.
 2. When a change is a matter of taste, make two or three variants and show
    them side by side at 128x and enlarged 16x, with their `--bc7` scores, and
    let the owner choose. Record the decision and the reason in this guide.
-3. Write plain SVG (no editor metadata) on the 8-unit grid. Generating it
+3. Write plain SVG (no editor metadata) for 128x, with true shapes. Generating it
    from a short script is fine; commit only the SVG.
 4. Before committing, run `--preview --bc7` for the texture and check the
    checklist below.
@@ -210,10 +224,11 @@ python3 build.py --sizes 16,128 --only 'block/<name>' --bc7
 ```
 
 `build/bc7-16x.txt` gives the texture's PSNR after BC7 (aim for 35 dB or more
-at 16x, 40 or more at 128x) and `build/bc7-preview-16x.png` shows where it
+at 32x, 40 or more at 128x; 16x may fall short on fine detail) and `build/bc7-preview-16x.png` shows where it
 changed. The current worst offenders, at 16x, are multi-hue plants (rose bush,
 peony, blue orchid, azure bluet) and the gem ores: all many hues in a small area, rule 1. Cutout plants also show
-alpha errors of 30–60 because their edges are soft, rule 4.
+alpha errors of 30–60 because their edges are soft until they are listed under
+`[alpha] cutout`, rule 4.
 
 ## Checklist
 
@@ -221,9 +236,9 @@ alpha errors of 30–60 because their edges are soft, rule 4.
 - [ ] About 3 hue families; at most 2 in any 32×32-unit area
 - [ ] Gradients within one hue or between two colours; blur between shades of one hue
 - [ ] No speckle, noise or dithering
-- [ ] Cutout textures: alpha only fully on or off; leaves have a dark colour behind
+- [ ] Cutout textures listed under `[alpha] cutout`; leaves have a dark colour behind
 - [ ] Translucent textures: flat alpha per region
-- [ ] Nothing smaller than 8 units
+- [ ] Drawn for 128x: true diagonals and curves, crisp edges; the main shape still reads at 16x
 - [ ] Variants take colours from the family palette
 - [ ] Rows of objects: on the grid, no gaps, same-colour neighbours same size, light labels
-- [ ] Previewed at 16x and 128x, and `--bc7` at or above 35 dB at 16x
+- [ ] Previewed at 16x and 128x; `--bc7` at or above 35 dB at 32x and up (16x below that is acceptable when it is fine detail)
