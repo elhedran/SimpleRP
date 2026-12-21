@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>dirt_path_side (drawn over dirt.svg by src/families/ground.toml)</title>
+  <path transform="translate(0,10)" d="M0,16 C48,32 80,0 128,16 V-10 H0 Z" fill="#7c653a"/><path transform="translate(0,6)" d="M0,16 C48,32 80,0 128,16 V-6 H0 Z" fill="#9a7f48"/>
+</svg>

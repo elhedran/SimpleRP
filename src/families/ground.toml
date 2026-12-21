@@ -1,0 +1,31 @@
+# Ground family: dirt variants drawn as transparent overlays (src/templates/ground/)
+# and rendered over the original dirt.svg (`under`, as the ores are over stone), so
+# they always match dirt. Side bands follow the grass side's wave.
+
+[slots]
+
+[template.ground]
+svg = "src/templates/ground/{name}.svg"
+under = "src/assets/minecraft/textures/block/{host}.svg"
+output = "textures/block/{name}.png"
+
+[variant.coarse_dirt]
+host = "dirt"
+
+[variant.rooted_dirt]
+host = "dirt"
+
+[variant.podzol_side]
+host = "dirt"
+
+[variant.mycelium_side]
+host = "dirt"
+
+[variant.dirt_path_side]
+host = "dirt"
+
+[variant.farmland]
+host = "dirt"
+
+[variant.farmland_moist]
+host = "dirt"

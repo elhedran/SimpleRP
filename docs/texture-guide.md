@@ -396,6 +396,33 @@ a dotted band at 16x; that is accepted.
 - Raw blocks (iron, gold, copper) are a pile of rounded lumps in the ore's metal
   colour, one script for all three (raw copper adds its patina spots).
 
+### Tinted textures and colour maps
+
+Some textures are coloured in game by a colour map or a fixed tint: the game multiplies
+the texture by the colour. Draw these in neutral greys (around #909090 on average, light
+enough that the tint reads) and let the map give the colour; any colour drawn into them
+is multiplied too.
+
+- `colormap/grass`: grass block top and side overlay, short and tall grass, ferns, bush,
+  sugar cane.
+- `colormap/foliage`: oak, jungle, acacia, dark oak and mangrove leaves, vines.
+- `colormap/dry_foliage`: leaf litter (issue #50; the map is not drawn yet).
+- Fixed tints: birch and spruce leaves, lily pad, redstone dust (by power), melon and
+  pumpkin stems (by age), water.
+
+When a theme includes a tinted texture, check its colour map is in the pack and suits the
+drawing, and draw the map with it if it is missing. Not tinted, though green or grassy:
+moss, mycelium, podzol, cherry, azalea and pale oak leaves; draw those in colour.
+
+### Ground: overlays on dirt
+
+Coarse dirt, rooted dirt, farmland (dry and moist) and the podzol, mycelium and dirt path
+sides are transparent overlays rendered over the original dirt.svg (src/families/ground.toml,
+`under`), so they always match dirt. Side bands follow the grass side's wave; the path's
+band sits lower, as the path block is 15/16 tall. The tops, gravel, mud, packed mud, mud
+bricks and moss block are their own drawings in the same soft-blotch style; mud bricks keep
+8-unit gaps.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

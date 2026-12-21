@@ -80,6 +80,8 @@ undyed candle and shulker box (carpets use the wool texture). A template can
 `skip` variants, and a variant only needs the colours its templates use.
 `src/families/ore.toml` draws each ore's mineral once and renders it over a
 host texture (`under`), so stone and deepslate ores share their deposits.
+`src/families/ground.toml` draws the dirt variants and grassy sides over dirt
+the same way.
 `src/families/copper.toml` generates the copper block, cut, chiseled and
 grate, door, trapdoor, bars, chain, bulb (four states), lantern (animated)
 and lightning rod in all four oxidation stages (waxed blocks use the same
