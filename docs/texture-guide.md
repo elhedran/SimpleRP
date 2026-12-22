@@ -523,6 +523,19 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   top; the bloom strips brighten the spots and a centre/edge glow over 8 frames. Shrieker
   inner top: two spiral arms turning; can-summon is brighter and faster.
 
+### Ocean plants
+
+- Kelp (olive greens with pale bladders) and seagrass (brighter greens) sway, with vanilla's
+  frame counts and kelp's alpha_cutoff_bias kept in the mcmeta. The kelp sway is periodic
+  in y over one tile, so a stack of kelp_plant still joins; tall seagrass bottom blades run
+  straight off the top edge to meet the top half.
+- Sea pickle is an atlas for its model: sides in rows 5-11 as four 4-texel faces, top at
+  4-8/1-5, cap at 8-12/1-5, glow tips at 1-3/0-5 and 13-15/0-5.
+- Lily pad is tinted (fixed #208030): drawn in greys.
+- Dried kelp block: dark wavy folds bound with twine across the middle.
+- Frogspawn is translucent: the jelly is one group at opacity .6 over merged circles, so
+  overlaps add no extra alpha levels (separate translucent circles failed BC7 at 32x).
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
