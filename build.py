@@ -139,49 +139,56 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
     Returns the textures, the paths left to a hand-drawn source, and the outputs with
     no drawing yet."""
     textures, overridden, undrawn = [], [], []
-    for spec in sorted(FAMILIES.glob("*.toml")):
-        fam = tomllib.loads(spec.read_text())
+    fams = [(spec, tomllib.loads(spec.read_text())) for spec in sorted(FAMILIES.glob("*.toml"))]
+    # A template whose `under` is another family's output ("generated:<path>") runs in a
+    # second pass, once that output has been written.
+    later = lambda tmpl: tmpl.get("under", "").startswith("generated:")
+    jobs = [(spec, fam, tn, t) for spec, fam in fams for tn, t in fam["template"].items() if not later(t)]
+    jobs += [(spec, fam, tn, t) for spec, fam in fams for tn, t in fam["template"].items() if later(t)]
+    for spec, fam, tname, tmpl in jobs:
         slots = {k: v.lower() for k, v in fam["slots"].items()}
-        for tname, tmpl in fam["template"].items():
-            swap = tmpl.get("swap", {})
-            skip = set(tmpl.get("skip", []))
-            for vname, var in fam["variant"].items():
-                if vname in skip:
-                    continue
-                fields = {k: v for k, v in var.items() if isinstance(v, str)}
-                rel = tmpl["output"].format(name=vname, **fields)
-                if rel in hand:
-                    overridden.append(rel)
-                    continue
-                svg_path = ROOT / tmpl["svg"].format(name=vname, **fields)
-                under = ROOT / tmpl["under"].format(name=vname, **fields) if "under" in tmpl else None
-                if not svg_path.exists() or (under and not under.exists()):
-                    undrawn.append(rel)
-                    continue
-                if only and not fnmatch.fnmatch(rel, f"*{only}*"):
-                    continue
-                svg_text = svg_path.read_text()
-                # template colour -> variant colour, in one pass so replacements never chain
-                colour = {}
-                for slot, tcol in slots.items():
-                    source = swap.get(slot, slot)
-                    if source not in var:
-                        if tcol not in svg_text.lower():
-                            continue  # the template doesn't use this slot
-                        sys.exit(f"error: {spec.relative_to(ROOT)}: variant {vname} has no colour '{source}'")
-                    colour[tcol] = var[source]
-                shift = var.get("recolour")
-                def swap_colour(m):
-                    c = m.group(0).lower()
-                    if c in colour:
-                        return colour[c]
-                    return recolour(c, shift["from"], shift["to"]) if shift else m.group(0)
-                text = HEX.sub(swap_colour, svg_text)
-                out = BUILD / "generated" / "minecraft" / (rel[:-4] + ".svg")
-                out.parent.mkdir(parents=True, exist_ok=True)
-                if not out.exists() or out.read_text() != text:
-                    out.write_text(text)
-                textures.append(Texture(out, "minecraft", rel, *svg_size(out), under=under))
+        swap = tmpl.get("swap", {})
+        skip = set(tmpl.get("skip", []))
+        for vname, var in fam["variant"].items():
+            if vname in skip:
+                continue
+            fields = {k: v for k, v in var.items() if isinstance(v, str)}
+            rel = tmpl["output"].format(name=vname, **fields)
+            if rel in hand:
+                overridden.append(rel)
+                continue
+            svg_path = ROOT / tmpl["svg"].format(name=vname, **fields)
+            under = None
+            if "under" in tmpl:
+                u = tmpl["under"].format(name=vname, **fields)
+                under = BUILD / "generated" / "minecraft" / u[len("generated:"):] if u.startswith("generated:") else ROOT / u
+            if not svg_path.exists() or (under and not under.exists()):
+                undrawn.append(rel)
+                continue
+            svg_text = svg_path.read_text()
+            # template colour -> variant colour, in one pass so replacements never chain
+            colour = {}
+            for slot, tcol in slots.items():
+                source = swap.get(slot, slot)
+                if source not in var:
+                    if tcol not in svg_text.lower():
+                        continue  # the template doesn't use this slot
+                    sys.exit(f"error: {spec.relative_to(ROOT)}: variant {vname} has no colour '{source}'")
+                colour[tcol] = var[source]
+            shift = var.get("recolour")
+            def swap_colour(m):
+                c = m.group(0).lower()
+                if c in colour:
+                    return colour[c]
+                return recolour(c, shift["from"], shift["to"]) if shift else m.group(0)
+            text = HEX.sub(swap_colour, svg_text)
+            out = BUILD / "generated" / "minecraft" / (rel[:-4] + ".svg")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if not out.exists() or out.read_text() != text:
+                out.write_text(text)
+            if only and not fnmatch.fnmatch(rel, f"*{only}*"):
+                continue
+            textures.append(Texture(out, "minecraft", rel, *svg_size(out), under=under))
     return textures, overridden, undrawn
 
 

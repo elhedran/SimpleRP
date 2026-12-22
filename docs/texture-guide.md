@@ -613,14 +613,12 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Eyeblossoms: dark grey stem and leaves (#4a4242, outline #2a2424). Closed: a grey bud.
   Open: white petals outlined in a light grey (#c8c2be) round an orange eye; the emissive
   texture holds only the eye. A green leaf or a darker petal outline cost 1-2 dB at 32x.
-- Pale oak log (bark) is built like the owner's logs (oak_log.svg, dark_oak_log.svg):
-  eight 16-unit vertical strips, each a gradient light (left) to dark (right), over a mid
-  fill, with long lens-shaped cracks at dark oak's positions, repeated a tile up and down
-  so they wrap. Colours #2e2726, #5f5452, #8a7e7a, cracks #241e1e.
+- Pale oak log (bark) is the wood family's furrowed-plate bark in pale oak's greys (see
+  Bark).
 - Creaking heart sides: owner decision, the heart sits in a trunk between plain pale oak
   logs, so it is the log with a resin seam on it, and the seam must not reach the top or
   bottom edge. The seam is an overlay (src/templates/creaking/) rendered over
-  pale_oak_log.svg by src/families/creaking.toml; it closes to a point 16 units from each
+  the generated pale oak log by src/families/creaking.toml; it closes to a point 16 units from each
   edge. Plain is dark brown, dormant dull orange, awake orange with a pale yellow line.
   The tops are a log end in the same colours with the seam's core.
 
@@ -638,8 +636,12 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   bark_shadow, bark_ridge, bark_lit in wood.toml. The ridge is drawn #987848, one step off
   the bark slot (#977748, the log-top rim), so the two slots stay separate. A wood with a
   hand-drawn log keeps it; woods not yet designed are skipped and stay vanilla.
-- pale_oak_log is still a hand file in the older strip style, because the creaking heart
-  is rendered over it; redo it with the creaking heart seam when pale oak is redesigned.
+- Dark oak and pale oak use the same furrowed plates in their own tones (dark oak #2e2414,
+  #3e3020, #4a3a22, #5c4a2e; pale oak #463c3a, #564a48, #645856, #786c6a); each ridge sits
+  close to its wood's log-top rim (the bark slot) so top and side agree.
+- The creaking heart is rendered over the generated pale oak log: a family's `under` may
+  name another family's output as "generated:<path>", and such templates run in a second
+  pass. The seam's recess and the heart tops use the pale oak furrow and shadow colours.
 
 ## How to work on a texture (for AI tools)
 

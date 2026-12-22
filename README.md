@@ -71,7 +71,7 @@ colours each template is drawn in (`[slots]`), and a colour set per variant;
 the build swaps the colours and renders one texture per variant and template.
 `src/families/wood.toml` generates planks, log tops, stripped logs and
 stripped log tops for all eleven tree and fungus woods from four drawings,
-furrowed bark log sides (oak so far; see the guide's Bark section),
+furrowed bark log sides (oak, dark oak and pale oak so far; see the guide's Bark section),
 a door and trapdoor design per wood, and shelves for every wood and bamboo
 (the shelf template is a 256-unit face atlas, rendered at twice block size).
 `src/families/dye.toml` generates wool, concrete, concrete powder, candles
@@ -92,7 +92,7 @@ as they are and, for red sand, moves every colour in them by one shift
 (`recolour = { from, to }` on a variant, done in OKLab), so drawings with
 many shades need no slot list.
 `src/families/nether.toml` makes red nether bricks from the original nether
-bricks and the warped wart block from the nether wart block, `src/families/moss.toml` makes pale moss from the moss block, `src/families/creaking.toml` draws the creaking heart's seam over the pale oak log, `src/families/colormap.toml` makes the dry_foliage colour map from the foliage
+bricks and the warped wart block from the nether wart block, `src/families/moss.toml` makes pale moss from the moss block, `src/families/creaking.toml` draws the creaking heart's seam over the generated pale oak log (an `under` of the form `generated:<path>` names another family's output), `src/families/colormap.toml` makes the dry_foliage colour map from the foliage
 map the same way, and `src/families/metal.toml` recolours the copper block drawing into the iron,
 gold and netherite blocks the same way.
 `src/families/coral.toml` draws each coral species' block, plant and fan

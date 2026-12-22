@@ -120,6 +120,10 @@ light = "#492f17"
 dark = "#2d1d0d"
 bark = "#3f311d"
 stripped = "#362d1e"
+bark_furrow = "#2e2414"
+bark_shadow = "#3e3020"
+bark_ridge = "#4a3a22"
+bark_lit = "#5c4a2e"
 
 [variant.mangrove]
 log = "log"
@@ -141,6 +145,10 @@ light = "#f2edcf"
 dark = "#c3b7a2"
 bark = "#5f5452"
 stripped = "#faf7d7"
+bark_furrow = "#463c3a"
+bark_shadow = "#564a48"
+bark_ridge = "#645856"
+bark_lit = "#786c6a"
 
 [variant.crimson]
 log = "stem"

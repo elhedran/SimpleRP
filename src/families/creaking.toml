@@ -1,12 +1,13 @@
 # Creaking heart sides: the resin seam drawn as a transparent overlay
-# (src/templates/creaking/) rendered over the pale oak log, so the heart always matches
+# (src/templates/creaking/) rendered over the pale oak log the wood family generates
+# (`under = "generated:..."`), so the heart always matches
 # the log it sits between. The seam stops short of the top and bottom edges.
 
 [slots]
 
 [template.heart]
 svg = "src/templates/creaking/{name}.svg"
-under = "src/assets/minecraft/textures/block/pale_oak_log.svg"
+under = "generated:textures/block/pale_oak_log.svg"
 output = "textures/block/{name}.png"
 
 [variant.creaking_heart]
