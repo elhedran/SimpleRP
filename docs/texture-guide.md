@@ -479,6 +479,19 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   frosted ice 0-3 add one to four cracks. Packed ice and blue ice are opaque, blue ice
   deeper with bolder streaks.
 
+### Amethyst and dripstone
+
+- Amethyst block: faceted cells, each split into triangles round a peak set up-left of
+  centre and shaded by which way the facet faces; dark seams between cells. Budding
+  amethyst adds a few seed crystals.
+- Buds and cluster (cross model, cutout): pointed hexagonal crystals from the bottom edge,
+  lit face left, shaded face right. Small crystals (under 24 units) drop the outline and
+  ridge highlight: four tones plus transparency in a tile failed BC7 at 32x.
+- Dripstone block: wavy strata. Pointed dripstone (cross model, cutout) is one tapering
+  column cut into pieces; the up pieces are the down ones flipped. Vanilla stacks a long one
+  as base, middle (repeated), frustum, tip, and a short one as base, frustum, tip, so base,
+  middle and frustum all meet at the same width (60 units) and middle keeps that width.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
