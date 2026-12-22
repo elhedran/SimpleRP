@@ -299,9 +299,11 @@ Tinted glass (`tinted_glass.svg`): the owner's black stained glass drawing with 
 smoky amethyst wash (#261e2e) at about 0.8 opacity, near opaque since tinted glass blocks
 light, and an amethyst frame (#6e5a80); the usual dark frame vanished against the wash.
 
-Lodestone (hand files): the chiseled stone bricks ramp as a bevelled panel holding a
-netherite (#4a4446) diamond plate; the top's plate carries a compass needle, red end
-north. Bell: the bell seen in the world is the entity `entity/bell/bell_body` (vanilla's
+Lodestone (hand files): the chiseled stone bricks ramp as a bevelled panel bound by a
+riveted netherite (#4a4446) band round the middle (y 48–80); the top is a netherite frame
+round a stone centre. Owner choice over a plate and a frame: a first draft's tilted
+netherite diamond with a compass needle looked crooked, broke into steps at 16x, and the
+needle was a symbol stuck on the block. Bell: the bell seen in the world is the entity `entity/bell/bell_body` (vanilla's
 32x32 layout at 8 units a texel, 256 canvas: body crown x 48–96 y 0–48, body sides y 48–104,
 lip top x 64–128 y 104–168, mouth x 128–192 y 104–168, lip sides y 168–184), in the gold
 block's colours with a lit left band per face. The block textures `bell_top/side/bottom`
