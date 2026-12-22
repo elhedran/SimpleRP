@@ -626,13 +626,20 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 
 ### Bark
 
-- Log sides follow the owner's logs (oak_log.svg): eight 16-unit strips, each graded light
-  (left) to dark (right), over a mid fill, with long lens-shaped cracks that wrap top to
-  bottom. src/templates/wood/log.svg is that drawing in four slot colours (bark_dark,
-  bark_mid, bark_light, bark_crack in wood.toml); woods with a hand-drawn log keep it.
-  pale_oak_log stays a hand file because the creaking heart is rendered over it.
-- Crimson and warped stems use the cracks as glowing veins (red #c01818, teal #18a89e) on
-  purple-brown bark. Vanilla animates these stems; ours are still.
+- Owner decision: the original graded-strip logs were not the owner's best work; bark is
+  being redrawn wood by wood with a signature pattern per tree (birch's flecks are the
+  model to follow). Shown oak in three designs and four treatments, the owner chose
+  furrowed plates, lower contrast, no blend: irregular lens-shaped plates in columns of
+  16-32 units, staggered, dark furrows joining into a net, each plate with a lit left edge
+  and a shadowed right edge, in four flat tones close together (oak #5e4a2e, #7e6440,
+  #977748, #ab8b5a). A blur softened 128x but looked out of focus; dark furrows made the
+  gaps dominate.
+- src/templates/wood/log.svg is that drawing in oak's colours, with slots bark_furrow,
+  bark_shadow, bark_ridge, bark_lit in wood.toml. The ridge is drawn #987848, one step off
+  the bark slot (#977748, the log-top rim), so the two slots stay separate. A wood with a
+  hand-drawn log keeps it; woods not yet designed are skipped and stay vanilla.
+- pale_oak_log is still a hand file in the older strip style, because the creaking heart
+  is rendered over it; redo it with the creaking heart seam when pale oak is redesigned.
 
 ## How to work on a texture (for AI tools)
 
