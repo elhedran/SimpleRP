@@ -664,11 +664,11 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   line under it. Living bamboo is green (#4c7420, #6c9630, #8cb444, hollow #34501a); cut
   and stripped bamboo is the wood family's bamboo yellow (#a08f41, #d1bb57, highlight
   #e6d47e, hollow #7c6c30), so the shelf (wood template) matches.
-- Block: four culms of mixed widths (36, 24, 40, 28) edge to edge, nodes staggered. Owner
-  decision: the top must not be a regular grid, because a 4x4 grid of culm ends turned
-  into a checkerboard at 16x. It is a loose bundle of culm ends of varied size (centres
-  at least 40 units apart, packed on a torus so it tiles), each at least ~28 units across
-  so the ring and hollow still show at 16x; smaller ends became noise. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
+- Block: four 32-unit culms edge to edge, nodes staggered; the top is a 4x4 grid of culm
+  ends to match. Owner decision: that grid is right for high res but turns into a
+  checkerboard at 16x, and an irregular bundle was "not an improvement"; so the top has a
+  16x drawing (bamboo_block_top@16x.svg, see "Drawings per resolution") with a 2x2 grid
+  of bigger culm ends. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
   slats alternating across and down. Fence, gate and stalk follow vanilla's UV atlases
   (custom_fence_*, template_custom_fence_gate*, bamboo*_age*): culms only where the
   models sample. Door and trapdoor are in src/templates/wood/doors/bamboo/ (slot colours
@@ -676,6 +676,14 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Leaves hang from twigs that come down from the top edge, leaf pairs drooping out to
   both sides, two-tone split along the midrib; leaves at least 18 units wide so they hold
   at 16x. The shoot (stage0) is a brown sheathed cone with two green leaves.
+
+### Drawings per resolution
+
+- A texture may have a second, simpler drawing for low resolutions: next to <name>.svg put
+  <name>@<N>x.svg, used for packs of N x and smaller (the smallest fitting one wins; the
+  main drawing is used above). Owner decision (bamboo block tops): use it when a pattern
+  that is right at high res turns to mush or a checkerboard at 16x: fewer, bigger shapes,
+  same colours and layout idea, not a different design. Keep the main drawing for high res.
 
 ## How to work on a texture (for AI tools)
 

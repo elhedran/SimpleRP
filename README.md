@@ -58,6 +58,11 @@ named exactly like the vanilla texture it replaces. The build warns about any
 name that isn't in the vanilla list. Other files under `src/assets` are copied
 unchanged: put an animation's `<name>.png.mcmeta` next to its SVG.
 
+A texture can have a simpler drawing for low resolutions: `<name>@16x.svg` next
+to `<name>.svg` is used for the 16x pack (`@32x` for 32x and below, and so on;
+the smallest fitting one wins). Use it when a pattern that suits high res turns
+to mush or a checkerboard at 16x, as the bamboo block tops do.
+
 A block SVG is 128×128 user units; a larger canvas is scaled in proportion
 (e.g. a 128×512 SVG becomes a 4-frame animation strip). Colormaps
 (`textures/colormap/`) are read by the game at a fixed 256×256, so they are

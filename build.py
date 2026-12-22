@@ -20,7 +20,8 @@ coloured per variant, e.g. every wood's planks from one planks drawing. A
 hand-drawn SVG at the same path in src/assets always wins.
 
 Source layout: src/assets/minecraft/<path>.svg becomes
-assets/minecraft/<path>.png in the pack. The pack is vanilla only: any other
+assets/minecraft/<path>.png in the pack. A texture may add <path>@<N>x.svg, a simpler
+drawing used instead for packs of N x and smaller (e.g. fewer, bigger shapes for 16x). The pack is vanilla only: any other
 namespace under src/assets is an error. Any other file under src/assets
 (.png.mcmeta animation files, model .json, hand-made .png) is copied as is.
 """
@@ -60,6 +61,12 @@ class Texture:
     width: float
     height: float
     under: Path | None = None  # a texture SVG rendered first, with this one drawn on top (ores on stone)
+    small: dict[int, Path] = field(default_factory=dict)  # <name>@<N>x.svg: drawing for packs up to N
+
+    def source(self, size: int) -> Path:
+        """The drawing for a pack size: the smallest <name>@<N>x.svg with N >= size, else the main one."""
+        fits = [n for n in self.small if size <= n]
+        return self.small[min(fits)] if fits else self.svg
 
     @property
     def out(self) -> str:
@@ -110,7 +117,7 @@ def svg_size(path: Path) -> tuple[float, float]:
 def discover(only: str | None) -> tuple[list[Texture], list[Path], set[str]]:
     """Hand-drawn sources. Also returns every hand-drawn texture path, ignoring --only,
     so families never generate a texture that has a hand-drawn source."""
-    textures, extras, hand = [], [], set()
+    textures, extras, hand, small = [], [], set(), {}
     for path in sorted(SRC.rglob("*")):
         if not path.is_file() or path.name.startswith("."):
             continue
@@ -118,6 +125,9 @@ def discover(only: str | None) -> tuple[list[Texture], list[Path], set[str]]:
         if namespace != "minecraft":
             sys.exit(f"error: {path.relative_to(ROOT)}: only vanilla (assets/minecraft) is built, not mod namespaces")
         rel = "/".join(rest)
+        if path.suffix == ".svg" and (m := SMALL.fullmatch(rel)):
+            small.setdefault(m[1] + ".png", {})[int(m[2])] = path
+            continue
         if path.suffix == ".svg":
             rel = rel[:-4] + ".png"
             hand.add(rel)
@@ -126,7 +136,14 @@ def discover(only: str | None) -> tuple[list[Texture], list[Path], set[str]]:
             textures.append(Texture(path, namespace, rel, *svg_size(path)))
         elif not only:
             extras.append(path)
+    for rel in small.keys() - hand:
+        sys.exit(f"error: {rel[:-4]}@...x.svg has no main drawing {rel[:-4]}.svg")
+    for t in textures:
+        t.small = small.get(t.rel, {})
     return textures, extras, hand
+
+
+SMALL = re.compile(r"(.+)@(\d+)x\.svg")
 
 
 HEX = re.compile(r"#[0-9a-fA-F]{6}\b")
@@ -311,7 +328,7 @@ class Builder:
             "speed": self.q.get("speed", 1), "oxipng": bool(self.oxipng), "level": self.opt.get("level", 4),
         }
         under = t.under.read_bytes() if t.under else b""
-        key = hashlib.sha256(t.svg.read_bytes() + under + json.dumps(settings, sort_keys=True).encode()).hexdigest()
+        key = hashlib.sha256(t.source(size).read_bytes() + under + json.dumps(settings, sort_keys=True).encode()).hexdigest()
         cached = CACHE / key[:2] / f"{key}.png"
         meta = cached.with_suffix(".json")
         if cached.exists() and meta.exists():
@@ -320,7 +337,7 @@ class Builder:
 
         with tempfile.TemporaryDirectory() as tmp:
             raw = Path(tmp) / "raw.png"
-            self.render(t.svg, raw, zoom, w, h)
+            self.render(t.source(size), raw, zoom, w, h)
             if t.under:
                 base = Path(tmp) / "under.png"
                 self.render(t.under, base, zoom, w, h)
