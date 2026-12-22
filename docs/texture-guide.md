@@ -492,6 +492,21 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   as base, middle (repeated), frustum, tip, and a short one as base, frustum, tip, so base,
   middle and frustum all meet at the same width (60 units) and middle keeps that width.
 
+### Lush caves plants
+
+- Greens keyed to moss_block (#4c6a25, #6b8c33, #7a9c3c, highlight #9cba52); all cutout.
+- Cave vines: two wavy stems with alternating pointed leaves (lit half, shaded half). The
+  plant piece tiles vertically; the end piece stops short with a closing leaf. Glow berries
+  are two orange tones (#d87818 under #f0a020) beside the stem: a darker under-tone or a
+  highlight dot failed BC7 at 32x against the greens.
+- Big dripleaf: the model maps only the top 4 texels of side and tip (the leaf's rim) and
+  x 3-14 of the stem. Small dripleaf: the leaf uses only the top-left 8x8 quadrant of
+  small_dripleaf_top and the top-left 8x1 of the side; the stem top carries three stalks
+  ending where the model puts its three leaves.
+- Spore blossom: one petal per plane, base at the bottom centre pointing outward.
+- Hanging roots: tapering brown roots; glow lichen: lobed grey-green patches with pale
+  glowing dots.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

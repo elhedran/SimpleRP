@@ -43,6 +43,7 @@ cutout = [
   "textures/block/*copper_lantern.png", "textures/block/*lightning_rod.png", "textures/block/*torch.png",
   "textures/block/*_coral.png", "textures/block/*_coral_fan.png",
   "textures/entity/shulker/shulker*.png",
+  "textures/block/cave_vines*.png", "textures/block/*dripleaf_*.png", "textures/block/spore_blossom*.png", "textures/block/hanging_roots.png", "textures/block/glow_lichen.png",
   "textures/block/*amethyst_bud.png", "textures/block/amethyst_cluster.png", "textures/block/pointed_dripstone_*.png",
 ]
 threshold = 128
