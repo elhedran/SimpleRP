@@ -1,0 +1,33 @@
+# Torch family: the copper torch's drawing (src/templates/torch/torch.svg) with each
+# torch's band and flame. The shaft stays oak in every torch. Layout: see the guide,
+# "Copper torch".
+
+[slots]
+band = "#c06b4f"         # band below the flame
+flame = "#5fc27a"
+flame_light = "#a8f0b8"
+flame_core = "#f2fff4"
+
+[template.torch]
+svg = "src/templates/torch/torch.svg"
+output = "textures/block/{name}.png"
+
+[variant.copper_torch]
+band = "#c06b4f"
+flame = "#5fc27a"
+flame_light = "#a8f0b8"
+flame_core = "#f2fff4"
+
+# Torch: a coal band (the torch's crafting coal) and an orange flame (vanilla's colours).
+[variant.torch]
+band = "#5a5652"
+flame = "#ec8144"
+flame_light = "#f9c966"
+flame_core = "#fff6dc"
+
+# Soul torch: a soul soil band and a cyan flame (vanilla's colours).
+[variant.soul_torch]
+band = "#6a5442"
+flame = "#2ac9cf"
+flame_light = "#7af5f8"
+flame_core = "#eaffff"

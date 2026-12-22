@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>copper torch</title>
+  <title>torch (torch family, drawn in the copper torch colours)</title>
   <!-- The torch model uses only x 56-72: the flame head y 48-64 (also its top face) and the shaft y 64-128
        (bottom face y 104-120). The item icon is this whole texture, so nothing else is drawn. -->
   <!-- shaft: oak plank colours, lit left half, shaded right half -->
