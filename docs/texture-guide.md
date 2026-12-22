@@ -657,6 +657,23 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   name another family's output as "generated:<path>", and such templates run in a second
   pass. The seam's recess and the heart tops use the pale oak furrow and shadow colours.
 
+### Bamboo
+
+- Every bamboo texture is built from one culm drawing: a flat face with a lit left (or
+  top) edge and a shadowed right (or bottom) edge, nodes as a dark band with a short light
+  line under it. Living bamboo is green (#4c7420, #6c9630, #8cb444, hollow #34501a); cut
+  and stripped bamboo is the wood family's bamboo yellow (#a08f41, #d1bb57, highlight
+  #e6d47e, hollow #7c6c30), so the shelf (wood template) matches.
+- Block: four 32-unit culms edge to edge, nodes staggered; the top is a 4x4 grid of culm
+  ends to match. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
+  slats alternating across and down. Fence, gate and stalk follow vanilla's UV atlases
+  (custom_fence_*, template_custom_fence_gate*, bamboo*_age*): culms only where the
+  models sample. Door and trapdoor are in src/templates/wood/doors/bamboo/ (slot colours
+  light/dark), with open lattices.
+- Leaves hang from twigs that come down from the top edge, leaf pairs drooping out to
+  both sides, two-tone split along the midrib; leaves at least 18 units wide so they hold
+  at 16x. The shoot (stage0) is a brown sheathed cone with two green leaves.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
