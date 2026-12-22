@@ -569,6 +569,33 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   fireflies, transparent elsewhere.
 - Cobweb: 8-unit threads (8 radials, 2 rings), cutout, so the web holds together at 16x.
 
+### Crops
+
+- Follow the owner's carrots: three plants in a row at x 32, 64, 96, owner green #00c617
+  outlined #007c00, taller each stage. Wheat yellows from stage 5 and carries ears from
+  stage 4; potatoes and beetroots show the crop at the base in the last stage. All cutout.
+- Stems at least 9 units wide: 6-unit stems broke apart at 16x under cutout.
+- Beetroot stalks turn red only from stage 2; the beet is outlined in the stalk red (a
+  darker outline cost 3 dB). beetroots_stage3 stays at 34.4 dB at 32x.
+- Cocoa is an atlas per stage: top square at 0,0 (4, 6, 8 texels), side at the model's
+  rect (11-15/4-9, 9-15/4-11, 8-16/4-13), stalk at 12-16/0-4.
+- Pitcher crop: the seed pod uses rows 10-16 of pitcher_crop_side and 3-13 of top and
+  bottom; the stage textures are crosses.
+- Melon and pumpkin stems are tinted by age: greys. The attached stem bends to x 0 (the
+  fruit side) within the left 9 texels the model uses.
+
+### Farm and food blocks
+
+- Melon: stripes on the side, a rosette round the stem on top. Hay: straw with two dark
+  bands. Huge mushroom blocks use the mushroom plant colours (red #e02828 with cream spots,
+  brown #a87a58); inside is pale with pores; stem is cream with grain.
+- Honey block: side and top are the translucent shell (group opacity .75, not listed as
+  cutout); bottom is the inner core, opaque. Honeycomb: hex cells.
+- Bee nest: yellow-tan layers with holes on the front; beehive: oak planks
+  (#af874c/#836638) with a frame on the front. The _honey fronts drip honey from the holes
+  or frame.
+- Bone block: grain on the side, a bone cross-section on top.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
