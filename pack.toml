@@ -47,6 +47,7 @@ cutout = [
   "textures/block/sculk_vein.png", "textures/block/sculk_sensor_tendril_*.png", "textures/block/calibrated_sculk_sensor_amethyst.png", "textures/block/sculk_shrieker_top.png",
   "textures/block/kelp*.png", "textures/block/*seagrass*.png", "textures/block/sea_pickle.png", "textures/block/lily_pad.png",
   "textures/block/*_fungus.png", "textures/block/*_roots*.png", "textures/block/nether_sprouts.png", "textures/block/weeping_vines*.png", "textures/block/twisting_vines*.png", "textures/block/nether_wart_stage*.png",
+  "textures/block/cornflower.png", "textures/block/lily_of_the_valley.png", "textures/block/wither_rose.png", "textures/block/torchflower.png", "textures/block/pink_petals.png", "textures/block/wildflowers.png", "textures/block/leaf_litter.png", "textures/block/bush.png", "textures/block/cactus_flower.png", "textures/block/firefly_bush.png", "textures/block/dead_bush.png", "textures/block/short_dry_grass.png", "textures/block/tall_dry_grass.png", "textures/block/sugar_cane.png", "textures/block/brown_mushroom.png", "textures/block/red_mushroom.png", "textures/block/cobweb.png",
   "textures/block/*amethyst_bud.png", "textures/block/amethyst_cluster.png", "textures/block/pointed_dripstone_*.png",
 ]
 threshold = 128

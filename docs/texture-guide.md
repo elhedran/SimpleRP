@@ -551,6 +551,24 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Nether wart block: fleshy lumps. warped_wart_block is its recolour in nether.toml.
   Shroomlight: a lattice of glowing bulbs. Nether wart stages: bulbs on stalks, growing.
 
+### Flowers and ground plants
+
+- Follow the owner's flower SVGs: a green stem (#8ac862, outline #558b3a, 2 units) with
+  almond leaves and the flower head on top; outlined shapes with flat fills.
+- New flowers and ground plants are cutout (listed in pack.toml): soft edges on a
+  transparent ground gave 30-60 alpha levels and scores of 25-31 dB at 32x; cutout lifted
+  most past 35. The owner's older flowers are not listed and score 25-37 dB.
+- Keep a flower head to one hue plus an outline close to it (cornflower #4d6ef0 outlined
+  #3450c8; torchflower orange outlined #d85c14): a dark outline in a far tone, or an extra
+  inner tone, cost 2-4 dB. Torchflower stays at 34.4 dB at 32x (orange, purple and green).
+- Flowerbeds (pink petals, wildflowers) and leaf litter: the model takes one 8x8 quadrant
+  per count, so no flower or leaf crosses a quadrant line. The _stem textures use only
+  x 0-8, y 32-56 and are grass-tinted (greys). Leaf litter is dry_foliage-tinted (greys).
+- Tinted greys: bush and sugar cane (grass), vine (foliage).
+- Firefly bush: a dark shrub; firefly_bush_emissive (10 frames) holds only the blinking
+  fireflies, transparent elsewhere.
+- Cobweb: 8-unit threads (8 radials, 2 rings), cutout, so the web holds together at 16x.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
