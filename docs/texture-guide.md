@@ -309,6 +309,14 @@ lip top x 64–128 y 104–168, mouth x 128–192 y 104–168, lip sides y 168�
 block's colours with a lit left band per face. The block textures `bell_top/side/bottom`
 only give particles (`bell_bottom`) and match it; `bell_side` is a bell outline (cutout).
 
+Respawn anchor (`src/families/respawn_anchor.toml`): the sides and bottom are overlays
+over obsidian with crying obsidian's tears copied in (if the tears are redrawn, rerun the
+generator, kept outside the repo). Each side has a dial plate in the upper half whose round
+window fills with glowstone (its own ramp) a quarter per charge, clockwise from the top,
+like vanilla. The tops are hand files: an obsidian frame round a pit, empty when uncharged;
+charged, rounded rings of crying obsidian's purples move outward over 8 frames (frametime 4,
+our own mcmeta; vanilla has 32 frames of 1).
+
 ### Decision: ores are faceted minerals in a socket
 
 `src/families/ore.toml`: one transparent mineral drawing per ore

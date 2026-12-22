@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>respawn anchor top, uncharged</title>
+  <!-- An obsidian frame round an empty pit (x 18-110). -->
+  <rect x="0" y="0" width="128" height="128" rx="0" fill="#211b2e"/><rect x="0" y="0" width="128" height="4" rx="0" fill="#77448e" opacity=".6"/><rect x="0" y="0" width="4" height="128" rx="0" fill="#77448e" opacity=".6"/><rect x="12" y="12" width="104" height="104" rx="0" fill="#4c1e61"/><rect x="18" y="18" width="92" height="92" rx="0" fill="#0e0a16"/>
+</svg>

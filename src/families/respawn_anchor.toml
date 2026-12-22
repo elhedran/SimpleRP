@@ -1,0 +1,17 @@
+# Respawn anchor: sides (one drawing per charge, 0-4) and bottom are overlays over obsidian,
+# with crying obsidian's tears copied in (src/templates/respawn_anchor/). The tops are hand
+# files: they are drawn whole, the charged one animated.
+
+[slots]
+
+[template.part]
+svg = "src/templates/respawn_anchor/{name}.svg"
+under = "src/assets/minecraft/textures/block/obsidian.svg"
+output = "textures/block/respawn_anchor_{name}.png"
+
+[variant.bottom]
+[variant.side0]
+[variant.side1]
+[variant.side2]
+[variant.side3]
+[variant.side4]
