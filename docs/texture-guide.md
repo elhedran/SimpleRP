@@ -262,12 +262,13 @@ Torches (`src/families/torch.toml`, drawing `src/templates/torch/torch.svg`, fir
 as the copper torch): the torch model uses only
 x 56–72, flame head y 48–64 and shaft y 64–128, and the item icon is the whole
 texture, so nothing else is drawn. Shaft in oak plank colours with a copper
-band; a green flame rounded at the top, not pointed, because the head is a
-2×2-pixel cube at 16x and a pointed tip lost its top row in the cutout step.
-The torch and soul torch are the same drawing with their own band and flame: a coal band
+band; the flame head is a solid square of flame colour (a lighter tongue and a pale core
+inside it). Owner rule: the head is a cube whose faces all sample that square, so it must
+have no transparency; a rounded flame shape left see-through corners that broke the cube
+into four petals in 3D. The same holds for any small cuboid in a model: fill every face
+region it samples edge to edge. The torch and soul torch are the same drawing with their own band and flame: a coal band
 (#5a5652) and orange flame, a soul soil band (#6a5442) and cyan flame. A dark band under
-the bright flame cost BC7 quality, so the coal band is lighter than real coal; the soul
-torch stays at 34 dB at 32x (no band or cyan tried reached 35). The redstone torch can
+the bright flame cost BC7 quality, so the coal band is lighter than real coal; with the solid head all three pass (36.5-37.9 dB at 32x). The redstone torch can
 follow the same layout.
 
 ### Decision: ores are faceted minerals in a socket

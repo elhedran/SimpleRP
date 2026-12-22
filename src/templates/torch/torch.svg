@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <title>torch (torch family, drawn in the copper torch colours)</title>
-  <!-- The torch model uses only x 56-72: the flame head y 48-64 (also its top face) and the shaft y 64-128
+  <!-- The torch model uses only x 56-72: the flame head y 48-64 (all its faces) and the shaft y 64-128
        (bottom face y 104-120). The item icon is this whole texture, so nothing else is drawn. -->
   <!-- shaft: oak plank colours, lit left half, shaded right half -->
   <rect x="56" y="64" width="16" height="64" fill="#af874c"/>
@@ -10,9 +10,10 @@
   <rect x="56" y="64" width="16" height="9" fill="#c06b4f"/>
   <rect x="64" y="64" width="8" height="9" fill="#000000" opacity="0.2"/>
   <rect x="56" y="64" width="16" height="2" fill="#ffffff" opacity="0.25"/>
-  <!-- flame: copper burns green, with a pale core. Rounded at the top rather than pointed, so the
-       top row of the head still fills at 16x after the cutout step. -->
-  <path d="M64,48 C66,49.5 71,51 72,56 C72.6,59.5 71,64 64,64 C57,64 55.4,59.5 56,56 C57,51 62,49.5 64,48 Z" fill="#5fc27a"/>
-  <path d="M64,53 C67.5,56.5 68.5,59 68,61 C67.5,62.8 66,63.2 64,63.2 C62,63.2 60.5,62.8 60,61 C59.5,59 60.5,56.5 64,53 Z" fill="#a8f0b8"/>
-  <ellipse cx="64" cy="60.5" rx="2.3" ry="2.5" fill="#f2fff4"/>
+  <!-- flame head: the model's head is a cube whose six faces all sample this 16x16 square
+       (x 56-72, y 48-64), so it is filled solid; any transparency shows as gaps in 3D.
+       Flame colour to the edges, a lighter tongue rising from the bottom, a pale core. -->
+  <rect x="56" y="48" width="16" height="16" fill="#5fc27a"/>
+  <path d="M58,64 C58,59 61,56 64,50 C67,56 70,59 70,64 Z" fill="#a8f0b8"/>
+  <ellipse cx="64" cy="60.5" rx="3" ry="3.5" fill="#f2fff4"/>
 </svg>
