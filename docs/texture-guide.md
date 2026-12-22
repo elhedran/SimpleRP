@@ -263,7 +263,7 @@ as the copper torch): the torch model uses only
 x 56–72, flame head y 48–64 and shaft y 64–128, and the item icon is the whole
 texture, so nothing else is drawn. Shaft in oak plank colours with a copper
 band; the flame head is a solid square of flame colour with a round lighter glow and a
-pale core centred in it. Owner rules: the head is a cube whose faces all sample that
+pale core set a little off centre (down and to the lit left; owner's choice). Owner rules: the head is a cube whose faces all sample that
 square, so it must have no transparency (a rounded flame shape left see-through corners
 that broke the cube into four petals in 3D), and its pattern must read from every side,
 top included, so nothing pointed or directional (an upward flame tongue looked wrong

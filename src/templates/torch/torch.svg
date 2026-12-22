@@ -12,8 +12,9 @@
   <rect x="56" y="64" width="16" height="2" fill="#ffffff" opacity="0.25"/>
   <!-- flame head: the model's head is a cube whose six faces all sample this 16x16 square
        (x 56-72, y 48-64), so it is filled solid (transparency shows as gaps in 3D) and the
-       glow is centred and round (a pointed tongue looks wrong on the top face). -->
+       glow is round and only a little off centre, down and to the lit left (a pointed tongue
+       looks wrong on the top face). -->
   <rect x="56" y="48" width="16" height="16" fill="#5fc27a"/>
-  <circle cx="64" cy="56" r="5.5" fill="#a8f0b8"/>
-  <circle cx="64" cy="56" r="2.8" fill="#f2fff4"/>
+  <circle cx="62.5" cy="57.5" r="5.5" fill="#a8f0b8"/>
+  <circle cx="62.5" cy="57.5" r="2.8" fill="#f2fff4"/>
 </svg>
