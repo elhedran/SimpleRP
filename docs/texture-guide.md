@@ -632,7 +632,16 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   and a shadowed right edge, in four flat tones close together (oak #5e4a2e, #7e6440,
   #977748, #ab8b5a). A blur softened 128x but looked out of focus; dark furrows made the
   gaps dominate.
-- src/templates/wood/log.svg is that drawing in oak's colours, with slots bark_furrow,
+- Each wood has a signature bark style (wood.toml `bark_style`, drawn in
+  src/templates/wood/bark/<style>.svg), all in the same treatment: four flat, close tones,
+  lit left / shadowed right, tiling both ways. furrowed (oak, dark oak, pale oak), scaly
+  (spruce: overlapping scales, large enough to stay whole at 16x), ringed (jungle: smooth
+  with horizontal ring scars), peeling (acacia: grey with orange underbark patches),
+  stringy (mangrove: slanting fibres whose slant over a tile is exactly two fibres, so it
+  wraps), banded (cherry: dark with horizontal bands and lenticels), stem (crimson and
+  warped: fibrous stalk with glowing veins in bark_accent / bark_accent_lit). Birch keeps
+  the owner's hand drawing.
+- furrowed.svg is the oak drawing in oak's colours, with slots bark_furrow,
   bark_shadow, bark_ridge, bark_lit in wood.toml. The ridge is drawn #987848, one step off
   the bark slot (#977748, the log-top rim), so the two slots stay separate. A wood with a
   hand-drawn log keeps it; woods not yet designed are skipped and stay vanilla.

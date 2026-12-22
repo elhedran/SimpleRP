@@ -19,6 +19,8 @@ bark_furrow = "#5e4a2e"  # log bark (template.log): the furrows between plates
 bark_shadow = "#7e6440"  # log bark: shadowed right edge of each plate
 bark_ridge = "#987848"   # log bark: plate face (one step off bark, which is the log-top rim)
 bark_lit = "#ab8b5a"     # log bark: lit left edge of each plate
+bark_accent = "#c8603c"  # log bark: peeled underbark (acacia), veins (nether stems)
+bark_accent_lit = "#e8885c"  # log bark: lit part of the accent
 
 [template.planks]
 svg = "src/templates/wood/planks.svg"
@@ -37,12 +39,13 @@ skip = ["bamboo"]
 # This part draws the template's bark rim in the variant's stripped colour.
 swap = { bark = "stripped" }
 
-# Bark: furrowed plates in four flat, low-contrast tones (owner's choice, see the guide).
-# Woods with a hand-drawn log keep it; woods still to be designed are skipped.
+# Bark: one drawing per bark style (src/templates/wood/bark/<style>.svg), chosen by each
+# wood's bark_style, in four flat, low-contrast tones plus an accent (see the guide).
+# A wood with a hand-drawn log (birch) keeps it.
 [template.log]
-svg = "src/templates/wood/log.svg"
+svg = "src/templates/wood/bark/{bark_style}.svg"
 output = "textures/block/{name}_{log}.png"
-skip = ["bamboo", "mangrove", "cherry", "crimson", "warped"]
+skip = ["bamboo"]
 
 [template.stripped_log]
 svg = "src/templates/wood/stripped_log.svg"
@@ -76,6 +79,7 @@ output = "textures/block/{name}_shelf.png"
 # takes vanilla oak, spruce, birch, acacia and dark oak to this pack's.
 
 [variant.oak]
+bark_style = "furrowed"
 log = "log"
 light = "#af874c"
 dark = "#836638"
@@ -87,6 +91,11 @@ bark_lit = "#ab8b5a"
 stripped = "#816c3a"
 
 [variant.spruce]
+bark_style = "scaly"
+bark_furrow = "#261808"
+bark_shadow = "#34220e"
+bark_ridge = "#4c3218"
+bark_lit = "#64462a"
 log = "log"
 light = "#835218"
 dark = "#4e371f"
@@ -94,6 +103,7 @@ bark = "#301f0c"
 stripped = "#463b21"
 
 [variant.birch]
+bark_style = "furrowed"
 log = "log"
 light = "#cfc277"
 dark = "#aa9960"
@@ -101,6 +111,11 @@ bark = "#eceae8"
 stripped = "#ae9756"
 
 [variant.jungle]
+bark_style = "ringed"
+bark_furrow = "#5c4820"
+bark_shadow = "#6e5828"
+bark_ridge = "#86682a"
+bark_lit = "#9c7e3a"
 log = "log"
 light = "#b1805c"
 dark = "#725035"
@@ -108,6 +123,13 @@ bark = "#86682a"
 stripped = "#9d8346"
 
 [variant.acacia]
+bark_style = "peeling"
+bark_furrow = "#4c4842"
+bark_shadow = "#5c5850"
+bark_ridge = "#6e6a60"
+bark_lit = "#807c72"
+bark_accent = "#b0602c"
+bark_accent_lit = "#c87a40"
 log = "log"
 light = "#af6a48"
 dark = "#8c5c3d"
@@ -115,6 +137,7 @@ bark = "#706a60"
 stripped = "#985d38"
 
 [variant.dark_oak]
+bark_style = "furrowed"
 log = "log"
 light = "#492f17"
 dark = "#2d1d0d"
@@ -126,6 +149,11 @@ bark_ridge = "#4a3a22"
 bark_lit = "#5c4a2e"
 
 [variant.mangrove]
+bark_style = "stringy"
+bark_furrow = "#3a2c1a"
+bark_shadow = "#4a3a24"
+bark_ridge = "#5a482c"
+bark_lit = "#6c5836"
 log = "log"
 light = "#7f4235"
 dark = "#612222"
@@ -133,6 +161,11 @@ bark = "#55442a"
 stripped = "#70302e"
 
 [variant.cherry]
+bark_style = "banded"
+bark_furrow = "#24141c"
+bark_shadow = "#2e1a24"
+bark_ridge = "#3b232d"
+bark_lit = "#4c2e3a"
 log = "log"
 light = "#e7c2a6"
 dark = "#d4927d"
@@ -140,6 +173,7 @@ bark = "#331e28"
 stripped = "#cc8574"
 
 [variant.pale_oak]
+bark_style = "furrowed"
 log = "log"
 light = "#f2edcf"
 dark = "#c3b7a2"
@@ -151,6 +185,13 @@ bark_ridge = "#645856"
 bark_lit = "#786c6a"
 
 [variant.crimson]
+bark_style = "stem"
+bark_furrow = "#2e1420"
+bark_shadow = "#3e1c2c"
+bark_ridge = "#4b2737"
+bark_lit = "#5c3244"
+bark_accent = "#a01414"
+bark_accent_lit = "#e03a2a"
 log = "stem"
 light = "#773a4d"
 dark = "#42222f"
@@ -158,6 +199,13 @@ bark = "#5d1d23"
 stripped = "#863b51"
 
 [variant.warped]
+bark_style = "stem"
+bark_furrow = "#2a1c3a"
+bark_shadow = "#382650"
+bark_ridge = "#452d5c"
+bark_lit = "#56386e"
+bark_accent = "#128a7a"
+bark_accent_lit = "#36d0b8"
 log = "stem"
 light = "#347e6d"
 dark = "#183f38"
