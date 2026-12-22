@@ -686,12 +686,12 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   breaking its match with neighbouring faces. Show the owner first; for the bamboo block
   tops they judged the 16x checkerboard the lesser loss, so nothing uses it yet.
 
-### Iron lanterns and door
+### Iron lanterns, door, trapdoor and bars
 
 - src/families/iron.toml draws the lantern, soul lantern and iron door with the copper
   family's templates, so the metal set matches: the lanterns are the copper lantern with
   vanilla's dark blue-grey frame (#454c5f) and an orange (lantern) or cyan (soul) flame;
-  the iron door is the copper door in iron grey (#c4c4c4). Lanterns are cutouts, like the
+  the iron door, trapdoor and bars are the copper ones in iron grey (#c4c4c4). Lanterns are cutouts, like the
   copper ones, or the handle's soft edges show at 16x.
 
 ### Item icons

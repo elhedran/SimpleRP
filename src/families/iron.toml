@@ -1,6 +1,6 @@
 # Iron family: iron things drawn with the copper family's templates (src/templates/copper/),
 # so the metal set matches. The lantern and soul lantern differ from the copper lantern only
-# in the frame and flame colours; the iron door is the copper door in iron grey.
+# in the frame and flame colours; the iron door, trapdoor and bars are the copper ones in iron grey.
 # Patina slots p1-p3 take the metal colour (iron has no patina).
 
 [slots]
@@ -27,6 +27,17 @@ skip = ["lantern", "soul_lantern"]
 [template.door_bottom]
 svg = "src/templates/copper/door_bottom.svg"
 output = "textures/block/iron_door_bottom.png"
+skip = ["lantern", "soul_lantern"]
+
+[template.trapdoor]
+svg = "src/templates/copper/trapdoor.svg"
+output = "textures/block/iron_trapdoor.png"
+skip = ["lantern", "soul_lantern"]
+
+# Bars: the models use the two halves as pane sides and x 56-72 as the post.
+[template.bars]
+svg = "src/templates/copper/bars.svg"
+output = "textures/block/iron_bars.png"
 skip = ["lantern", "soul_lantern"]
 
 # Colours from vanilla: the lanterns' dark blue-grey iron and their flames (orange for
