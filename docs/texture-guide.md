@@ -665,10 +665,10 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   and stripped bamboo is the wood family's bamboo yellow (#a08f41, #d1bb57, highlight
   #e6d47e, hollow #7c6c30), so the shelf (wood template) matches.
 - Block: four 32-unit culms edge to edge, nodes staggered; the top is a 4x4 grid of culm
-  ends to match. Owner decision: that grid is right for high res but turns into a
-  checkerboard at 16x, and an irregular bundle was "not an improvement"; so the top has a
-  16x drawing (bamboo_block_top@16x.svg, see "Drawings per resolution") with a 2x2 grid
-  of bigger culm ends. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
+  ends to match. Owner decision: at 16x that grid becomes a checkerboard, and the owner
+  accepts it: an irregular bundle, a separate 16x drawing with bigger tubes (top no longer
+  matching the side) and 3- or 2-tube layouts were all tried, and none was worth what it
+  lost at high res. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
   slats alternating across and down. Fence, gate and stalk follow vanilla's UV atlases
   (custom_fence_*, template_custom_fence_gate*, bamboo*_age*): culms only where the
   models sample. Door and trapdoor are in src/templates/wood/doors/bamboo/ (slot colours
@@ -681,9 +681,10 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 
 - A texture may have a second, simpler drawing for low resolutions: next to <name>.svg put
   <name>@<N>x.svg, used for packs of N x and smaller (the smallest fitting one wins; the
-  main drawing is used above). Owner decision (bamboo block tops): use it when a pattern
-  that is right at high res turns to mush or a checkerboard at 16x: fewer, bigger shapes,
-  same colours and layout idea, not a different design. Keep the main drawing for high res.
+  main drawing is used above). Use it only when a pattern that is right at high res
+  breaks down at 16x and fewer, bigger shapes fix it without changing the design or
+  breaking its match with neighbouring faces. Show the owner first; for the bamboo block
+  tops they judged the 16x checkerboard the lesser loss, so nothing uses it yet.
 
 ## How to work on a texture (for AI tools)
 
