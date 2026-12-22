@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>open eyeblossom</title>
+  <rect x="60" y="56" width="8" height="72" fill="#4a4242" stroke="#2a2424" stroke-width="2"/><path d="M64,112 Q70,94 88,92 Q86,108 64,112 Z" fill="#5a5250" stroke="#2a2424" stroke-width="2" stroke-linejoin="round"/><path d="M64,100 Q58,82 40,80 Q42,96 64,100 Z" fill="#5a5250" stroke="#2a2424" stroke-width="2" stroke-linejoin="round"/><path d="M64,52 Q30,54 18,30 Q44,22 64,36 Q84,22 110,30 Q98,54 64,52 Z" fill="#ece8e4" stroke="#c8c2be" stroke-width="2" stroke-linejoin="round"/><path d="M64,36 Q52,16 64,8 Q76,16 64,36 Z" fill="#ece8e4" stroke="#c8c2be" stroke-width="2" stroke-linejoin="round"/><ellipse cx="64" cy="42" rx="11" ry="7" fill="#ff9a1a"/><ellipse cx="64" cy="42" rx="4" ry="6" fill="#5a1a00"/>
+</svg>

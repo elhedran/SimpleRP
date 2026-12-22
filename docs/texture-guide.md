@@ -605,6 +605,18 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   light edge (#9b9b9b, lifts slightly) offset down-right. One crack tree from the centre;
   each stage reveals the next tenth of its segments, nearest first. Cutout, 8-unit lines.
 
+### Pale garden
+
+- Pale moss block and carpet are the moss block recoloured (src/families/moss.toml,
+  #6b8c33 to #8a9686). Moss strands (carpet sides grow up from the bottom; hanging moss
+  hangs from the top, the tip piece ends short) use the same greys, cutout.
+- Eyeblossoms: dark grey stem and leaves (#4a4242, outline #2a2424). Closed: a grey bud.
+  Open: white petals outlined in a light grey (#c8c2be) round an orange eye; the emissive
+  texture holds only the eye. A green leaf or a darker petal outline cost 1-2 dB at 32x.
+- Creaking heart: pale oak bark (#3e3534, #5f5452, #7a6e6a) with a zigzag resin seam down
+  the middle; the top is a log end with the seam's core. Plain is dark brown, dormant is
+  dull orange, awake glows orange with a pale yellow line.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

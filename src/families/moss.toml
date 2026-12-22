@@ -1,0 +1,15 @@
+# Pale moss: the moss block drawing recoloured (see sand.toml) from moss green to the
+# pale garden's grey-green. Vanilla's pale moss carpet uses its own copy of the block.
+
+[slots]
+
+[template.block]
+svg = "src/assets/minecraft/textures/block/moss_block.svg"
+output = "textures/block/{name}_moss_block.png"
+
+[template.carpet]
+svg = "src/assets/minecraft/textures/block/moss_block.svg"
+output = "textures/block/{name}_moss_carpet.png"
+
+[variant.pale]
+recolour = { from = "#6b8c33", to = "#8a9686" }
