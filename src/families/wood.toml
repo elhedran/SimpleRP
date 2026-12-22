@@ -19,7 +19,7 @@ bark_furrow = "#5e4a2e"  # log bark (template.log): the furrows between plates
 bark_shadow = "#7e6440"  # log bark: shadowed right edge of each plate
 bark_ridge = "#987848"   # log bark: plate face (one step off bark, which is the log-top rim)
 bark_lit = "#ab8b5a"     # log bark: lit left edge of each plate
-bark_accent = "#c8603c"  # log bark: peeled underbark (acacia), veins (nether stems)
+bark_accent = "#c8603c"  # log bark: glowing veins (nether stems)
 bark_accent_lit = "#e8885c"  # log bark: lit part of the accent
 
 [template.planks]
@@ -123,13 +123,11 @@ bark = "#86682a"
 stripped = "#9d8346"
 
 [variant.acacia]
-bark_style = "peeling"
-bark_furrow = "#4c4842"
+bark_style = "fissured"
+bark_furrow = "#3c3a36"
 bark_shadow = "#5c5850"
 bark_ridge = "#6e6a60"
 bark_lit = "#807c72"
-bark_accent = "#5c5850"
-bark_accent_lit = "#807c72"
 log = "log"
 light = "#af6a48"
 dark = "#8c5c3d"

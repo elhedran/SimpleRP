@@ -636,8 +636,9 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   src/templates/wood/bark/<style>.svg), all in the same treatment: four flat, close tones,
   lit left / shadowed right, tiling both ways. furrowed (oak, dark oak, pale oak), scaly
   (spruce: overlapping scales, large enough to stay whole at 16x), ringed (jungle: smooth
-  with horizontal ring scars), peeling (acacia: grey with peeled patches in its own greys; owner decision: no orange
-  heartwood showing through, the orange belongs to the log top and planks),
+  with horizontal ring scars), fissured (acacia: narrow long pointed grey plates between deep dark splits that
+  run up the trunk; owner decision after looking at real umbrella thorn bark: no peeled
+  patches and no orange heartwood, the orange belongs to the log top and planks),
   stringy (mangrove: slanting fibres whose slant over a tile is exactly two fibres, so it
   wraps), banded (cherry: dark with horizontal bands and lenticels), stem (crimson and
   warped: fibrous stalk with glowing veins in bark_accent / bark_accent_lit). Birch keeps
