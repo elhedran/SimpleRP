@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>stonecutter top</title>
+  <!-- Smooth stone with the saw slot (x 8-120) and iron corner brackets. -->
+  <rect x="0" y="0" width="128" height="128" fill="#a9a9a9"/>
+  <path d="M0,0 H128 V128 H0 Z M6,6 V122 H122 V6 Z" fill="#000" opacity=".16" fill-rule="evenodd"/>
+  <path d="M0,0 H128 L122,6 H6 V122 L0,128 Z" fill="#fff" opacity=".22"/>
+  <rect x="8" y="58" width="112" height="12" fill="#5e5e5e"/>
+  <rect x="8" y="58" width="112" height="3" fill="#000" opacity=".25"/>
+  <path d="M0,0 h24 v8 h-16 v16 h-8 Z" fill="#454c5f"/>
+  <circle cx="4" cy="4" r="2" fill="#8e8e94"/>
+  <path d="M128,0 h-24 v8 h16 v16 h8 Z" fill="#454c5f"/>
+  <circle cx="124" cy="4" r="2" fill="#8e8e94"/>
+  <path d="M0,128 h24 v-8 h-16 v-16 h-8 Z" fill="#454c5f"/>
+  <circle cx="4" cy="124" r="2" fill="#8e8e94"/>
+  <path d="M128,128 h-24 v-8 h16 v-16 h8 Z" fill="#454c5f"/>
+  <circle cx="124" cy="124" r="2" fill="#8e8e94"/>
+</svg>

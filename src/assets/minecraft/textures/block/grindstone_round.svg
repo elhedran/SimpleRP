@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>grindstone round (wheel rim)</title>
+  <!-- The model uses x 0-64 y 0-96: the rim, edged to meet the wheel face's darker corners, scored across. -->
+  <rect x="0" y="0" width="64" height="96" fill="#a9a9a9"/>
+  <rect x="0" y="16" width="64" height="8" fill="#8a8a8a"/>
+  <rect x="0" y="44" width="64" height="8" fill="#8a8a8a"/>
+  <rect x="0" y="72" width="64" height="8" fill="#8a8a8a"/>
+  <rect x="0" y="0" width="8" height="96" fill="#8a8a8a"/>
+  <rect x="56" y="0" width="8" height="96" fill="#8a8a8a"/>
+</svg>

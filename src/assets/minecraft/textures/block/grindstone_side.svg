@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>grindstone side (wheel face)</title>
+  <!-- The model uses x 0-96 y 0-96: the round wheel face on a darker square (filled to the edges), a groove ring, and the hub (hidden by the pivot). -->
+  <rect x="0" y="0" width="96" height="96" fill="#8a8a8a"/>
+  <circle cx="48" cy="48" r="47" fill="#a9a9a9"/>
+  <circle cx="48" cy="48" r="34" fill="none" stroke="#8a8a8a" stroke-width="8"/>
+  <path d="M48,1 A47,47 0 0 0 1,48 L9,48 A39,39 0 0 1 48,9 Z" fill="#fff" opacity=".22"/>
+  <rect x="30" y="30" width="36" height="36" fill="#5e5e5e"/>
+</svg>

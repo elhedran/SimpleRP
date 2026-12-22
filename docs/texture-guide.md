@@ -285,6 +285,16 @@ slots for cyan. The logs' glow peaks one step below the fire's near-white core: 
 on bark cost BC7 quality. The soul lit log stays at 34.4 dB at 32x (cyan on brown and
 grey; no glow or scorch colour tried reached 35).
 
+Stonecutter and grindstone (hand files; generator kept outside the repo): smooth stone
+(#a9a9a9 with the smooth stone bevel) in both. The stonecutter's top has the saw slot
+(x 8–120) and dark iron corner brackets; its side (the model shows y 56–128) is an oak
+frame, top rail and corner legs, round a stone panel; the saw (3 frames, cutout) is an
+iron disc with 12 large teeth turning a third of a tooth per frame, centred on y 128.
+The grindstone's wheel face (x 0–96 y 0–96) is a round stone on a darker square filled
+to the edges, with a groove ring and lit upper-left rim; its rim (x 0–64 y 0–96) is
+scored across with darker edges; the pivots are dark oak (end x 0–48, sides x 48–80);
+the legs are vanilla's dark oak log, which is ours.
+
 ### Decision: ores are faceted minerals in a socket
 
 `src/families/ore.toml`: one transparent mineral drawing per ore

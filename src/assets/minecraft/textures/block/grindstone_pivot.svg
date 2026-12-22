@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>grindstone pivot (dark oak)</title>
+  <!-- The model uses x 0-48 y 0-48 (the pivot's end) and x 48-80 y 0-48 (its sides, top and bottom). -->
+  <rect x="0" y="0" width="48" height="48" fill="#492f17"/>
+  <rect x="8" y="8" width="32" height="32" fill="none" stroke="#2d1d0d" stroke-width="6"/>
+  <rect x="0" y="0" width="48" height="4" fill="#fff" opacity=".15"/>
+  <rect x="48" y="0" width="32" height="48" fill="#492f17"/>
+  <rect x="52" y="0" width="8" height="48" fill="#2d1d0d"/>
+  <rect x="68" y="0" width="8" height="48" fill="#2d1d0d"/>
+  <rect x="48" y="0" width="32" height="3" fill="#fff" opacity=".15"/>
+</svg>
