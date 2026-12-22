@@ -1,0 +1,58 @@
+# Iron family: iron things drawn with the copper family's templates (src/templates/copper/),
+# so the metal set matches. The lantern and soul lantern differ from the copper lantern only
+# in the frame and flame colours; the iron door is the copper door in iron grey.
+# Patina slots p1-p3 take the metal colour (iron has no patina).
+
+[slots]
+metal = "#c06b4f"
+p1 = "#c06b50"
+p2 = "#c06b51"
+p3 = "#c06b52"
+flame_dark = "#1f3a2a"   # copper lantern's flame colours, darkest to core
+flame = "#5fd28a"
+flame_light = "#7fe8a0"
+flame_core = "#e8fff0"
+
+# Lantern: 3 animation frames; each output has a .png.mcmeta (vanilla's) in src/assets.
+[template.lantern]
+svg = "src/templates/copper/lantern.svg"
+output = "textures/block/{name}.png"
+skip = ["iron"]
+
+[template.door_top]
+svg = "src/templates/copper/door_top.svg"
+output = "textures/block/iron_door_top.png"
+skip = ["lantern", "soul_lantern"]
+
+[template.door_bottom]
+svg = "src/templates/copper/door_bottom.svg"
+output = "textures/block/iron_door_bottom.png"
+skip = ["lantern", "soul_lantern"]
+
+# Colours from vanilla: the lanterns' dark blue-grey iron and their flames (orange for
+# the lantern, cyan for the soul lantern); the iron door's light grey.
+[variant.lantern]
+metal = "#454c5f"
+p1 = "#454c5f"
+p2 = "#454c5f"
+p3 = "#454c5f"
+flame_dark = "#5a2a12"
+flame = "#ec8144"
+flame_light = "#f9c966"
+flame_core = "#fff4d8"
+
+[variant.soul_lantern]
+metal = "#454c5f"
+p1 = "#454c5f"
+p2 = "#454c5f"
+p3 = "#454c5f"
+flame_dark = "#123a40"
+flame = "#2ac9cf"
+flame_light = "#7af5f8"
+flame_core = "#e8ffff"
+
+[variant.iron]
+metal = "#c4c4c4"
+p1 = "#c4c4c4"
+p2 = "#c4c4c4"
+p3 = "#c4c4c4"
