@@ -4,8 +4,18 @@
 [slots]
 
 [template.bricks]
+skip = ["warped"]
 svg = "src/assets/minecraft/textures/block/nether_bricks.svg"
 output = "textures/block/{name}_nether_bricks.png"
 
+# Warped wart block: the nether wart block recoloured from crimson to warped nylium.
+[template.wart]
+svg = "src/assets/minecraft/textures/block/nether_wart_block.svg"
+output = "textures/block/{name}_wart_block.png"
+skip = ["red"]
+
 [variant.red]
 recolour = { from = "#2c151a", to = "#450709" }
+
+[variant.warped]
+recolour = { from = "#a83030", to = "#33917f" }

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>warped fungus</title>
+  <path d="M56,128 L58,72 L70,72 L72,128 Z" fill="#183f38"/><path d="M56,128 L58,72 L64,72 L63,128 Z" fill="#347e6d"/><path d="M14,78 Q16,30 64,26 Q112,30 114,78 Z" fill="#1f5a50"/><path d="M20,72 Q22,36 64,32 Q104,36 108,72 Z" fill="#33917f"/><path d="M26,60 Q30,40 60,36 Q40,44 36,62 Z" fill="#5fd0b5"/><circle cx="50" cy="46" r="6" fill="#ffe0a0"/><circle cx="82" cy="44" r="7" fill="#ffe0a0"/><circle cx="94" cy="62" r="5" fill="#ffe0a0"/><circle cx="66" cy="60" r="5" fill="#ffe0a0"/>
+</svg>

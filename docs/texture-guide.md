@@ -536,6 +536,21 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Frogspawn is translucent: the jelly is one group at opacity .6 over merged circles, so
   overlaps add no extra alpha levels (separate translucent circles failed BC7 at 32x).
 
+### Nether plants
+
+- Keyed to the nylium colours: crimson #6e1818, #a83030, #d65048; warped #1f5a50,
+  #33917f, #5fd0b5; shroomlight orange #c8601c, #f09030, #ffc060, #ffe8a8. Stems use the
+  crimson and warped wood colours. All plants are cutout.
+- Fungi: a domed cap with spots on a short stem. Crimson spots are orange; warped spots are
+  pale orange (#ffe0a0): full orange on teal failed BC7 at 32x (30 dB), teal spots would
+  score 40 dB but lose vanilla's look.
+- Roots: crimson roots curl at the tips, warped roots end in round teal caps. The _pot
+  versions are the same drawing at 3/4 size, with strokes thickened to stay whole at 16x.
+- Weeping vines hang red from the top; twisting vines are the same shape in teal, flipped
+  to grow up. Plant pieces tile vertically.
+- Nether wart block: fleshy lumps. warped_wart_block is its recolour in nether.toml.
+  Shroomlight: a lattice of glowing bulbs. Nether wart stages: bulbs on stalks, growing.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
