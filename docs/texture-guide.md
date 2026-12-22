@@ -624,6 +624,16 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   edge. Plain is dark brown, dormant dull orange, awake orange with a pale yellow line.
   The tops are a log end in the same colours with the seam's core.
 
+### Bark
+
+- Log sides follow the owner's logs (oak_log.svg): eight 16-unit strips, each graded light
+  (left) to dark (right), over a mid fill, with long lens-shaped cracks that wrap top to
+  bottom. src/templates/wood/log.svg is that drawing in four slot colours (bark_dark,
+  bark_mid, bark_light, bark_crack in wood.toml); woods with a hand-drawn log keep it.
+  pale_oak_log stays a hand file because the creaking heart is rendered over it.
+- Crimson and warped stems use the cracks as glowing veins (red #c01818, teal #18a89e) on
+  purple-brown bark. Vanilla animates these stems; ours are still.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

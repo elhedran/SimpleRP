@@ -71,6 +71,7 @@ colours each template is drawn in (`[slots]`), and a colour set per variant;
 the build swaps the colours and renders one texture per variant and template.
 `src/families/wood.toml` generates planks, log tops, stripped logs and
 stripped log tops for all eleven tree and fungus woods from four drawings,
+bark log sides for the woods without a hand-drawn log,
 a door and trapdoor design per wood, and shelves for every wood and bamboo
 (the shelf template is a 256-unit face atlas, rendered at twice block size).
 `src/families/dye.toml` generates wool, concrete, concrete powder, candles

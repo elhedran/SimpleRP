@@ -15,6 +15,10 @@ light = "#af874c"     # plank face
 dark = "#836638"      # grain, gaps between planks, rings
 bark = "#977748"      # rim of the log top
 stripped = "#816c3a"  # rim of the stripped log top
+bark_dark = "#5a4426"   # log bark (template.log): right edge of each strip
+bark_mid = "#8a6a40"    # log bark: fill and strip middle
+bark_light = "#b89a6a"  # log bark: left edge of each strip
+bark_crack = "#3a2a14"  # log bark: lens cracks (glowing veins on nether stems)
 
 [template.planks]
 svg = "src/templates/wood/planks.svg"
@@ -32,6 +36,13 @@ output = "textures/block/stripped_{name}_{log}_top.png"
 skip = ["bamboo"]
 # This part draws the template's bark rim in the variant's stripped colour.
 swap = { bark = "stripped" }
+
+# Bark: the owner's log style (oak_log.svg) as a template: graded 16-unit strips with
+# lens cracks. Woods with a hand-drawn log keep it; nether stems use the cracks as veins.
+[template.log]
+svg = "src/templates/wood/log.svg"
+output = "textures/block/{name}_{log}.png"
+skip = ["bamboo"]
 
 [template.stripped_log]
 svg = "src/templates/wood/stripped_log.svg"
@@ -112,6 +123,10 @@ light = "#7f4235"
 dark = "#612222"
 bark = "#55442a"
 stripped = "#70302e"
+bark_dark = "#3c2f23"
+bark_mid = "#5a482c"
+bark_light = "#7a6440"
+bark_crack = "#2a2016"
 
 [variant.cherry]
 log = "log"
@@ -119,6 +134,10 @@ light = "#e7c2a6"
 dark = "#d4927d"
 bark = "#331e28"
 stripped = "#cc8574"
+bark_dark = "#1e1218"
+bark_mid = "#3b232d"
+bark_light = "#5a3a48"
+bark_crack = "#140a10"
 
 [variant.pale_oak]
 log = "log"
@@ -133,6 +152,10 @@ light = "#773a4d"
 dark = "#42222f"
 bark = "#5d1d23"
 stripped = "#863b51"
+bark_dark = "#2e1622"
+bark_mid = "#4b2737"
+bark_light = "#6a3a50"
+bark_crack = "#c01818"
 
 [variant.warped]
 log = "stem"
@@ -140,6 +163,10 @@ light = "#347e6d"
 dark = "#183f38"
 bark = "#3a3c4f"
 stripped = "#359381"
+bark_dark = "#2a1e3a"
+bark_mid = "#452d5c"
+bark_light = "#604880"
+bark_crack = "#18a89e"
 
 # Bamboo joins for the parts it shares with the trees (shelf, and doors once drawn);
 # its planks and blocks are their own drawings (issue #5), so the tree parts skip it.
