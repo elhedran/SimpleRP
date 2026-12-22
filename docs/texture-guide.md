@@ -295,6 +295,10 @@ to the edges, with a groove ring and lit upper-left rim; its rim (x 0–64 y 0�
 scored across with darker edges; the pivots are dark oak (end x 0–48, sides x 48–80);
 the legs are vanilla's dark oak log, which is ours.
 
+Tinted glass (`tinted_glass.svg`): the owner's black stained glass drawing with a dark
+smoky amethyst wash (#261e2e) at about 0.8 opacity, near opaque since tinted glass blocks
+light, and an amethyst frame (#6e5a80); the usual dark frame vanished against the wash.
+
 ### Decision: ores are faceted minerals in a socket
 
 `src/families/ore.toml`: one transparent mineral drawing per ore
