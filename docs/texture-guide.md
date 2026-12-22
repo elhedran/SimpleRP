@@ -596,6 +596,15 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   or frame.
 - Bone block: grain on the side, a bone cross-section on top.
 
+### Snow and the breaking overlay
+
+- Snow: white (as the owner's grass_block_snow) with soft pale-blue drifts. Powder snow is
+  bluer, with drift ridges and a few four-point sparkles.
+- destroy_stage_0-9: the game multiplies the block by twice the overlay colour, so mid grey
+  (#808080) leaves it unchanged. Cracks are dark (#3d3d3d, darkens to about half) with a
+  light edge (#9b9b9b, lifts slightly) offset down-right. One crack tree from the centre;
+  each stage reveals the next tenth of its segments, nearest first. Cutout, 8-unit lines.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
