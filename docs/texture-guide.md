@@ -664,8 +664,11 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   line under it. Living bamboo is green (#4c7420, #6c9630, #8cb444, hollow #34501a); cut
   and stripped bamboo is the wood family's bamboo yellow (#a08f41, #d1bb57, highlight
   #e6d47e, hollow #7c6c30), so the shelf (wood template) matches.
-- Block: four 32-unit culms edge to edge, nodes staggered; the top is a 4x4 grid of culm
-  ends to match. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
+- Block: four culms of mixed widths (36, 24, 40, 28) edge to edge, nodes staggered. Owner
+  decision: the top must not be a regular grid, because a 4x4 grid of culm ends turned
+  into a checkerboard at 16x. It is a loose bundle of culm ends of varied size (centres
+  at least 40 units apart, packed on a torus so it tiles), each at least ~28 units across
+  so the ring and hollow still show at 16x; smaller ends became noise. Planks: eight 16-unit horizontal slats; mosaic: 64-unit quarters of
   slats alternating across and down. Fence, gate and stalk follow vanilla's UV atlases
   (custom_fence_*, template_custom_fence_gate*, bamboo*_age*): culms only where the
   models sample. Door and trapdoor are in src/templates/wood/doors/bamboo/ (slot colours
