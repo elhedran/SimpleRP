@@ -35,6 +35,7 @@ fixed_size = ["textures/colormap/*"]
 # thinner than 8 units (glass): at 16x they break into fragments. Unlisted
 # cutouts still work: the game draws any pixel above ~10% alpha as solid.
 cutout = [
+  "textures/item/*_door.png", "textures/item/*lantern.png", "textures/item/*candle.png",
   "textures/block/bamboo_fence.png", "textures/block/bamboo_fence_gate.png", "textures/block/bamboo_stage0.png",
   "textures/block/bamboo_*leaves.png", "textures/block/bamboo_singleleaf.png",
   "textures/block/*_door_top.png", "textures/block/*_door_bottom.png", "textures/block/*_trapdoor.png",

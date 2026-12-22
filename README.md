@@ -117,6 +117,13 @@ species' colours and dead in one grey.
 
 Generated SVGs are written to `build/generated/` and never committed.
 
+# Item icons
+
+Items are left to vanilla, except where a vanilla icon would clash with a block
+this pack redraws: door, lantern and candle icons are laid out from the block
+drawings by `src/icons.toml` (parts of block textures, by model UV, placed on a
+16×16 icon), so they always match their blocks.
+
 # Building
 
 Needs Python 3.11+, [resvg] and [pngquant]. [oxipng] is optional and makes

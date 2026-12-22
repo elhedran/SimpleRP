@@ -686,6 +686,19 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   breaking its match with neighbouring faces. Show the owner first; for the bamboo block
   tops they judged the 16x checkerboard the lesser loss, so nothing uses it yet.
 
+### Item icons
+
+- Owner decision: items are not drawn by hand. Where a vanilla icon would clash with a
+  block we drew, the icon is laid out from that block's own drawing (src/icons.toml):
+  doors (top over bottom at half width), lanterns (handle, cap and body faces of the
+  model, front-on), candles (side face and wick). Any other item stays vanilla.
+- An icon follows its block automatically; an icon whose block is still vanilla is left
+  to vanilla and listed by the build. A hand SVG at the icon's path would win, but adding
+  one goes against the decision above, so ask first.
+- At 16x these are downscaled block art: door details and the candle wick mostly vanish,
+  and the busy copper lanterns score below the BC7 target (28-33 dB). Accepted: icons are
+  small and only seen in inventories and hands.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x

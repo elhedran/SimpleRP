@@ -1,0 +1,43 @@
+# Item icons made from block drawings (build.py, generate_icons).
+#
+# Each [icon.*] lays parts of existing block textures out on a 16x16 icon. A part
+# takes the region `uv` (texels, x1 y1 x2 y2, as in a block model) of the texture
+# `src` and draws it at `at` (texels, x y width height). Names in `src` and `output`
+# use {name}, once per entry of `names`. The block textures may be hand-drawn or
+# come from a family; an icon whose block has no drawing yet is left to vanilla.
+# A hand-drawn SVG at the output path wins.
+
+# Doors: the door's top and bottom, stacked and narrowed to half width.
+[icon.door]
+output = "textures/item/{name}_door.png"
+names = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak",
+         "bamboo", "crimson", "warped", "iron",
+         "copper", "exposed_copper", "weathered_copper", "oxidized_copper"]
+parts = [
+  { src = "textures/block/{name}_door_top.png", uv = [0, 0, 16, 16], at = [4, 0, 8, 8] },
+  { src = "textures/block/{name}_door_bottom.png", uv = [0, 0, 16, 16], at = [4, 8, 8, 8] },
+]
+
+# Lanterns: the faces vanilla's lantern model uses (handle, cap, body) stacked
+# front-on, enlarged by 1.6.
+[icon.lantern]
+output = "textures/item/{name}.png"
+names = ["lantern", "soul_lantern", "copper_lantern", "exposed_copper_lantern",
+         "weathered_copper_lantern", "oxidized_copper_lantern"]
+parts = [
+  { src = "textures/block/{name}.png", uv = [11, 1, 14, 3], at = [5.6, 0.4, 4.8, 3.2] },
+  { src = "textures/block/{name}.png", uv = [1, 0, 5, 2], at = [4.8, 3.6, 6.4, 3.2] },
+  { src = "textures/block/{name}.png", uv = [0, 2, 6, 9], at = [3.2, 4.4, 9.6, 11.2] },
+]
+
+# Candles: the side face and wick of vanilla's candle model, enlarged by 2.
+[icon.candle]
+output = "textures/item/{name}.png"
+names = ["candle", "white_candle", "light_gray_candle", "gray_candle", "black_candle",
+         "brown_candle", "red_candle", "orange_candle", "yellow_candle", "lime_candle",
+         "green_candle", "cyan_candle", "light_blue_candle", "blue_candle",
+         "purple_candle", "magenta_candle", "pink_candle"]
+parts = [
+  { src = "textures/block/{name}.png", uv = [0, 5, 1, 6], at = [7, 1, 2, 2] },
+  { src = "textures/block/{name}.png", uv = [0, 8, 2, 14], at = [6, 3, 4, 12] },
+]

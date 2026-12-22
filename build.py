@@ -15,6 +15,8 @@ Steps for each texture and size:
 Results are cached in build/cache by a hash of the SVG and the settings, so a
 rebuild only redoes what changed.
 
+Item icons (src/icons.toml) are laid out from parts of block drawings.
+
 Families (src/families/*.toml) add textures generated from one template SVG
 coloured per variant, e.g. every wood's planks from one planks drawing. A
 hand-drawn SVG at the same path in src/assets always wins.
@@ -207,6 +209,60 @@ def generate_families(hand: set[str], only: str | None) -> tuple[list[Texture], 
                 continue
             textures.append(Texture(out, "minecraft", rel, *svg_size(out), under=under))
     return textures, overridden, undrawn
+
+
+ICONS = ROOT / "src" / "icons.toml"
+SVG_OPEN = re.compile(r"<svg\b[^>]*>", re.S)
+
+
+def svg_body(path: Path, prefix: str) -> str:
+    """The content of an SVG file's root element, its ids prefixed so several can share
+    one document."""
+    text = re.sub(r"<\?xml[^>]*\?>", "", path.read_text())
+    m = SVG_OPEN.search(text)
+    body = text[m.end():text.rindex("</svg>")]
+    body = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{prefix}{m[1]}"', body)
+    return re.sub(r'(url\(#|href="#)([^)"]+)', lambda m: f"{m[1]}{prefix}{m[2]}", body)
+
+
+def generate_icons(hand: set[str], only: str | None) -> tuple[list[Texture], list[str]]:
+    """Item icons laid out from parts of block drawings (src/icons.toml). Returns the
+    textures and the icons left to vanilla because a block has no drawing."""
+    textures, undrawn = [], []
+    if not ICONS.exists():
+        return textures, undrawn
+    for spec in tomllib.loads(ICONS.read_text())["icon"].values():
+        for name in spec["names"]:
+            rel = spec["output"].format(name=name)
+            if rel in hand:
+                continue
+            parts = []
+            for k, part in enumerate(spec["parts"]):
+                src_rel = part["src"].format(name=name)[:-4] + ".svg"
+                src = SRC / "minecraft" / src_rel
+                if not src.exists():
+                    src = BUILD / "generated" / "minecraft" / src_rel
+                if not src.exists():
+                    break
+                w, _ = svg_size(src)
+                t = w / 16  # source units per texel
+                u1, v1, u2, v2 = part["uv"]
+                x, y, pw, ph = (c * 8 for c in part["at"])
+                parts.append(f'<svg x="{x:g}" y="{y:g}" width="{pw:g}" height="{ph:g}" '
+                             f'viewBox="{u1 * t:g} {v1 * t:g} {(u2 - u1) * t:g} {(v2 - v1) * t:g}" '
+                             f'preserveAspectRatio="none" overflow="hidden">{svg_body(src, f"p{k}_")}</svg>')
+            else:
+                out = BUILD / "generated" / "minecraft" / (rel[:-4] + ".svg")
+                out.parent.mkdir(parents=True, exist_ok=True)
+                text = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+                        'width="128" height="128" viewBox="0 0 128 128">' + "".join(parts) + "</svg>\n")
+                if not out.exists() or out.read_text() != text:
+                    out.write_text(text)
+                if not only or fnmatch.fnmatch(rel, f"*{only}*"):
+                    textures.append(Texture(out, "minecraft", rel, 128, 128))
+                continue
+            undrawn.append(rel)
+    return textures, undrawn
 
 
 def _oklab(hexcol: str) -> tuple[float, float, float]:
@@ -515,6 +571,8 @@ def main():
     builder = Builder(cfg, args.verbose)
     textures, extras, hand = discover(args.only)
     generated, overridden, undrawn = generate_families(hand, args.only)
+    icons, icons_undrawn = generate_icons(hand, args.only)
+    generated += icons
     textures = sorted(textures + generated, key=lambda t: t.rel)
     if not textures:
         sys.exit("no textures matched")
@@ -579,6 +637,9 @@ def main():
     if undrawn and not args.only:
         print(f"\n{len(undrawn)} family outputs have no per-variant drawing yet, e.g. "
               f"{', '.join(Path(u).stem for u in undrawn[:4])}")
+    if icons_undrawn and not args.only:
+        print(f"{len(icons_undrawn)} item icons wait for their block's drawing (vanilla meanwhile): "
+              f"{', '.join(Path(u).stem for u in icons_undrawn)}")
     if report.warnings:
         print(f"\n{len(report.warnings)} warning(s):")
         for w in report.warnings:
