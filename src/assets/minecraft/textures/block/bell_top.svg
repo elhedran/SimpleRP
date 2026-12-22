@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>bell top</title>
+  <rect x="0" y="0" width="128" height="128" fill="#f2c834"/>
+  <rect x="0" y="0" width="128" height="8" fill="#fbe27a"/>
+  <circle cx="64" cy="64" r="24" fill="#c99a1e"/>
+  <circle cx="64" cy="64" r="12" fill="#7a5a10"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>bell body (entity)</title>
+  <!-- Vanilla's 32x32 bell layout at 8 units a texel: the body's crown, sides with a lit left band, the wider lip and its dark mouth. -->
+  <rect x="48" y="0" width="48" height="48" fill="#f2c834"/>
+  <rect x="48" y="0" width="48" height="48" fill="#fff" opacity=".0"/>
+  <circle cx="72" cy="24" r="12" fill="#c99a1e"/>
+  <circle cx="72" cy="24" r="6" fill="#7a5a10"/>
+  <rect x="48" y="0" width="48" height="4" fill="#fbe27a"/>
+  <rect x="96" y="0" width="48" height="48" fill="#7a5a10"/>
+  <rect x="0" y="48" width="48" height="56" fill="#f2c834"/>
+  <rect x="0" y="48" width="48" height="8" fill="#fbe27a"/>
+  <rect x="8" y="56" width="8" height="48" fill="#fbe27a"/>
+  <rect x="36" y="56" width="12" height="48" fill="#c99a1e"/>
+  <rect x="0" y="96" width="48" height="8" fill="#c99a1e"/>
+  <rect x="48" y="48" width="48" height="56" fill="#f2c834"/>
+  <rect x="48" y="48" width="48" height="8" fill="#fbe27a"/>
+  <rect x="56" y="56" width="8" height="48" fill="#fbe27a"/>
+  <rect x="84" y="56" width="12" height="48" fill="#c99a1e"/>
+  <rect x="48" y="96" width="48" height="8" fill="#c99a1e"/>
+  <rect x="96" y="48" width="48" height="56" fill="#f2c834"/>
+  <rect x="96" y="48" width="48" height="8" fill="#fbe27a"/>
+  <rect x="104" y="56" width="8" height="48" fill="#fbe27a"/>
+  <rect x="132" y="56" width="12" height="48" fill="#c99a1e"/>
+  <rect x="96" y="96" width="48" height="8" fill="#c99a1e"/>
+  <rect x="144" y="48" width="48" height="56" fill="#f2c834"/>
+  <rect x="144" y="48" width="48" height="8" fill="#fbe27a"/>
+  <rect x="152" y="56" width="8" height="48" fill="#fbe27a"/>
+  <rect x="180" y="56" width="12" height="48" fill="#c99a1e"/>
+  <rect x="144" y="96" width="48" height="8" fill="#c99a1e"/>
+  <rect x="64" y="104" width="64" height="64" fill="#fbe27a"/>
+  <rect x="72" y="112" width="48" height="48" fill="#f2c834"/>
+  <rect x="80" y="120" width="32" height="32" fill="#c99a1e"/>
+  <rect x="128" y="104" width="64" height="64" fill="#c99a1e"/>
+  <rect x="136" y="112" width="48" height="48" fill="#7a5a10"/>
+  <circle cx="160" cy="136" r="8" fill="#c99a1e"/>
+  <rect x="0" y="168" width="64" height="16" fill="#fbe27a"/>
+  <rect x="0" y="178" width="64" height="6" fill="#c99a1e"/>
+  <rect x="10" y="168" width="8" height="10" fill="#fff" opacity=".35"/>
+  <rect x="64" y="168" width="64" height="16" fill="#fbe27a"/>
+  <rect x="64" y="178" width="64" height="6" fill="#c99a1e"/>
+  <rect x="74" y="168" width="8" height="10" fill="#fff" opacity=".35"/>
+  <rect x="128" y="168" width="64" height="16" fill="#fbe27a"/>
+  <rect x="128" y="178" width="64" height="6" fill="#c99a1e"/>
+  <rect x="138" y="168" width="8" height="10" fill="#fff" opacity=".35"/>
+  <rect x="192" y="168" width="64" height="16" fill="#fbe27a"/>
+  <rect x="192" y="178" width="64" height="6" fill="#c99a1e"/>
+  <rect x="202" y="168" width="8" height="10" fill="#fff" opacity=".35"/>
+</svg>
