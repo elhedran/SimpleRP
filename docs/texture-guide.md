@@ -691,7 +691,7 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - src/families/iron.toml draws the lantern, soul lantern and iron door with the copper
   family's templates, so the metal set matches: the lanterns are the copper lantern with
   vanilla's dark blue-grey frame (#454c5f) and an orange (lantern) or cyan (soul) flame;
-  the iron door and trapdoor are the copper ones in iron grey (#c4c4c4). Owner decision:
+  the iron door, trapdoor and chain are the copper ones in iron grey (#c4c4c4). Owner decision:
   iron bars must look clearly different from the copper bars' S-curves; of a riveted
   straight-bar railing, a square grid and a diagonal lattice (which became a checkerboard
   at 16x) the owner chose straight bars every 32 units, a 16-unit post in the middle and
