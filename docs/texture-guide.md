@@ -643,6 +643,9 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
   wraps), banded (cherry: dark with horizontal bands and lenticels), stem (crimson and
   warped: fibrous stalk with glowing veins in bark_accent / bark_accent_lit). Birch keeps
   the owner's hand drawing.
+- Owner decision: planks and stripped logs are one parameterised drawing each
+  (src/templates/wood/planks.svg, stripped_log.svg) for every wood; unlike bark they get no
+  per-wood design. Change the template or a wood's colours, never add a hand file per wood.
 - furrowed.svg is the oak drawing in oak's colours, with slots bark_furrow,
   bark_shadow, bark_ridge, bark_lit in wood.toml. The ridge is drawn #987848, one step off
   the bark slot (#977748, the log-top rim), so the two slots stay separate. A wood with a
