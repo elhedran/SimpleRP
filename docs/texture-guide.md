@@ -273,6 +273,18 @@ region it samples edge to edge, with a pattern that suits every face. The torch 
 the bright flame cost BC7 quality, so the coal band is lighter than real coal; with the solid head all three pass (36.5-37.9 dB at 32x). The redstone torch can
 follow the same layout.
 
+Campfires (`src/families/campfire.toml`, drawings `src/templates/campfire/`; unlit log
+`campfire_log.svg`; generator kept outside the repo): the log atlas holds, in units, the
+log sides y 0–32 (logs lie along x), the log end x 0–32 y 32–64, the log undersides
+x 32–128 y 32–64, the ash bed y 64–112 (top of the base) and its edge y 120–128. The bark
+is the oak furrowed plates on their side, long and low; the end is oak's rings. Lit logs
+(4 frames, vanilla's interpolated mcmeta) char the furrows and glow in seams along the
+lower edges and embers in the ash, brightening and fading; the fire (8 frames, cutout)
+is five tongues of three colours swaying and rising. The soul campfire swaps the glow
+slots for cyan. The logs' glow peaks one step below the fire's near-white core: white
+on bark cost BC7 quality. The soul lit log stays at 34.4 dB at 32x (cyan on brown and
+grey; no glow or scorch colour tried reached 35).
+
 ### Decision: ores are faceted minerals in a socket
 
 `src/families/ore.toml`: one transparent mineral drawing per ore

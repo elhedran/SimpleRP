@@ -1,0 +1,30 @@
+# Campfire family: the lit log atlas and the fire (src/templates/campfire/), drawn with an
+# orange glow; the soul campfire swaps the glow for cyan. The unlit log is shared
+# (campfire_log.svg, hand file). Each output has vanilla's .png.mcmeta in src/assets.
+
+[slots]
+g0 = "#b8461c"   # glow, dim to core
+g1 = "#ec8144"
+g2 = "#f9c966"
+g3 = "#fff6dc"
+
+[template.log_lit]
+svg = "src/templates/campfire/log_lit.svg"
+output = "textures/block/{name}_log_lit.png"
+
+[template.fire]
+svg = "src/templates/campfire/fire.svg"
+output = "textures/block/{name}_fire.png"
+
+[variant.campfire]
+g0 = "#b8461c"
+g1 = "#ec8144"
+g2 = "#f9c966"
+g3 = "#fff6dc"
+
+# Soul fire: vanilla's cyan.
+[variant.soul_campfire]
+g0 = "#1a7a80"
+g1 = "#2ac9cf"
+g2 = "#7af5f8"
+g3 = "#eaffff"

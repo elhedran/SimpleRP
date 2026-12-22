@@ -97,7 +97,7 @@ as they are and, for red sand, moves every colour in them by one shift
 (`recolour = { from, to }` on a variant, done in OKLab), so drawings with
 many shades need no slot list.
 `src/families/nether.toml` makes red nether bricks from the original nether
-bricks and the warped wart block from the nether wart block, `src/families/moss.toml` makes pale moss from the moss block, `src/families/torch.toml` makes the torch, soul torch and copper torch from one drawing, `src/families/iron.toml` draws the lantern, soul lantern and iron door, trapdoor, bars and chain (mostly with the copper templates), `src/families/creaking.toml` draws the creaking heart's seam over the generated pale oak log (an `under` of the form `generated:<path>` names another family's output), `src/families/colormap.toml` makes the dry_foliage colour map from the foliage
+bricks and the warped wart block from the nether wart block, `src/families/moss.toml` makes pale moss from the moss block, `src/families/torch.toml` makes the torch, soul torch and copper torch from one drawing, `src/families/campfire.toml` makes the lit campfire logs and fires, `src/families/iron.toml` draws the lantern, soul lantern and iron door, trapdoor, bars and chain (mostly with the copper templates), `src/families/creaking.toml` draws the creaking heart's seam over the generated pale oak log (an `under` of the form `generated:<path>` names another family's output), `src/families/colormap.toml` makes the dry_foliage colour map from the foliage
 map the same way, and `src/families/metal.toml` recolours the copper block drawing into the iron,
 gold and netherite blocks the same way.
 `src/families/coral.toml` draws each coral species' block, plant and fan
