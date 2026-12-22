@@ -613,12 +613,16 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Eyeblossoms: dark grey stem and leaves (#4a4242, outline #2a2424). Closed: a grey bud.
   Open: white petals outlined in a light grey (#c8c2be) round an orange eye; the emissive
   texture holds only the eye. A green leaf or a darker petal outline cost 1-2 dB at 32x.
-- Creaking heart: pale oak bark (#3e3534, #5f5452, #7a6e6a) with a zigzag resin seam in
-  the middle; the top is a log end with the seam's core. Plain is dark brown, dormant is
-  dull orange, awake glows orange with a pale yellow line. Owner decision: the seam must
-  not reach the top or bottom edge, because the heart sits in a trunk between plain pale
-  oak logs; it closes to a point 16 units from each edge, and pale_oak_log is drawn from
-  the same bark so the stripes run straight through.
+- Pale oak log (bark) is built like the owner's logs (oak_log.svg, dark_oak_log.svg):
+  eight 16-unit vertical strips, each a gradient light (left) to dark (right), over a mid
+  fill, with long lens-shaped cracks at dark oak's positions, repeated a tile up and down
+  so they wrap. Colours #2e2726, #5f5452, #8a7e7a, cracks #241e1e.
+- Creaking heart sides: owner decision, the heart sits in a trunk between plain pale oak
+  logs, so it is the log with a resin seam on it, and the seam must not reach the top or
+  bottom edge. The seam is an overlay (src/templates/creaking/) rendered over
+  pale_oak_log.svg by src/families/creaking.toml; it closes to a point 16 units from each
+  edge. Plain is dark brown, dormant dull orange, awake orange with a pale yellow line.
+  The tops are a log end in the same colours with the seam's core.
 
 ## How to work on a texture (for AI tools)
 
