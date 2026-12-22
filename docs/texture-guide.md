@@ -507,6 +507,22 @@ carved piglin snout. Gilded blackstone is gold nuggets and trails of flakes over
 - Hanging roots: tapering brown roots; glow lichen: lobed grey-green patches with pale
   glowing dots.
 
+### Sculk
+
+- Palette: sculk #071820, #0c2630, #123a48, #1a5664; glow #169cae, #3fd4e0, #a8f4f4;
+  bone #8c9480, #b4bca4, #d8dcc4. Calibrated sensor accents reuse the amethyst colours.
+- Sculk: dark blobs on a deep teal ground with round glow spots (a halo ring and a core).
+  Animated strips keep vanilla's frame counts and timings; each frame is a nested
+  `<svg>` so a tiling frame cannot bleed into the next. Spots pulse by stepping between
+  glow tones, not by fading.
+- Partial textures: the sensor and shrieker sides use only the lower half (the slab); the
+  shrieker side's upper part (y 8-64, x 8-120) is the jaw seen from the side; shrieker top
+  is a bone frame (x and y 8-120), cutout; tendrils use x 32-96, y 64-128; the calibrated
+  amethyst uses y 32-128.
+- Catalyst: bone arches along the bottom of the side, a bone ring with four glow spots on
+  top; the bloom strips brighten the spots and a centre/edge glow over 8 frames. Shrieker
+  inner top: two spiral arms turning; can-summon is brighter and faster.
+
 ## How to work on a texture (for AI tools)
 
 1. Read this guide and look at the current texture at 128x and 16x
