@@ -309,6 +309,17 @@ lip top x 64–128 y 104–168, mouth x 128–192 y 104–168, lip sides y 168�
 block's colours with a lit left band per face. The block textures `bell_top/side/bottom`
 only give particles (`bell_bottom`) and match it; `bell_side` is a bell outline (cutout).
 
+### Decision: workstations are drawn by the owner
+
+Owner decision (2026-12-23): workstation-like blocks are left for the owner to draw, not
+drawn by AI. That covers the job-site and crafting blocks still to do: enchanting table,
+respawn anchor, the wooden job-site blocks (barrel, cartography, fletching and smithing
+tables, loom, lectern, composter), the furnaces (furnace, smoker, blast furnace) and the
+anvils. Their issue lines say **human input needed**. An AI respawn anchor was drafted
+and taken back (commit 245742e, reverted); it can serve as a reference. Already done
+before the decision: crafting table, brewing stand and cauldron (the owner's own),
+stonecutter and grindstone.
+
 ### Decision: ores are faceted minerals in a socket
 
 `src/families/ore.toml`: one transparent mineral drawing per ore
